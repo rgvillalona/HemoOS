@@ -1,0 +1,27 @@
+HemoOS Step 5: the blocked vessels of the Step 3 array, with cells that live and die
+array: 37 vessels of radius 10.0 um, 240.0 um apart; the inner 19 are scored; grid 4.0 um
+TF length 350.0 um on every vessel; 16 draws of the shear rates; 10.0 days after the vessels block
+
+the rule: coagulation starts below 63.0 1/s for 350.0 um of TF (20 um vessel)
+vessels blocked, % of the inner 19: mean 50.7 (26.3-84.2)
+
+Step 3 label on this grid: tissue below 0.7 mmHg at the moment the vessels block: mean 40.6% of scored tissue (15.2-75.9)
+
+dead tissue, % of scored tissue, mean over the 16 draws (range in brackets)
+  model                                                          day 1                 day 2                 day 4                 day 7                 day 10                
+  A  full model (low-oxygen cells use a fifth of the oxygen)     2.6 (0.1-11.4)        3.8 (0.1-17.4)        4.7 (0.1-21.9)        5.1 (0.1-23.8)        5.3 (0.1-24.6)        
+  B  low-oxygen cells keep the full oxygen use                   15.2 (5.5-28.6)       24.5 (8.6-46.6)       33.1 (11.3-63.8)      36.0 (11.9-70.6)      36.3 (11.9-71.5)      
+  C  as B, no movement, no growth                                15.2 (5.6-28.6)       24.5 (8.8-46.6)       32.7 (11.2-63.3)      35.4 (11.9-69.8)      35.9 (12.0-70.8)      
+
+after 10.0 days: tissue where most of what is there is dead: model A 4.7%, model B 36.8%, model C 38.3%; the Step 3 label was 40.6%
+"dead tissue" counts dead material up to the tissue's capacity at every point; without that limit model B holds 39.2% (cells keep moving into the dead zone and dying there)
+model A at the end: the cells in the low-oxygen state are 54.4% of the cells the scored tissue started with; tissue still below 0.7 mmHg 0.0%
+model C: half of the dead tissue of the 16 draws together is there after 1.24 days
+ratio of dead tissue, model A to the Step 3 label: 0.13
+PASS  without movement and growth no cell is created or lost: living cells and dead material add up to 100% in every draw of model C (to 1e-7)
+PASS  without the cut in oxygen use, no movement and no growth, the dead tissue stays below the Step 3 label in every draw (to 0.01 percentage points)
+PASS  and the tissue that is mostly dead then comes within a quarter of the label, or one percentage point, on average
+PASS  with the fivefold cut in oxygen use, less tissue dies than without it, in every draw
+wrote results/step5_array.txt and step5_array.csv
+
+4 of 4 checks passed

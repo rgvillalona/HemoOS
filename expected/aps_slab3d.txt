@@ -1,0 +1,130 @@
+HemoOS, APS part F: the fast oxygen rules in three dimensions, the networks of part D lying in a slab of tissue
+
+Slab 2120.0 by 2020.0 by 140.0 um: 530 x 505 x 35 cells of 4 um (9 million) and 106 x 101 x 7 cells of 20 um; 16 width draws of the 8-by-14 honeycomb of part D (79 inner segments), every segment a cylinder of radius 10.0 um
+
+Part 1. One number for each fast rule, set on one straight vessel of radius 10 um (as in part D)
+  default values (60 mmHg at the wall, 7.0 mmHg/s): reach 144.6 um; 20-um grid 61.47 mmHg (the same ring of cells up to 64.32)
+  values measured in a rat carcinoma (26 mmHg, 10.7 mmHg/s): reach 88.2 um; 20-um grid 26.82 mmHg (the same ring of cells up to 29.91)
+
+Part 2. Every case (fine 3-D reference on cells of 4 um; anoxic = below 0.7 mmHg; % of the scored tissue)
+  default, draw 1, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 59 s)
+  default, draw 1, fixed pressure, TF 100 um: segments lost 13.9%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (538 sweeps, 56 s)
+  default, draw 1, fixed flow, TF 150 um: segments lost 27.8%; anoxic: 3-D reference 7.13%, 20-um grid 6.65% (top of ring 6.43%), distance rule 9.71% (536 sweeps, 64 s)
+  default, draw 2, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 78 s)
+  default, draw 2, fixed pressure, TF 100 um: segments lost 38.0%; anoxic: 3-D reference 8.64%, 20-um grid 8.31% (top of ring 7.52%), distance rule 15.32% (539 sweeps, 63 s)
+  default, draw 2, fixed flow, TF 150 um: segments lost 39.2%; anoxic: 3-D reference 8.64%, 20-um grid 8.31% (top of ring 7.52%), distance rule 15.32% (539 sweeps, 69 s)
+  default, draw 3, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 77 s)
+  default, draw 3, fixed pressure, TF 100 um: segments lost 16.5%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 1.14% (538 sweeps, 72 s)
+  default, draw 3, fixed flow, TF 150 um: segments lost 20.3%; anoxic: 3-D reference 0.63%, 20-um grid 0.64% (top of ring 0.58%), distance rule 1.25% (538 sweeps, 69 s)
+  default, draw 4, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 77 s)
+  default, draw 4, fixed pressure, TF 100 um: segments lost 46.8%; anoxic: 3-D reference 14.4%, 20-um grid 14.04% (top of ring 13.07%), distance rule 21.66% (531 sweeps, 47 s)
+  default, draw 4, fixed flow, TF 150 um: segments lost 45.6%; anoxic: 3-D reference 14.34%, 20-um grid 14.0% (top of ring 13.05%), distance rule 21.66% (531 sweeps, 40 s)
+  default, draw 5, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 44 s)
+  default, draw 5, fixed pressure, TF 100 um: segments lost 70.9%; anoxic: 3-D reference 47.46%, 20-um grid 47.32% (top of ring 46.78%), distance rule 52.3% (525 sweeps, 39 s)
+  default, draw 5, fixed flow, TF 150 um: segments lost 55.7%; anoxic: 3-D reference 37.78%, 20-um grid 37.73% (top of ring 37.29%), distance rule 41.17% (534 sweeps, 40 s)
+  default, draw 6, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 44 s)
+  default, draw 6, fixed pressure, TF 100 um: segments lost 30.4%; anoxic: 3-D reference 0.93%, 20-um grid 0.37% (top of ring 0.0%), distance rule 7.93% (537 sweeps, 42 s)
+  default, draw 6, fixed flow, TF 150 um: segments lost 38.0%; anoxic: 3-D reference 4.21%, 20-um grid 3.42% (top of ring 2.91%), distance rule 11.7% (537 sweeps, 42 s)
+  default, draw 7, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 44 s)
+  default, draw 7, fixed pressure, TF 100 um: segments lost 40.5%; anoxic: 3-D reference 5.17%, 20-um grid 4.79% (top of ring 4.18%), distance rule 11.71% (535 sweeps, 42 s)
+  default, draw 7, fixed flow, TF 150 um: segments lost 51.9%; anoxic: 3-D reference 15.67%, 20-um grid 15.26% (top of ring 14.48%), distance rule 24.0% (537 sweeps, 40 s)
+  default, draw 8, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 43 s)
+  default, draw 8, fixed pressure, TF 100 um: segments lost 36.7%; anoxic: 3-D reference 10.03%, 20-um grid 9.46% (top of ring 9.09%), distance rule 14.42% (532 sweeps, 40 s)
+  default, draw 8, fixed flow, TF 150 um: segments lost 36.7%; anoxic: 3-D reference 10.03%, 20-um grid 9.46% (top of ring 9.09%), distance rule 14.42% (532 sweeps, 40 s)
+  default, draw 9, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 44 s)
+  default, draw 9, fixed pressure, TF 100 um: segments lost 53.2%; anoxic: 3-D reference 34.28%, 20-um grid 33.6% (top of ring 33.33%), distance rule 37.37% (524 sweeps, 39 s)
+  default, draw 9, fixed flow, TF 150 um: segments lost 22.8%; anoxic: 3-D reference 0.1%, 20-um grid 0.0% (top of ring 0.0%), distance rule 3.38% (536 sweeps, 43 s)
+  default, draw 10, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 46 s)
+  default, draw 10, fixed pressure, TF 100 um: segments lost 67.1%; anoxic: 3-D reference 34.46%, 20-um grid 33.75% (top of ring 32.88%), distance rule 41.66% (522 sweeps, 38 s)
+  default, draw 10, fixed flow, TF 150 um: segments lost 57.0%; anoxic: 3-D reference 25.57%, 20-um grid 25.27% (top of ring 24.58%), distance rule 30.84% (537 sweeps, 39 s)
+  default, draw 11, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 42 s)
+  default, draw 11, fixed pressure, TF 100 um: segments lost 32.9%; anoxic: 3-D reference 7.89%, 20-um grid 7.36% (top of ring 6.92%), distance rule 12.05% (532 sweeps, 39 s)
+  default, draw 11, fixed flow, TF 150 um: segments lost 36.7%; anoxic: 3-D reference 13.36%, 20-um grid 12.93% (top of ring 12.33%), distance rule 18.21% (535 sweeps, 39 s)
+  default, draw 12, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 43 s)
+  default, draw 12, fixed pressure, TF 100 um: segments lost 21.5%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 2.27% (537 sweeps, 42 s)
+  default, draw 12, fixed flow, TF 150 um: segments lost 25.3%; anoxic: 3-D reference 0.62%, 20-um grid 0.57% (top of ring 0.5%), distance rule 3.46% (540 sweeps, 41 s)
+  default, draw 13, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 45 s)
+  default, draw 13, fixed pressure, TF 100 um: segments lost 68.4%; anoxic: 3-D reference 29.27%, 20-um grid 29.44% (top of ring 28.32%), distance rule 37.81% (540 sweeps, 40 s)
+  default, draw 13, fixed flow, TF 150 um: segments lost 58.2%; anoxic: 3-D reference 16.81%, 20-um grid 16.72% (top of ring 15.48%), distance rule 26.31% (543 sweeps, 41 s)
+  default, draw 14, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 45 s)
+  default, draw 14, fixed pressure, TF 100 um: segments lost 40.5%; anoxic: 3-D reference 15.51%, 20-um grid 15.34% (top of ring 14.57%), distance rule 21.8% (536 sweeps, 44 s)
+  default, draw 14, fixed flow, TF 150 um: segments lost 43.0%; anoxic: 3-D reference 18.31%, 20-um grid 17.97% (top of ring 17.3%), distance rule 24.31% (534 sweeps, 41 s)
+  default, draw 15, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 43 s)
+  default, draw 15, fixed pressure, TF 100 um: segments lost 64.6%; anoxic: 3-D reference 30.88%, 20-um grid 29.95% (top of ring 29.42%), distance rule 37.92% (521 sweeps, 39 s)
+  default, draw 15, fixed flow, TF 150 um: segments lost 34.2%; anoxic: 3-D reference 1.78%, 20-um grid 1.47% (top of ring 1.12%), distance rule 6.92% (538 sweeps, 45 s)
+  default, draw 16, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 0.0% (539 sweeps, 51 s)
+  default, draw 16, fixed pressure, TF 100 um: segments lost 38.0%; anoxic: 3-D reference 17.69%, 20-um grid 17.4% (top of ring 17.08%), distance rule 20.93% (534 sweeps, 40 s)
+  default, draw 16, fixed flow, TF 150 um: segments lost 34.2%; anoxic: 3-D reference 5.08%, 20-um grid 4.53% (top of ring 3.8%), distance rule 10.56% (537 sweeps, 40 s)
+  measured, draw 1, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 1, fixed pressure, TF 100 um: segments lost 13.9%; anoxic: 3-D reference 2.22%, 20-um grid 1.51% (top of ring 0.32%), distance rule 19.39% (525 sweeps, 40 s)
+  measured, draw 1, fixed flow, TF 150 um: segments lost 27.8%; anoxic: 3-D reference 17.87%, 20-um grid 16.87% (top of ring 15.46%), distance rule 31.25% (519 sweeps, 40 s)
+  measured, draw 2, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 44 s)
+  measured, draw 2, fixed pressure, TF 100 um: segments lost 38.0%; anoxic: 3-D reference 28.42%, 20-um grid 27.84% (top of ring 25.93%), distance rule 39.12% (519 sweeps, 41 s)
+  measured, draw 2, fixed flow, TF 150 um: segments lost 39.2%; anoxic: 3-D reference 28.64%, 20-um grid 28.08% (top of ring 25.99%), distance rule 39.35% (514 sweeps, 41 s)
+  measured, draw 3, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 41 s)
+  measured, draw 3, fixed pressure, TF 100 um: segments lost 16.5%; anoxic: 3-D reference 7.14%, 20-um grid 6.69% (top of ring 5.25%), distance rule 22.63% (522 sweeps, 40 s)
+  measured, draw 3, fixed flow, TF 150 um: segments lost 20.3%; anoxic: 3-D reference 7.93%, 20-um grid 7.22% (top of ring 5.4%), distance rule 23.28% (515 sweeps, 40 s)
+  measured, draw 4, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 4, fixed pressure, TF 100 um: segments lost 46.8%; anoxic: 3-D reference 37.62%, 20-um grid 36.94% (top of ring 34.84%), distance rule 46.03% (511 sweeps, 37 s)
+  measured, draw 4, fixed flow, TF 150 um: segments lost 45.6%; anoxic: 3-D reference 37.23%, 20-um grid 36.61% (top of ring 34.62%), distance rule 45.81% (511 sweeps, 38 s)
+  measured, draw 5, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 41 s)
+  measured, draw 5, fixed pressure, TF 100 um: segments lost 70.9%; anoxic: 3-D reference 63.7%, 20-um grid 63.49% (top of ring 61.99%), distance rule 68.53% (512 sweeps, 36 s)
+  measured, draw 5, fixed flow, TF 150 um: segments lost 55.7%; anoxic: 3-D reference 50.15%, 20-um grid 50.06% (top of ring 48.93%), distance rule 57.6% (518 sweeps, 37 s)
+  measured, draw 6, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 41 s)
+  measured, draw 6, fixed pressure, TF 100 um: segments lost 30.4%; anoxic: 3-D reference 21.79%, 20-um grid 21.1% (top of ring 19.01%), distance rule 33.62% (520 sweeps, 38 s)
+  measured, draw 6, fixed flow, TF 150 um: segments lost 38.0%; anoxic: 3-D reference 27.95%, 20-um grid 27.2% (top of ring 24.79%), distance rule 38.23% (520 sweeps, 38 s)
+  measured, draw 7, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 42 s)
+  measured, draw 7, fixed pressure, TF 100 um: segments lost 40.5%; anoxic: 3-D reference 28.33%, 20-um grid 27.75% (top of ring 25.26%), distance rule 38.66% (516 sweeps, 39 s)
+  measured, draw 7, fixed flow, TF 150 um: segments lost 51.9%; anoxic: 3-D reference 41.46%, 20-um grid 41.07% (top of ring 38.88%), distance rule 49.35% (512 sweeps, 39 s)
+  measured, draw 8, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 8, fixed pressure, TF 100 um: segments lost 36.7%; anoxic: 3-D reference 26.87%, 20-um grid 25.8% (top of ring 24.01%), distance rule 38.05% (517 sweeps, 39 s)
+  measured, draw 8, fixed flow, TF 150 um: segments lost 36.7%; anoxic: 3-D reference 26.87%, 20-um grid 25.8% (top of ring 24.01%), distance rule 38.05% (517 sweeps, 38 s)
+  measured, draw 9, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 9, fixed pressure, TF 100 um: segments lost 53.2%; anoxic: 3-D reference 45.75%, 20-um grid 44.84% (top of ring 43.45%), distance rule 53.95% (511 sweeps, 38 s)
+  measured, draw 9, fixed flow, TF 150 um: segments lost 22.8%; anoxic: 3-D reference 13.49%, 20-um grid 12.53% (top of ring 10.75%), distance rule 27.0% (515 sweeps, 39 s)
+  measured, draw 10, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 10, fixed pressure, TF 100 um: segments lost 67.1%; anoxic: 3-D reference 58.57%, 20-um grid 57.9% (top of ring 55.87%), distance rule 63.24% (495 sweeps, 37 s)
+  measured, draw 10, fixed flow, TF 150 um: segments lost 57.0%; anoxic: 3-D reference 46.39%, 20-um grid 45.72% (top of ring 43.53%), distance rule 53.62% (513 sweeps, 37 s)
+  measured, draw 11, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 42 s)
+  measured, draw 11, fixed pressure, TF 100 um: segments lost 32.9%; anoxic: 3-D reference 23.45%, 20-um grid 22.68% (top of ring 20.92%), distance rule 35.33% (511 sweeps, 38 s)
+  measured, draw 11, fixed flow, TF 150 um: segments lost 36.7%; anoxic: 3-D reference 28.51%, 20-um grid 27.93% (top of ring 26.47%), distance rule 39.74% (514 sweeps, 38 s)
+  measured, draw 12, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 12, fixed pressure, TF 100 um: segments lost 21.5%; anoxic: 3-D reference 12.76%, 20-um grid 12.5% (top of ring 10.36%), distance rule 26.33% (520 sweeps, 40 s)
+  measured, draw 12, fixed flow, TF 150 um: segments lost 25.3%; anoxic: 3-D reference 15.89%, 20-um grid 15.52% (top of ring 13.16%), distance rule 28.61% (518 sweeps, 40 s)
+  measured, draw 13, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 41 s)
+  measured, draw 13, fixed pressure, TF 100 um: segments lost 68.4%; anoxic: 3-D reference 58.96%, 20-um grid 59.12% (top of ring 56.96%), distance rule 63.33% (512 sweeps, 38 s)
+  measured, draw 13, fixed flow, TF 150 um: segments lost 58.2%; anoxic: 3-D reference 48.38%, 20-um grid 48.46% (top of ring 46.16%), distance rule 54.49% (514 sweeps, 39 s)
+  measured, draw 14, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 43 s)
+  measured, draw 14, fixed pressure, TF 100 um: segments lost 40.5%; anoxic: 3-D reference 32.53%, 20-um grid 32.3% (top of ring 30.58%), distance rule 42.92% (516 sweeps, 39 s)
+  measured, draw 14, fixed flow, TF 150 um: segments lost 43.0%; anoxic: 3-D reference 34.5%, 20-um grid 33.96% (top of ring 32.25%), distance rule 44.63% (516 sweeps, 39 s)
+  measured, draw 15, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 42 s)
+  measured, draw 15, fixed pressure, TF 100 um: segments lost 64.6%; anoxic: 3-D reference 56.56%, 20-um grid 55.73% (top of ring 53.59%), distance rule 61.46% (503 sweeps, 36 s)
+  measured, draw 15, fixed flow, TF 150 um: segments lost 34.2%; anoxic: 3-D reference 21.96%, 20-um grid 21.07% (top of ring 18.78%), distance rule 33.82% (518 sweeps, 40 s)
+  measured, draw 16, every segment open: segments lost 0.0%; anoxic: 3-D reference 0.0%, 20-um grid 0.0% (top of ring 0.0%), distance rule 16.94% (529 sweeps, 42 s)
+  measured, draw 16, fixed pressure, TF 100 um: segments lost 38.0%; anoxic: 3-D reference 29.66%, 20-um grid 29.53% (top of ring 27.97%), distance rule 40.87% (521 sweeps, 38 s)
+  measured, draw 16, fixed flow, TF 150 um: segments lost 34.2%; anoxic: 3-D reference 22.93%, 20-um grid 22.18% (top of ring 20.2%), distance rule 34.76% (516 sweeps, 40 s)
+  (96 cases in 4274 s)
+
+Part 3. The fast rules against the 3-D reference (the networks after the cascade; part D's tolerances: bias within 2 points, limits of agreement within 5)
+  default values (60 mmHg at the wall, 7.0 mmHg/s):
+    20-um grid:            bias -0.33 points [-0.44, -0.22], limits of agreement -0.85 to 0.19; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+    at the top of its ring: bias -0.84 points [-1.03, -0.64], limits of agreement -1.75 to 0.06; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+    distance rule:         bias 5.09 points [3.98, 6.19], limits of agreement 0.43 to 9.75; 46.9% of 32 cases within 5 points (16 draws)  -> outside the tolerances
+    every segment open: 3-D reference 0.0%, 20-um grid 0.0%, distance rule 0.0%
+  values measured in a rat carcinoma (26 mmHg, 10.7 mmHg/s):
+    20-um grid:            bias -0.58 points [-0.72, -0.43], limits of agreement -1.2 to 0.04; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+    at the top of its ring: bias -2.46 points [-2.65, -2.26], limits of agreement -3.38 to -1.54; 100.0% of 32 cases within 5 points (16 draws)  -> outside the tolerances
+    distance rule:         bias 10.27 points [8.86, 11.66], limits of agreement 3.9 to 16.63; 12.5% of 32 cases within 5 points (16 draws)  -> outside the tolerances
+    every segment open: 3-D reference 0.0%, 20-um grid 0.0%, distance rule 16.94%
+
+  default, every segment open: 3-D slab 0.0% against part D's 2-D discs 0.0% on the same 16 draws
+  default, fixed pressure, TF 100 um: 3-D slab 16.0% against part D's 2-D discs 16.8% on the same 16 draws
+  default, fixed flow, TF 150 um: 3-D slab 11.3% against part D's 2-D discs 12.0% on the same 16 draws
+  measured, every segment open: 3-D slab 0.0% against part D's 2-D discs 0.0% on the same 16 draws
+  measured, fixed pressure, TF 100 um: 3-D slab 33.4% against part D's 2-D discs 35.1% on the same 16 draws
+  measured, fixed flow, TF 150 um: 3-D slab 29.4% against part D's 2-D discs 31.2% on the same 16 draws
+
+Checks
+PASS  every 3-D solution converged (4-um reference to 1e-6 mmHg a sweep; 20-um grid to 1e-7)
+
+1 of 1 checks passed

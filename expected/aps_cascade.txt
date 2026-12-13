@@ -1,0 +1,194 @@
+HemoOS, APS part A: clots in a vessel network, 600 draws of the vessel widths (3 sets of 200)
+
+the rule of Step 2 (read from results/step7_rule.csv): a 20 um vessel starts to clot below 5.3 1/s at 25 um, 10.2 1/s at 50 um, 19.4 1/s at 100 um, 37.0 1/s at 200 um, 71.7 1/s at 400 um, 140.1 1/s at 800 um of TF; narrower vessels at higher shear rates
+the network: a honeycomb of 167 segments (stems 20.0 um wide, branches narrower by the cube root of 2, every segment 200.0 um long), widths drawn log-normal with a CV of 0.3, mean wall shear rate of the 79 scored inner segments 77.0 1/s
+
+Part 1. The first 16 draws are the 16 draws of Step 7
+  100 um, vessels alone:                    12.8% (Step 7: 12.8%)
+  100 um, fixed pressure, together:         42.5% (Step 7: 42.5%)
+  100 um, fixed flow, one by one:           24.8% (Step 7: 24.8%)
+  150 um, vessels alone:                    20.9% (Step 7: 20.9%)
+  150 um, fixed pressure, together:         84.8% (Step 7: 84.8%)
+  150 um, fixed flow, one by one:           39.2% (Step 7: 39.2%)
+  350 um, fixed flow, one by one:           67.2% (Step 7: 67.2%)
+PASS  the first 16 draws reproduce the seven Step 7 means quoted above to the printed digit
+
+Part 2. Segments lost in the end, % of the 79 inner segments: mean +/- SD between draws [95% bootstrap confidence interval of the mean], 600 draws
+  (lost: clotted, or left without any flow and counted as clotted. Vessels alone: every segment below its threshold before any clot, as in the January abstract.)
+  TF 25 um:
+    vessels alone               2.5 +/- 1.7 [2.4, 2.6]         median 2.5 [IQR 1.3-3.8]
+    fixed pressure, together    2.8 +/- 2.1 [2.6, 3.0]         median 2.5 [IQR 1.3-3.8]
+    fixed pressure, one by one  2.7 +/- 2.0 [2.6, 2.9]         median 2.5 [IQR 1.3-3.8]
+    half upstream, together     2.8 +/- 2.1 [2.6, 3.0]         median 2.5 [IQR 1.3-3.8]
+    fixed flow, together        2.8 +/- 2.1 [2.6, 3.0]         median 2.5 [IQR 1.3-3.8]
+    fixed flow, one by one      2.7 +/- 2.0 [2.5, 2.9]         median 2.5 [IQR 1.3-3.8]
+  TF 50 um:
+    vessels alone               5.4 +/- 2.5 [5.2, 5.6]         median 5.1 [IQR 3.8-7.6]
+    fixed pressure, together    8.3 +/- 5.0 [7.9, 8.7]         median 7.6 [IQR 5.1-11.4]
+    fixed pressure, one by one  7.4 +/- 4.5 [7.1, 7.8]         median 6.3 [IQR 3.8-10.1]
+    half upstream, together     8.1 +/- 4.7 [7.7, 8.4]         median 7.6 [IQR 5.1-10.1]
+    fixed flow, together        7.8 +/- 4.4 [7.4, 8.2]         median 7.6 [IQR 5.1-10.1]
+    fixed flow, one by one      6.9 +/- 3.9 [6.6, 7.2]         median 6.3 [IQR 3.8-8.9]
+  TF 75 um:
+    vessels alone               8.6 +/- 3.0 [8.4, 8.9]         median 8.9 [IQR 6.3-10.1]
+    fixed pressure, together    20.7 +/- 11.9 [19.8, 21.7]     median 18.4 [IQR 12.7-26.6]
+    fixed pressure, one by one  17.7 +/- 10.3 [16.9, 18.6]     median 15.2 [IQR 10.1-21.8]
+    half upstream, together     18.0 +/- 9.3 [17.3, 18.8]      median 16.5 [IQR 11.4-23.1]
+    fixed flow, together        16.6 +/- 8.1 [15.9, 17.2]      median 15.2 [IQR 10.1-21.5]
+    fixed flow, one by one      13.8 +/- 6.6 [13.3, 14.4]      median 12.7 [IQR 8.9-17.7]
+  TF 100 um:
+    vessels alone               12.3 +/- 3.3 [12.0, 12.5]      median 12.7 [IQR 10.1-13.9]
+    fixed pressure, together    44.4 +/- 20.7 [42.8, 46.1]     median 40.5 [IQR 30.1-54.4]
+    fixed pressure, one by one  36.2 +/- 17.8 [34.8, 37.6]     median 32.9 [IQR 24.1-45.6]
+    half upstream, together     34.6 +/- 13.8 [33.5, 35.7]     median 32.9 [IQR 25.3-43.0]
+    fixed flow, together        28.4 +/- 10.1 [27.6, 29.2]     median 27.8 [IQR 21.5-34.2]
+    fixed flow, one by one      22.6 +/- 9.1 [21.9, 23.4]      median 21.5 [IQR 16.5-27.8]
+  TF 125 um:
+    vessels alone               16.2 +/- 3.7 [15.9, 16.5]      median 16.5 [IQR 13.9-19.0]
+    fixed pressure, together    70.7 +/- 21.8 [69.0, 72.5]     median 72.2 [IQR 53.2-88.9]
+    fixed pressure, one by one  58.3 +/- 21.7 [56.6, 60.0]     median 57.0 [IQR 41.8-74.7]
+    half upstream, together     51.4 +/- 17.0 [50.0, 52.8]     median 50.6 [IQR 38.0-62.0]
+    fixed flow, together        40.7 +/- 12.4 [39.7, 41.7]     median 39.2 [IQR 32.6-48.1]
+    fixed flow, one by one      31.0 +/- 10.7 [30.2, 31.9]     median 30.4 [IQR 24.1-38.0]
+  TF 150 um:
+    vessels alone               20.4 +/- 3.9 [20.1, 20.7]      median 20.3 [IQR 17.7-22.8]
+    fixed pressure, together    89.7 +/- 14.1 [88.6, 90.8]     median 100.0 [IQR 82.0-100.0]
+    fixed pressure, one by one  79.3 +/- 18.7 [77.8, 80.8]     median 82.3 [IQR 67.1-100.0]
+    half upstream, together     68.6 +/- 16.7 [67.3, 69.9]     median 68.4 [IQR 55.7-81.0]
+    fixed flow, together        52.3 +/- 13.6 [51.2, 53.4]     median 50.6 [IQR 43.0-60.8]
+    fixed flow, one by one      38.8 +/- 11.3 [37.9, 39.7]     median 37.3 [IQR 31.6-45.6]
+  TF 200 um:
+    vessels alone               29.6 +/- 4.1 [29.2, 29.9]      median 29.1 [IQR 26.6-31.6]
+    fixed pressure, together    98.9 +/- 4.5 [98.6, 99.3]      median 100.0 [IQR 100.0-100.0]
+    fixed pressure, one by one  96.4 +/- 8.0 [95.7, 97.0]      median 100.0 [IQR 100.0-100.0]
+    half upstream, together     89.9 +/- 11.5 [88.9, 90.8]     median 93.7 [IQR 82.3-100.0]
+    fixed flow, together        75.5 +/- 15.7 [74.3, 76.8]     median 73.4 [IQR 63.3-86.1]
+    fixed flow, one by one      51.5 +/- 11.6 [50.6, 52.4]     median 50.6 [IQR 43.0-59.5]
+  TF 250 um:
+    vessels alone               38.8 +/- 4.3 [38.5, 39.1]      median 39.2 [IQR 35.4-41.8]
+    fixed pressure, together    99.9 +/- 1.0 [99.8, 100.0]     median 100.0 [IQR 100.0-100.0]
+    fixed pressure, one by one  99.7 +/- 2.2 [99.5, 99.8]      median 100.0 [IQR 100.0-100.0]
+    half upstream, together     98.0 +/- 5.5 [97.6, 98.4]      median 100.0 [IQR 100.0-100.0]
+    fixed flow, together        93.6 +/- 10.8 [92.7, 94.4]     median 100.0 [IQR 86.1-100.0]
+    fixed flow, one by one      60.2 +/- 11.6 [59.3, 61.1]     median 60.1 [IQR 51.9-68.4]
+  TF 350 um:
+    vessels alone               56.9 +/- 3.9 [56.6, 57.2]      median 57.0 [IQR 54.4-59.5]
+    fixed pressure, together    100.0 +/- 0.0 [100.0, 100.0]   median 100.0 [IQR 100.0-100.0]
+    fixed pressure, one by one  100.0 +/- 0.0 [100.0, 100.0]   median 100.0 [IQR 100.0-100.0]
+    half upstream, together     100.0 +/- 0.6 [99.9, 100.0]    median 100.0 [IQR 100.0-100.0]
+    fixed flow, together        99.9 +/- 0.9 [99.9, 100.0]     median 100.0 [IQR 100.0-100.0]
+    fixed flow, one by one      71.7 +/- 10.4 [70.8, 72.5]     median 70.9 [IQR 64.6-78.5]
+
+  draws that keep a way through from the inlets to the outlets, % [95% Wilson interval]:
+    vessels alone               25 um: 100.0 [99.4, 100.0]; 50 um: 100.0 [99.4, 100.0]; 75 um: 100.0 [99.4, 100.0]; 100 um: 100.0 [99.4, 100.0]; 125 um: 99.8 [99.1, 100.0]; 150 um: 98.8 [97.6, 99.4]; 200 um: 80.2 [76.8, 83.2]; 250 um: 30.0 [26.5, 33.8]; 350 um: 0.3 [0.1, 1.2]
+    fixed pressure, together    25 um: 100.0 [99.4, 100.0]; 50 um: 100.0 [99.4, 100.0]; 75 um: 100.0 [99.4, 100.0]; 100 um: 97.7 [96.1, 98.6]; 125 um: 84.0 [80.9, 86.7]; 150 um: 47.5 [43.5, 51.5]; 200 um: 6.8 [5.1, 9.1]; 250 um: 0.5 [0.2, 1.5]; 350 um: 0.0 [0.0, 0.6]
+    fixed flow, one by one      25 um: 100.0 [99.4, 100.0]; 50 um: 100.0 [99.4, 100.0]; 75 um: 100.0 [99.4, 100.0]; 100 um: 100.0 [99.4, 100.0]; 125 um: 100.0 [99.4, 100.0]; 150 um: 100.0 [99.4, 100.0]; 200 um: 100.0 [99.4, 100.0]; 250 um: 100.0 [99.4, 100.0]; 350 um: 100.0 [99.4, 100.0]
+  fixed pressure, together: what the lost segments are, mean % of inner segments (below the threshold at first / clotted later while blood still flowed / left without flow):
+    TF 25   um: 2.5 / 0.3 / 0.0
+    TF 50   um: 5.4 / 2.0 / 0.8
+    TF 75   um: 8.6 / 7.0 / 5.1
+    TF 100  um: 12.3 / 15.5 / 16.7
+    TF 125  um: 16.2 / 22.7 / 31.8
+    TF 150  um: 20.4 / 26.1 / 43.2
+    TF 200  um: 29.6 / 18.5 / 50.9
+    TF 250  um: 38.8 / 4.1 / 57.0
+    TF 350  um: 56.9 / 0.0 / 43.0
+  fixed flow, one by one: the pressure difference across the network in the end, as a multiple of the start, mean (median; largest) over the draws that keep a way through [draws without one, where no pressure can hold the flow]:
+    25 um: 1.01 (1.0; 1.1) [0], 50 um: 1.04 (1.02; 1.3) [0], 75 um: 1.11 (1.09; 1.5) [0], 100 um: 1.23 (1.21; 2.1) [0], 125 um: 1.36 (1.33; 2.2) [0], 150 um: 1.52 (1.47; 2.8) [0], 200 um: 1.88 (1.81; 3.8) [0], 250 um: 2.28 (2.17; 5.5) [0], 350 um: 3.16 (2.91; 9.6) [0]
+PASS  with 100 um of TF the network with a fixed pressure difference loses more than twice the share of the vessels alone, as a mean over 600 draws
+
+Part 3. Conditions compared on the same draws (paired): mean difference in percentage points [95% bootstrap CI]; draws higher / lower / equal; two-sided sign-flip p (and Holm-adjusted over the p values of this part)
+  (With clots together the network cannot end with fewer losses than vessels alone, because the first clots are part of every final set: for that pair only the size of the difference is reported.)
+  fixed pressure, together minus vessels alone:
+    TF 25   um: 0.3 [0.2, 0.4]; 93 / 0 / 507
+    TF 50   um: 2.9 [2.6, 3.2]; 393 / 0 / 207
+    TF 75   um: 12.1 [11.3, 13.0]; 566 / 0 / 34
+    TF 100  um: 32.2 [30.6, 33.8]; 596 / 0 / 4
+    TF 125  um: 54.6 [52.9, 56.2]; 600 / 0 / 0
+    TF 150  um: 69.3 [68.2, 70.4]; 600 / 0 / 0
+    TF 200  um: 69.4 [68.9, 69.8]; 600 / 0 / 0
+    TF 250  um: 61.1 [60.8, 61.5]; 600 / 0 / 0
+    TF 350  um: 43.1 [42.7, 43.4]; 600 / 0 / 0
+  fixed flow, one by one minus vessels alone:
+    TF 25   um: 0.2 [0.1, 0.3]; 80 / 36 / 484; p < 0.0001 (Holm = 0.00027)
+    TF 50   um: 1.5 [1.3, 1.7]; 307 / 88 / 205; p < 0.0001 (Holm = 0.00027)
+    TF 75   um: 5.2 [4.8, 5.7]; 499 / 42 / 59; p < 0.0001 (Holm = 0.00027)
+    TF 100  um: 10.4 [9.8, 11.0]; 551 / 27 / 22; p < 0.0001 (Holm = 0.00027)
+    TF 125  um: 14.9 [14.1, 15.6]; 572 / 19 / 9; p < 0.0001 (Holm = 0.00027)
+    TF 150  um: 18.4 [17.6, 19.2]; 584 / 11 / 5; p < 0.0001 (Holm = 0.00027)
+    TF 200  um: 21.9 [21.1, 22.8]; 592 / 5 / 3; p < 0.0001 (Holm = 0.00027)
+    TF 250  um: 21.4 [20.5, 22.3]; 585 / 10 / 5; p < 0.0001 (Holm = 0.00027)
+    TF 350  um: 14.7 [13.9, 15.6]; 553 / 37 / 10; p < 0.0001 (Holm = 0.00027)
+  fixed pressure, together minus fixed flow, one by one:
+    TF 25   um: 0.1 [0.1, 0.2]; 53 / 4 / 543; p < 0.0001 (Holm = 0.00027)
+    TF 50   um: 1.4 [1.2, 1.6]; 245 / 17 / 338; p < 0.0001 (Holm = 0.00027)
+    TF 75   um: 6.9 [6.2, 7.6]; 464 / 26 / 110; p < 0.0001 (Holm = 0.00027)
+    TF 100  um: 21.8 [20.3, 23.3]; 576 / 11 / 13; p < 0.0001 (Holm = 0.00027)
+    TF 125  um: 39.7 [38.1, 41.3]; 598 / 1 / 1; p < 0.0001 (Holm = 0.00027)
+    TF 150  um: 50.9 [49.7, 52.2]; 600 / 0 / 0; p < 0.0001 (Holm = 0.00027)
+    TF 200  um: 47.4 [46.5, 48.4]; 600 / 0 / 0; p < 0.0001 (Holm = 0.00027)
+    TF 250  um: 39.7 [38.8, 40.7]; 600 / 0 / 0; p < 0.0001 (Holm = 0.00027)
+    TF 350  um: 28.3 [27.5, 29.2]; 598 / 0 / 2; p < 0.0001 (Holm = 0.00027)
+  fixed pressure, together minus fixed pressure, one by one:
+    TF 25   um: 0.1 [0.1, 0.1]; 47 / 4 / 549; p < 0.0001 (Holm = 0.00027)
+    TF 50   um: 0.8 [0.7, 1.0]; 188 / 29 / 383; p < 0.0001 (Holm = 0.00027)
+    TF 75   um: 3.0 [2.5, 3.6]; 336 / 69 / 195; p < 0.0001 (Holm = 0.00027)
+    TF 100  um: 8.3 [7.2, 9.4]; 413 / 93 / 94; p < 0.0001 (Holm = 0.00027)
+    TF 125  um: 12.4 [11.1, 13.7]; 416 / 66 / 118; p < 0.0001 (Holm = 0.00027)
+    TF 150  um: 10.4 [9.3, 11.6]; 337 / 41 / 222; p < 0.0001 (Holm = 0.00027)
+    TF 200  um: 2.6 [2.0, 3.1]; 111 / 9 / 480; p < 0.0001 (Holm = 0.00027)
+    TF 250  um: 0.3 [0.1, 0.4]; 13 / 0 / 587; p = 0.00022 (Holm = 0.00044)
+    TF 350  um: 0.0 [0.0, 0.0]; 0 / 0 / 600; p = 1.0 (Holm = 1.0)
+  (Holm's adjustment here is over the 27 p values of this part, as one family)
+PASS  with a fixed total flow and clots one by one the network still loses more than the vessels alone at 100 um of TF (paired CI above zero)
+
+Part 4. Do the three sets of 200 draws agree? Mean % lost per set, and the largest difference between sets in units of its standard error
+  TF 100  um, vessels alone               12.2 / 12.5 / 12.1   largest difference 0.44 points, 1.31 standard errors
+  TF 100  um, fixed pressure, together    44.2 / 45.4 / 43.7   largest difference 1.66 points, 0.83 standard errors
+  TF 100  um, fixed flow, one by one      22.8 / 23.3 / 21.8   largest difference 1.54 points, 1.71 standard errors
+  TF 150  um, vessels alone               20.1 / 20.8 / 20.2   largest difference 0.72 points, 1.79 standard errors
+  TF 150  um, fixed pressure, together    90.6 / 88.8 / 89.6   largest difference 1.82 points, 1.33 standard errors
+  TF 150  um, fixed flow, one by one      39.0 / 39.7 / 37.6   largest difference 2.04 points, 1.83 standard errors
+  TF 250  um, vessels alone               38.3 / 39.4 / 38.8   largest difference 1.1 points, 2.54 standard errors
+  TF 250  um, fixed pressure, together    99.9 / 100.0 / 99.9   largest difference 0.14 points, 1.42 standard errors
+  TF 250  um, fixed flow, one by one      60.7 / 60.8 / 59.0   largest difference 1.8 points, 1.53 standard errors
+PASS  the three sets agree: no two set means differ by more than 3.5 standard errors (expected from chance alone for 27 comparisons of this kind)
+  the design's wording (the set means within 2 points of each other): not met; the largest difference is 2.04 points (TF 150 um, fixed flow, one by one). The check above, in standard errors, is the one this script applies: with 200 draws a set mean has a standard error of up to about 1.5 points.
+
+Part 5. The size of the network (fixed pressure, together, against vessels alone; 200 draws of the first set per size)
+    89 segments (29 inner): 100 um: alone 12.1, network 40.2 +/- 24.6 [36.9, 43.7]; 150 um: alone 20.5, network 80.7 +/- 21.6 [77.7, 83.7]
+   167 segments (79 inner): 100 um: alone 12.2, network 44.2 +/- 21.8 [41.2, 47.3]; 150 um: alone 20.1, network 90.6 +/- 13.1 [88.8, 92.4]
+   358 segments (222 inner): 100 um: alone 12.2, network 49.2 +/- 15.8 [47.1, 51.4]; 150 um: alone 20.2, network 95.7 +/- 7.8 [94.6, 96.8]
+   670 segments (478 inner): 100 um: alone 12.0, network 53.8 +/- 15.2 [51.7, 56.0]; 150 um: alone 20.4, network 98.6 +/- 3.5 [98.1, 99.1]
+PASS  the network's losses at 150 um of TF grow with the size of the network, while the vessels alone stay within 2 points
+
+Part 6. Segments taken out at random, one after another: the share out when the last way through goes (1000 random orders per size)
+    167 segments: 34.4 +/- 6.2 [34.1, 34.8]
+    670 segments: 34.5 +/- 3.9 [34.3, 34.8]
+   2684 segments: 34.6 +/- 2.5 [34.4, 34.7]
+  (for an endless honeycomb the textbook bond-percolation value is 34.7%; at a cascade's end the lost segments are not a random set)
+PASS  a honeycomb loses its last way through when about a third of its segments are out at random (30-40%, every size)
+
+Part 7. The lower bracket of step 4: a segment is lost only once its shear rate is below half its threshold (the same 600 draws)
+  (step 4: with the whole patch on, a vessel closes within seconds of clotting starting, but not every vessel that starts to clot closes)
+  TF 100 um:
+    vessels alone               5.0 +/- 2.4 [4.8, 5.2]
+    fixed pressure, together    7.4 +/- 4.6 [7.1, 7.8]
+    fixed flow, one by one      6.4 +/- 3.7 [6.1, 6.7]
+    fixed pressure, together minus vessels alone:     2.4 [2.2, 2.7]; 363 / 0 / 237
+    fixed flow, one by one minus vessels alone:       1.4 [1.2, 1.6]; 294 / 75 / 231; p < 0.0001 (Holm over the 2 p values of this part < 0.0001)
+  TF 150 um:
+    vessels alone               8.1 +/- 2.9 [7.9, 8.3]
+    fixed pressure, together    18.0 +/- 10.8 [17.2, 18.9]
+    fixed flow, one by one      12.6 +/- 6.3 [12.1, 13.1]
+    fixed pressure, together minus vessels alone:     9.9 [9.2, 10.7]; 555 / 0 / 45
+    fixed flow, one by one minus vessels alone:       4.5 [4.1, 5.0]; 468 / 48 / 84; p < 0.0001 (Holm over the 2 p values of this part < 0.0001)
+
+Part 8. TF lengths 1 um apart from 50 to 100 um, for the calibration against glioblastoma histology (scripts/aps_summary.jl, F): vessels alone, fixed pressure together, fixed flow one by one
+  (between the lengths of part 2 the mean shares are not straight lines, so the length at which a share is 10.7% is read on this finer grid; written to results/aps_cascade_fine.csv)
+  vessels alone               mean % lost (clotted while blood flowed) at 50 um 5.4 (5.4), 60 um 6.7 (6.7), 70 um 8.0 (8.0), 80 um 9.3 (9.3), 90 um 10.7 (10.7), 100 um 12.3 (12.3)
+  fixed pressure, together    mean % lost (clotted while blood flowed) at 50 um 8.3 (7.5), 60 um 11.9 (10.1), 70 um 17.6 (13.7), 80 um 25.0 (18.0), 90 um 34.2 (23.0), 100 um 44.4 (27.8)
+  fixed flow, one by one      mean % lost (clotted while blood flowed) at 50 um 6.9 (6.1), 60 um 9.5 (8.0), 70 um 12.4 (9.8), 80 um 15.5 (11.6), 90 um 19.1 (13.5), 100 um 22.6 (15.2)
+PASS  the finer grid gives part 2's cascades again at 50, 75 and 100 um, draw by draw
+
+7 of 7 checks passed

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level2/version4" level="2" version="4">
+  <model id="netrate" name="net-rate laws as BioModels writes them">
+    <listOfCompartments>
+      <compartment id="compartment" size="1"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="TF" name="TF" compartment="compartment" initialConcentration="2.5e-11"/>
+      <species id="VII" name="VII" compartment="compartment" initialConcentration="1e-8"/>
+      <species id="TF_VII" name="TF_VII" compartment="compartment" initialConcentration="0"/>
+      <species id="Xa" name="Xa" compartment="compartment" initialConcentration="0"/>
+      <species id="TFPI" name="TFPI" compartment="compartment" initialConcentration="2.5e-9"/>
+      <species id="Xa_TFPI" name="Xa_TFPI" compartment="compartment" initialConcentration="0"/>
+      <species id="ATIII" name="ATIII" compartment="compartment" initialConcentration="3.4e-6"/>
+      <species id="Xa_ATIII" name="Xa_ATIII" compartment="compartment" initialConcentration="0"/>
+      <species id="TF_VIIa_X" name="TF_VIIa_X" compartment="compartment" initialConcentration="0"/>
+      <species id="TF_VIIa_Xa" name="TF_VIIa_Xa" compartment="compartment" initialConcentration="0"/>
+    </listOfSpecies>
+    <listOfReactions>
+      <!-- reversible binding written as ONE irreversible reaction with a net-rate law: the
+           structure that made the first reader report kf*kr = 9920 instead of 3.2e6 -->
+      <reaction id="R1" name="TF + VII &lt;=&gt; TF_VII" reversible="false">
+        <listOfReactants><speciesReference species="TF"/><speciesReference species="VII"/></listOfReactants>
+        <listOfProducts><speciesReference species="TF_VII"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> compartment </ci>
+              <apply>
+                <minus/>
+                <apply><times/><ci> k1 </ci><ci> TF </ci><ci> VII </ci></apply>
+                <apply><times/><ci> k2 </ci><ci> TF_VII </ci></apply>
+              </apply>
+            </apply>
+          </math>
+          <listOfParameters>
+            <parameter id="k1" value="3200000"/>
+            <parameter id="k2" value="0.0031"/>
+          </listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction id="R20" name="TFPI + Xa &lt;=&gt; Xa_TFPI" reversible="false">
+        <listOfReactants><speciesReference species="Xa"/><speciesReference species="TFPI"/></listOfReactants>
+        <listOfProducts><speciesReference species="Xa_TFPI"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <minus/>
+              <apply><times/><ci> k34 </ci><ci> Xa </ci><ci> TFPI </ci></apply>
+              <apply><times/><ci> k33 </ci><ci> Xa_TFPI </ci></apply>
+            </apply>
+          </math>
+          <listOfParameters>
+            <parameter id="k34" value="900000"/>
+            <parameter id="k33" value="0.00036"/>
+          </listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <!-- a plain one-way reaction -->
+      <reaction id="R23" name="Xa + ATIII" reversible="false">
+        <listOfReactants><speciesReference species="Xa"/><speciesReference species="ATIII"/></listOfReactants>
+        <listOfProducts><speciesReference species="Xa_ATIII"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci> compartment </ci><ci> k38 </ci><ci> Xa </ci><ci> ATIII </ci></apply>
+          </math>
+          <listOfParameters><parameter id="k38" value="1500"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <!-- a catalytic turnover, first order -->
+      <reaction id="R6b" name="TF_VIIa_X -> TF_VIIa_Xa" reversible="false">
+        <listOfReactants><speciesReference species="TF_VIIa_X"/></listOfReactants>
+        <listOfProducts><speciesReference species="TF_VIIa_Xa"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci> k10 </ci><ci> TF_VIIa_X </ci></apply>
+          </math>
+          <listOfParameters><parameter id="k10" value="6"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction id="Rcn" name="literal factor" reversible="false">
+        <listOfReactants><speciesReference species="TF_VIIa_Xa"/></listOfReactants>
+        <listOfProducts><speciesReference species="Xa"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><cn> 2 </cn><ci> khalf </ci><ci> TF_VIIa_Xa </ci></apply>
+          </math>
+          <listOfParameters><parameter id="khalf" value="9.5"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>
