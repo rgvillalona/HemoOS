@@ -1,0 +1,136 @@
+HemoOS Step 7: a network of vessels in which the blood finds other ways when a vessel clots (model: src/vesselnet.jl)
+
+Part 1. The flow solver
+PASS  a bridge of five unequal segments: the two inner pressures agree with the two equations solved by hand to 12 digits
+PASS  one tube: the wall shear rate is d dp / (4 mu l)
+PASS  a honeycomb without edges, branches narrower than stems by the cube root of 2: every segment has the same wall shear rate
+  the network: a honeycomb of 167 segments, each 200.0 um long (63 stems 20.0 um wide, 104 branches 15.9 um wide), 7 inlets and 7 outlets; the 79 inner segments are scored
+PASS  in all 16 draws what flows into every inner node flows out of it, and what enters the network leaves it (to 9 digits)
+PASS  a honeycomb of half the mesh size has the same shear rates: the size matters only for the oxygen
+  for a mean wall shear rate of 77.0 1/s and a blood viscosity of 3 mPa s (assumed) the pressure difference across the 2600 um of network is 209 Pa (1.57 mmHg): 0.6 mmHg per mm
+  segments taken out at random, one after another: the last way through the honeycomb goes when this share of them is out, mean (range of 200 orders):
+    167 segments: 34.6% (18.0-55.7)
+    670 segments: 34.5% (24.6-46.0)
+    2684 segments: 34.8% (27.7-41.8)
+    (for an endless honeycomb the textbook value is 34.7%)
+PASS  a honeycomb is cut through when about a third of its segments are out at random: 30 to 40% on average, at each of the three sizes
+
+Part 2. The rule of Step 2 and the width of the vessel
+  a 20 um vessel: coagulation starts below 5.3 1/s at 25 um, 10.2 1/s at 50 um, 19.4 1/s at 100 um, 37.0 1/s at 200 um, 71.7 1/s at 400 um, 140.1 1/s at 800 um of TF
+  with 350 um of TF: 151.1 1/s in a vessel 8 um wide, 113.6 1/s in a vessel 10 um wide, 79.2 1/s in a vessel 14 um wide, 63.0 1/s in a vessel 20 um wide, 57.0 1/s in a vessel 28 um wide, 53.6 1/s in a vessel 40 um wide
+  as a multiple of the 20 um threshold: 2.4 (8 um), 1.804 (10 um), 1.258 (14 um), 1.0 (20 um), 0.905 (28 um), 0.851 (40 um)
+  the rule used here: the 20 um threshold for the TF length (straight lines between the six lengths) times the factor for the width
+PASS  a narrower vessel clots at a higher shear rate
+
+Part 3. The network before any clot (mean wall shear rate of the inner segments 77.0 1/s)
+    spread of the widths (CV)   spread of the shear rates (CV), mean (range over 16 draws)   below the threshold for 350.0 um of TF, %
+    0.1                         0.25 (0.21-0.3)                                            38.2
+    0.2                         0.49 (0.43-0.58)                                           48.7
+    0.3                         0.68 (0.6-0.78)                                            55.2
+    0.4                         0.82 (0.72-0.98)                                           62.5
+PASS  widths that vary by 30% give shear rates that vary by about 70%, the spread assumed in steps 3 to 6
+  the widths drawn (30%, all 16 draws) run from 5.1 to 58.5 um; 27 of 2672 are below 8 um and 12 above 40 um, where the rule keeps its end values
+  the slow segments are the wide ones: the inner segments below their threshold for 100 um of TF are 1.21 times their nominal width on average (all inner segments: 1.01)
+
+Part 4. Clots in the network against the length of wall that exposes TF (16 draws; % of the 79 inner segments, mean)
+  blocked in the end:
+    TF, um   vessels alone*   fixed pressure   (one by one)   half upstream   fixed flow   (one by one)
+    25.0     3.1              3.4              3.4            3.4             3.3          3.3
+    50.0     6.4              9.4              8.5            9.2             8.1          7.7
+    75.0     9.7              25.8             22.8           21.8            19.5         13.7
+    100.0    12.8             42.5             34.9           33.4            29.4         24.8
+    125.0    16.4             66.9             53.5           48.3            37.9         31.5
+    150.0    20.9             84.8             77.0           63.6            50.0         39.2
+    200.0    28.8             96.4             95.8           85.0            72.7         52.7
+    250.0    37.7             100.0            99.1           96.9            94.5         57.6
+    350.0    55.2             100.0            100.0          100.0           100.0        67.2
+    * vessels that do not know of each other: every segment below its threshold before any clot, as in steps 3 to 6
+  the flow that still passes, % of the flow before any clot (in brackets: draws of 16 in which no way through is left):
+    TF, um   vessels alone**   fixed pressure   half upstream   fixed flow
+    25.0     99.1 (0)          99.1 (0)         99.5 (0)        100.0 (0)
+    50.0     95.4 (0)          94.5 (0)         97.1 (0)        100.0 (0)
+    75.0     87.9 (0)          83.0 (0)         91.6 (0)        100.0 (0)
+    100.0    79.5 (0)          63.4 (0)         84.2 (0)        100.0 (0)
+    125.0    63.6 (0)          39.8 (1)         68.1 (0)        100.0 (0)
+    150.0    50.5 (0)          17.1 (6)         52.8 (0)        100.0 (0)
+    200.0    21.3 (3)          4.1 (14)         23.9 (5)        81.2 (3)
+    250.0    4.0 (13)          0.0 (16)         4.6 (14)        18.8 (13)
+    350.0    0.0 (16)          0.0 (16)         0.0 (16)        0.0 (16)
+    ** the same clots, with the flow computed through what is left at the pressure difference of the start
+  fixed flow, clots one by one: the pressure difference across the network in the end, as a multiple of the start, mean (largest):
+    25 um: 1.0 (1.0), 50 um: 1.0 (1.2), 75 um: 1.1 (1.3), 100 um: 1.3 (2.1), 125 um: 1.4 (2.1), 150 um: 1.5 (2.1), 200 um: 2.0 (2.9), 250 um: 2.2 (3.1), 350 um: 3.0 (4.8)
+  clots one by one: of the inner segments below their threshold at first, the share that never clots because the flow has changed by the time their turn comes, %:
+    fixed pressure: 25 um: 0.0, 50 um: 4.6, 75 um: 6.4, 100 um: 6.5, 125 um: 4.2, 150 um: 2.5, 200 um: 0.0, 250 um: 0.2, 350 um: 0.0
+    fixed flow:     25 um: 0.0, 50 um: 4.6, 75 um: 13.7, 100 um: 14.9, 125 um: 16.7, 150 um: 16.6, 200 um: 16.2, 250 um: 20.9, 350 um: 22.6
+  fixed pressure, clots together: of the segments that clot in the second round, the share joined at a node to a clot of the first round
+    (in brackets: the same share among all segments still open after the first round):
+    75 um of TF: 65.6% of 256 second-round clots (30.3%)
+    100 um of TF: 62.5% of 421 second-round clots (39.6%)
+    125 um of TF: 64.7% of 719 second-round clots (49.5%)
+    150 um of TF: 68.0% of 989 second-round clots (56.7%)
+PASS  the clots of the second round lie next to those of the first more often than the open segments do in general
+  fixed pressure, clots together: how the blocked segments were lost, % of the inner segments (below the threshold at first / fell below it later while blood
+    still flowed / carried no blood at all when they were counted):
+    25 um: 3.1 / 0.3 / 0.0; 50 um: 6.4 / 2.1 / 0.9; 75 um: 9.7 / 8.9 / 7.3; 100 um: 12.8 / 14.7 / 15.0; 125 um: 16.4 / 21.9 / 28.6; 150 um: 20.9 / 22.5 / 41.5; 200 um: 28.8 / 19.5 / 48.2; 250 um: 37.7 / 2.4 / 60.0; 350 um: 55.2 / 0.0 / 44.8
+  clots one by one: in 11 of the 288 single runs the network ends with fewer inner segments blocked than were below their threshold at first
+PASS  clots one by one: on average the network still ends with more segments blocked than the count of vessels alone, in every row
+PASS  on average a fixed flow leaves no more segments blocked than half the pressure drop upstream, and that no more than a fixed pressure difference
+PASS  a fixed pressure difference: between 50 and 150 um of TF the blocked share goes from under 15% to over 75%, while the share below the threshold at first stays under 25%
+PASS  with the TF length of the abstract (350 um) and a fixed pressure difference every draw ends with every inner segment blocked
+PASS  vessels alone with 350 um of TF: about half the segments are below their threshold, and in no draw is a way through the network left
+
+Part 5. One thing changed at a time (fixed pressure difference; % of the inner segments, mean over 16 draws)
+    change                                             below the threshold at first      blocked in the end
+                                                       100 um of TF   150 um             100 um   150 um
+    none                                               12.8           20.9               42.5     84.8
+    widths vary by 20% instead of 30%                  4.5            10.3               8.5      44.0
+    widths vary by 40%                                 20.2           29.2               75.6     97.0
+    the 20 um rule for every width                     11.5           18.4               46.6     87.7
+    branches as wide as stems                          15.4           23.9               35.4     78.7
+    mean shear rate 100 1/s instead of 77              9.7            14.7               25.9     55.1
+    mean shear rate 150 1/s                            6.2            9.3                8.9      23.6
+    16 other draws of the widths                       14.6           23.3               44.3     91.1
+    a smaller honeycomb (6 chains of 10 nodes)         11.9           20.5               39.2     73.5
+    a larger honeycomb (12 chains of 20 nodes)         12.0           20.1               50.7     96.2
+PASS  faster flow leaves fewer segments blocked, at first and in the end
+  the draws differ: in the first row the blocked share in the end has a standard deviation between draws of 18.2 points (100 um) and 15.9 points (150 um), so a mean of 16 draws is known to about 4.5 and 4.0 points
+
+Part 6. The network laid on the tissue of step 3 (in the plane of the slice; grid cells of 4.0 um)
+  the slice: 700 by 613 cells; with every segment open the lowest oxygen in the scored tissue is 31.6 mmHg (lowest of the 16 draws)
+PASS  with every segment open no scored tissue is below the hypoxia level
+  one vessel 20.0 um wide, far from any other: lying in the slice, the oxygen falls below 0.7 mmHg 210 um from its wall; crossing the slice, as in steps 3 to 6, 135 um from it
+PASS  a vessel lying in the slice supplies tissue further from its wall than one crossing it
+  scored tissue below 0.7 mmHg (in brackets: below 7.0 mmHg), %, mean over 16 draws:
+    TF, um   vessels alone    network, fixed pressure   as many clots, scattered***   network, fixed flow, one by one
+    75.0     0.0 (0.0)        5.7 (11.1)                0.2 (1.4)                     0.1 (1.8)
+    100.0    0.0 (0.0)        17.5 (26.6)               4.5 (13.5)                    4.6 (9.5)
+    125.0    0.0 (0.0)        48.0 (56.4)               29.9 (45.3)                   7.9 (14.7)
+    150.0    0.0 (0.3)        73.5 (79.1)               60.8 (73.0)                   12.8 (22.0)
+    *** as many clots as the network with a fixed pressure difference ends with, placed at random over all segments
+    blocked inner segments in these columns at 75 um: 9.7 / 25.8 / 26.7 / 13.7%; 100 um: 12.8 / 42.5 / 46.4 / 24.8%; 125 um: 16.4 / 66.9 / 69.8 / 31.5%; 150 um: 20.9 / 84.8 / 87.4 / 39.2%
+    the scattered column compares the pattern only: every open segment supplies oxygen whether blood reaches it or not. A way through is left in 13, 4, 2 and 0 of the 16 scattered patterns (75, 100, 125 and 150 um)
+  grid cells of 2.0 um instead of 4.0 um (draws 1 to 4, 100.0 um of TF, fixed pressure): tissue below 0.7 mmHg 7.1% against 7.1%
+  grid cells of 2.0 um instead of 4.0 um (draws 1 to 4, 125.0 um of TF, fixed pressure): tissue below 0.7 mmHg 41.0% against 41.0%
+PASS  halving the grid cells moves that share by less than 2 percentage points at both TF lengths
+
+Part 7. The way back of step 6 on the network: low oxygen raises TF (fixed pressure difference, clots together)
+  only the scored tissue counts for the way back: at the ends and sides of the layout the tissue is short of oxygen before any clot
+    (with every segment open, 16 to 16 of the 88 outer segments have tissue below 7.0 mmHg in their territory)
+  a segment sees its own territory:
+    TF at the start, um   blocked without the way back, %   with a gain of 2   of 4      tissue below 0.7 mmHg, %: without, gain 2, gain 4
+    50.0                  9.4                               9.4                9.4       0.3, 0.3, 0.3
+    75.0                  25.8                              25.8               25.8      5.7, 5.7, 5.7
+    after the first cascade, the share of a working segment's zone that is below 7.0 mmHg: mean 0.0% (50 um) and 0.04% (75 um); the largest in any draw 3.1% (50 um) and 3.3% (75 um)
+  a segment sees the scored tissue within 200 um:
+    TF at the start, um   blocked without the way back, %   with a gain of 2   of 4      tissue below 0.7 mmHg, %: without, gain 2, gain 4
+    50.0                  9.4                               9.4                9.9       0.3, 0.3, 0.6
+    75.0                  25.8                              28.2               33.2      5.7, 7.9, 14.0
+    after the first cascade, the share of a working segment's zone that is below 7.0 mmHg: mean 0.4% (50 um) and 2.44% (75 um); the largest in any draw 91.0% (50 um) and 100.0% (75 um)
+PASS  on average a gain of 4 blocks at least as many segments as a gain of 2, for both zones and both TF lengths
+
+Part 8. Pictures
+  draw 7, 125.0 um of TF: vessels alone 15.2% of the inner segments blocked, tissue below 0.7 mmHg 0.0%;
+    as a network with a fixed pressure difference 69.6% and 48.5%
+  wrote figures/step7_map_alone.svg, step7_map_network.svg, step7_blocked.svg, step7_flow.svg
+
+19 of 19 checks passed

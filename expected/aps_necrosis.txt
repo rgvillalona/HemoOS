@@ -1,0 +1,64 @@
+HemoOS, APS part D: does necrosis follow? Fast rules for the anoxic tissue against the full model
+
+Part 1. One number for each fast rule, set on one vessel of radius 10 um
+  distance rule, label: R = 145.1 um on cells of 2 um, 144.6 um on cells of 4 um (mean over 16 placements of the vessel within a cell; the one-dimensional radial solver: 144.6 um)
+  distance rule, cells of step 5 after 10 days (results/step5_vessel.csv, a 600 um disc): R = 154.0 um with full oxygen use (no movement, no growth), 262.0 um with the fivefold cut (the full model)
+  coarse grid (20.0 um cells): effective vessel pressure 61.44 mmHg (blood 60.0 mmHg): the ring of coarse cells nearest the oxygenated area of one vessel in the radial solver (161 cells against 164.32); the same ring up to 64.28 mmHg, where the coarse grid is also run
+PASS  the distance rule's R agrees with the radial solver within 4 um on both grids
+
+Part 2. The vessel arrays of the January abstract (the full model on cells of 2 um; % of the scored tissue below 0.7 mmHg)
+  vessels 140 um apart: full model 6.9% on average; distance rule 12.5%; coarse grid 7.5% (48 cases: 3 TF lengths x 16 draws)
+  vessels 180 um apart: full model 17.7% on average; distance rule 25.8%; coarse grid 18.4% (48 cases: 3 TF lengths x 16 draws)
+  vessels 220 um apart: full model 32.7% on average; distance rule 37.8%; coarse grid 33.9% (48 cases: 3 TF lengths x 16 draws)
+  vessels 240 um apart: full model 39.2% on average; distance rule 42.5%; coarse grid 39.9% (48 cases: 3 TF lengths x 16 draws)
+  distance rule minus full model: bias 5.51 points [5.05, 5.95], limits of agreement -2.07 to 13.09; 50.0% of 192 cases within 5 points (16 draws)
+  coarse grid minus full model:   bias 0.79 points [0.67, 0.92], limits of agreement -0.55 to 2.13; 100.0% of 192 cases within 5 points (16 draws)
+    at the top of its ring (64.28 mmHg): bias -0.31 points [-0.41, -0.21], limits of agreement -1.32 to 0.69; 100.0% of 192 cases within 5 points (16 draws)
+  Dice overlap of the maps where the full model has 5% or more (133 cases): distance rule 0.872, coarse grid 0.953
+
+Part 3. The cells of step 5 after 10 days, on the arrays it saved (cells of 4 um; TF 350 um; 16 draws)
+  240 um: label 40.6% (distance rule 43.3%); mostly dead with full use 38.3% (rule 39.8%); with the fivefold cut 4.7% (rule 8.6%)
+  140 um: label 3.9% (distance rule 10.5%); mostly dead with full use 3.2% (rule 8.4%); with the fivefold cut 0.0% (rule 0.0%)
+  distance rule minus label (4 um):          bias 4.67 points [3.44, 6.01], limits of agreement -4.96 to 14.29; 78.1% of 32 cases within 5 points (16 draws)
+  distance rule minus cells, full use:       bias 3.31 points [2.24, 4.44], limits of agreement -5.32 to 11.95; 78.1% of 32 cases within 5 points (16 draws)
+  distance rule minus cells, fivefold cut:   bias 1.95 points [1.11, 2.86], limits of agreement -4.49 to 8.39; 78.1% of 32 cases within 5 points (16 draws)
+
+Part 4. The networks of part A after the cascade, each segment a vessel crossing the tissue at its midpoint (cells of 4 um)
+  every segment open: the full model leaves 0.0% of the scored tissue below 0.7 mmHg (largest 0.0%); distance rule 0.0%, coarse grid 0.0%
+PASS  with every segment open the full model leaves under 0.5% of the scored tissue anoxic in every draw
+  TF 75 um, after the cascade (fixed pressure, clots together): segments lost 22.7%; anoxic tissue: full model 3.2%, distance rule 7.7%, coarse grid 3.4%
+  TF 75 um, January count: segments lost 9.1%; anoxic tissue: full model 0.0%, distance rule 0.0%, coarse grid 0.0%
+  TF 100 um, after the cascade (fixed pressure, clots together): segments lost 45.1%; anoxic tissue: full model 21.6%, distance rule 28.4%, coarse grid 22.1%
+  TF 100 um, January count: segments lost 12.6%; anoxic tissue: full model 0.0%, distance rule 0.0%, coarse grid 0.0%
+  TF 125 um, after the cascade (fixed pressure, clots together): segments lost 67.0%; anoxic tissue: full model 46.0%, distance rule 52.8%, coarse grid 46.7%
+  TF 125 um, January count: segments lost 16.1%; anoxic tissue: full model 0.0%, distance rule 0.2%, coarse grid 0.0%
+  TF 150 um, after the cascade (fixed flow, clots one by one): segments lost 38.3%; anoxic tissue: full model 10.9%, distance rule 18.9%, coarse grid 11.5%
+  TF 150 um, January count: segments lost 20.5%; anoxic tissue: full model 0.0%, distance rule 0.5%, coarse grid 0.0%
+  TF 75 um, fixed pressure, clots together: anoxic tissue (full model), cascade minus January count on the same draws: 3.2 points [1.8, 5.0]; higher in 39, lower in 0, equal in 25 of 64
+  TF 100 um, fixed pressure, clots together: anoxic tissue (full model), cascade minus January count on the same draws: 21.6 points [15.3, 28.6]; higher in 58, lower in 0, equal in 6 of 64
+  TF 125 um, fixed pressure, clots together: anoxic tissue (full model), cascade minus January count on the same draws: 46.0 points [38.3, 53.9]; higher in 63, lower in 0, equal in 1 of 64
+  TF 150 um, fixed flow, clots one by one: anoxic tissue (full model), cascade minus January count on the same draws: 10.9 points [8.3, 13.8]; higher in 63, lower in 0, equal in 1 of 64
+  after the cascade (256 cases, the design's test set): distance rule minus full model: bias 6.55 points [6.02, 7.05], limits of agreement -0.31 to 13.41; 34.8% of 256 cases within 5 points (64 draws)
+                                              coarse grid minus full model:   bias 0.53 points [0.46, 0.6], limits of agreement -0.32 to 1.37; 100.0% of 256 cases within 5 points (64 draws)
+                                              at the top of its ring (64.28 mmHg): bias 0.04 points [0.01, 0.08], limits of agreement -0.32 to 0.41; 100.0% of 256 cases within 5 points (64 draws)
+  mean Dice overlap where the full model has 5% or more (148 cases): distance rule 0.82, coarse grid 0.976
+  with the January count's cases added (512 cases, secondary): distance rule bias 3.36 points [3.1, 3.62], limits of agreement -4.57 to 11.29; 67.4% of 512 cases within 5 points (64 draws)
+                                                   coarse grid bias 0.26 points [0.23, 0.3], limits of agreement -0.53 to 1.05; 100.0% of 512 cases within 5 points (64 draws)
+  the grid of the full model: cells of 4 um minus cells of 2 um on the same 16 networks (TF 100 um, fixed pressure, after the cascade): -0.0 points [-0.01, 0.01], largest difference 0.04 points (anoxic share on 2 um 16.8% on average); mean Dice 0.996
+PASS  the full model on cells of 4 um is within 1 point of cells of 2 um in every one of these networks
+
+Part 5. Against tumour histology (oxygen label of step 3, one-dimensional solvers; no fitting)
+  one perfused vessel of radius 9.5 um, default (60 mmHg, 7.0 mmHg/s): tissue above 0.7 mmHg out to 143.3 um from its axis (living cord around single vessels in a mouse mammary carcinoma: 85-90 um, most cords 60-120 um; Tannock 1968)
+  one perfused vessel of radius 9.5 um, measured in tumours (26 mmHg, 10.7 mmHg/s): tissue above 0.7 mmHg out to 86.9 um from its axis (living cord around single vessels in a mouse mammary carcinoma: 85-90 um, most cords 60-120 um; Tannock 1968)
+  cords fed from their surface at stroma pO2 P0 (critical cord radius at which the axis falls below 0.7 mmHg; oxygenated rim of a cord 600 um in radius; their ratio):
+    default   P0 20  mmHg: critical radius  191.4 um, rim  131.0 um, ratio 0.685
+    default   P0 26  mmHg: critical radius  212.0 um, rim  148.6 um, ratio 0.701
+    default   P0 40  mmHg: critical radius  251.5 um, rim  182.6 um, ratio 0.726
+    measured  P0 20  mmHg: critical radius  154.6 um, rim  104.8 um, ratio 0.678
+    measured  P0 26  mmHg: critical radius  171.3 um, rim  118.8 um, ratio 0.694
+    measured  P0 40  mmHg: critical radius  203.1 um, rim  145.6 um, ratio 0.717
+    distance rule: rim = critical radius = R, ratio 1 whatever R
+    human bronchial carcinoma cords (Thomlinson and Gray 1955): no necrosis below 160 um radius, always above 200 um (critical radii 140-190 um); viable sheath never wider than 180 um, about 100 um around large necroses: ratio about 0.6
+PASS  the full model's rim is narrower than its critical radius in every cord (ratio below 0.8)
+
+4 of 4 checks passed

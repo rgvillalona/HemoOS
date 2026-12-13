@@ -1,0 +1,18 @@
+HemoOS: the rule's threshold against patch length, beside published numbers
+
+model threshold shear rate in the 200 um channel (bisection to 1%):
+  patch 100 um: 14.6 1/s
+  patch 200 um: 28.0 1/s   (the fitted point)
+  patch 300 um: 41.4 1/s
+
+beside an independent published model of the same experiment (numbers seen in excerpts only):
+  patch um   this model   published model   difference
+  100        14.6         12.0              +21%
+  200        28.0         27.5              +2%
+  300        41.4         42.5              -3%
+
+beside the experiment (Shen et al. 2008; numbers seen in excerpts only):
+  200 um patch: reported threshold about 25 1/s; the model was fitted to switch at 28.0 1/s (+12%)
+  at 40 1/s: reported threshold patch about 400 um; the model's is about 290 um (-28%)
+
+Both models rise nearly in proportion to patch length; the experiment's two numbers suggest a weaker rise.

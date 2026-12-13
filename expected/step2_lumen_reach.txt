@@ -1,0 +1,77 @@
+HemoOS: once coagulation has started, how far across the vessel does thrombin reach?
+K = 2.0 nM is the wall thrombin that defines initiation; steady states of the Step 2 surface model
+
+channel 20 um tall (stands in for a tumor vessel); each TF length at fractions of its own threshold shear rate
+  TF length  threshold  shear   fraction of   wall      height above K     flow-weighted mean   whole height above K
+  um         1/s        1/s     threshold     nM        at patch end, %    leaving patch, nM    from (um downstream of patch)
+  100        19.4       9.7     0.5           25.0      100                14.51                0 (and to the end of the 1040 um computed)
+  100        19.4       15.5    0.8           19.8      100                9.14                 0 (and to the end of the 1040 um computed)
+  100        19.4       17.4    0.9           18.7      100                8.13                 0 (and to the end of the 1040 um computed)
+  100        19.4       18.4    0.95          18.3      100                7.7                  0 (and to the end of the 1040 um computed)
+  100        19.4       20.3    1.05          0.2       0                  0.07                 not started
+  200        37.0       18.5    0.5           26.1      100                15.27                0 (and to the end of the 1040 um computed)
+  200        37.0       29.6    0.8           20.5      100                9.6                  0 (and to the end of the 1040 um computed)
+  200        37.0       33.3    0.9           19.4      100                8.53                 0 (and to the end of the 1040 um computed)
+  200        37.0       35.1    0.95          19.0      100                8.08                 0 (and to the end of the 1040 um computed)
+  200        37.0       38.8    1.05          0.3       0                  0.08                 not started
+  350        63.0       31.5    0.5           26.7      100                15.69                0 (and to the end of the 1040 um computed)
+  350        63.0       50.4    0.8           20.2      100                9.18                 0 (and to the end of the 1040 um computed)
+  350        63.0       56.7    0.9           16.1      100                5.52                 0 (and to the end of the 1040 um computed)
+  350        63.0       59.8    0.95          14.0      60                 3.91                 65 (and to the end of the 1040 um computed)
+  350        63.0       66.1    1.05          0.3       0                  0.08                 not started
+  400        71.7       35.9    0.5           26.8      100                15.74                0 (and to the end of the 1040 um computed)
+  400        71.7       57.4    0.8           17.3      100                6.45                 0 (and to the end of the 1040 um computed)
+  400        71.7       64.5    0.9           12.9      50                 3.18                 115 (and to the end of the 1040 um computed)
+  400        71.7       68.1    0.95          10.8      40                 2.07                 nowhere within 1040 um
+  400        71.7       75.3    1.05          0.3       0                  0.08                 not started
+  600        106.1      53.0    0.5           25.6      100                14.42                0 (and to the end of the 1040 um computed)
+  600        106.1      84.8    0.8           11.9      45                 2.6                  235 (and to the end of the 1040 um computed)
+  600        106.1      95.4    0.9           8.9       30                 1.25                 nowhere within 1040 um
+  600        106.1      100.7   0.95          6.9       20                 0.7                  nowhere within 1040 um
+  600        106.1      111.4   1.05          0.3       0                  0.08                 not started
+
+PASS  below its threshold every case started and reached a steady state
+PASS  at 1.05 of the threshold no case started, and thrombin stayed below K everywhere
+
+highest shear rate at which thrombin is still above K across the whole vessel (20 um channel)
+  TF length um   threshold 1/s   filled up to, 1/s   share of threshold
+  100            19.4            19.3                0.99 or more
+  200            37.0            36.8                0.99 or more
+  350            63.0            62.7                0.99 or more
+  400            71.7            68.0                0.94
+  600            106.1           87.5                0.82
+
+channel 200 um tall (the flow experiment); the cases of the Step 2 checks in which coagulation starts
+  TF length  shear   wall      height above K     largest height above K     flow-weighted mean
+  um         1/s     nM        at patch end, %    anywhere, %                leaving patch, nM
+  200        5.0     30.8      15                 20                         0.55
+  200        20.0    19.8      8                  10                         0.14
+  200        27.0    17.9      7                  9                          0.11
+  400        40.0    19.9      8                  10                         0.14
+
+PASS  every one of these cases started and reached a steady state
+PASS  mass balance in every run: release from the patch = outflow + inactivation, largest mismatch 0.01%
+PASS  the longer channel computed here leaves the Step 2 checks unchanged: wall thrombin 30.82 nM at 5 1/s and 19.92 nM for 400 um at 40 1/s (Step 2: 30.82 and 19.92)
+
+what was found
+  20 um vessel: thrombin above K at every height in 17 of the 20 started cases, from 0 to 235 um downstream of the patch
+    at 0.5 of the threshold: 5 of 5 TF lengths
+    at 0.8 of the threshold: 5 of 5 TF lengths
+    at 0.9 of the threshold: 4 of 5 TF lengths (not at 600 um)
+    at 0.95 of the threshold: 3 of 5 TF lengths (not at 400, 600 um)
+  where it did not, the flow-weighted mean leaving the patch was 0.7 to 2.07 nM (K is 2.0 nM): close to its threshold a long patch is only weakly on
+  thrombin fills the vessel up to 0.82 to 0.99 or more of the threshold shear rate, depending on the TF length (table above)
+  200 um channel: thrombin above K in at most 20% of the height (the layer at the wall), and a flow-weighted mean of at most 0.55 nM
+  So on this grid a started patch in the small vessel puts thrombin above the initiation level across the whole vessel,
+  except close to the threshold for the longer TF lengths; in the experiment's channel it never does. That is a necessary
+  condition for a blocked vessel, not a proof of one: fibrin and platelets are not modeled, and the other walls are inert.
+
+what depends on the grid (15 November)
+  Above about 30 1/s only the downstream part of a patch switches on, and the cells 5 um long used here make that part
+  too long (finer grids show less; scripts/step4.jl, Part 3). The rows above about 30 1/s therefore overstate the thrombin
+  leaving the patch, and the table of highest shear rates overstates how close to the threshold thrombin fills the vessel.
+  What stands: of the 5 started cases up to 32.0 1/s and at most 0.8 of their threshold, thrombin is above K at every height in 5;
+  the not-started cases; and the 200 um channel's layer at the wall as an upper limit. (Rows at 0.9 or 0.95 of a threshold are
+  within the grid's shift of that threshold, so on a fine grid they may not start at all.)
+
+5 of 5 checks passed

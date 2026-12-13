@@ -1,0 +1,38 @@
+HemoOS, APS part E (continued): the oxygen budget behind part E, and the slab the slice stands for
+
+Part 1. The geometry the disc construct implies (each segment's disc stands for the segment's whole length, 150 um)
+  tissue nearest an inner segment's disc: 19157 um^2, so each inner segment feeds 2.87 nL of tissue (2873.6 thousand um^3)
+  vessel length per volume of tissue 52.2 mm/mm^3; vascular volume fraction 1.61%; Krogh-equivalent tissue radius 78.7 um
+  the slice: 2120.0 by 2020.0 um with margins of 160 um; the inlet stems feed 2.97 times an inner segment's tissue
+
+Part 2. The oxygen budget of every case of part E (default values: 7.0 mmHg/s; human blood, haematocrit 0.45, entering at 60.0 mmHg, 8.45 mol/m^3)
+  perfusion = total blood flow / tissue of the slab (the slice's tissue times 150 um); delivery / use = the oxygen the blood brings / what the tissue would use at its full rate
+  every segment open: total blood flow 19.9 nL/min; perfusion 3.14 +/- 0.33 mL/100 mL/min (2.52 to 3.88); delivery / use 0.6 (0.48 to 0.74); anoxic share of part E against delivery / use: Spearman -0.63
+  after the cascade at fixed pressure (TF 100 um): total blood flow 12.4 nL/min; perfusion 1.95 +/- 0.87 mL/100 mL/min (0.0 to 3.67); delivery / use 0.37 (0.0 to 0.7); anoxic share of part E against delivery / use: Spearman -0.88
+  after the cascade at fixed flow (TF 150 um): total blood flow 19.9 nL/min; perfusion 3.14 +/- 0.33 mL/100 mL/min (2.52 to 3.88); delivery / use 0.6 (0.48 to 0.74); anoxic share of part E against delivery / use: Spearman -0.14
+  (for comparison: blood flow measured by PET in the viable part of 8 untreated malignant gliomas 36.3 +/- 13.0 mL/100 mL/min, Sasajima 1989, PMID 2594150)
+
+Part 3. The slab the slice stands for: each segment feeding 100, 150 (part E) or 200 um of tissue depth (the first 16 draws; the fixed walls do not depend on it)
+  (96 cases in 409 s)
+  every segment open: anoxic with blood-borne oxygen 100 um 0.1 +/- 0.2%; 150 um 2.3 +/- 3.6%; 200 um 11.4 +/- 8.5% (fixed walls at 60 mmHg 0.0%)
+  after the cascade at fixed pressure (TF 100 um): anoxic with blood-borne oxygen 100 um 27.3 +/- 18.7%; 150 um 31.6 +/- 20.7%; 200 um 38.9 +/- 22.7% (fixed walls at 60 mmHg 16.8%)
+  after the cascade at fixed flow (TF 150 um): anoxic with blood-borne oxygen 100 um 20.1 +/- 11.4%; 150 um 22.6 +/- 11.6%; 200 um 25.9 +/- 11.7% (fixed walls at 60 mmHg 12.0%)
+
+Part 4. The level against the fall: fixed walls at each case's mean inner wall pressure with blood-borne oxygen (the first 16 draws)
+  (48 cases in 54 s)
+  every segment open: blood-borne 2.3%; fixed walls at the mean inner wall (21.9 mmHg on average) 0.0%; fixed walls at 60 mmHg 0.0%; the level gives 0% of the excess over fixed walls at 60 mmHg; blood-borne minus fixed at the mean 2.3 points [0.8, 4.2], higher in 14, lower in 0, equal in 2
+  after the cascade at fixed pressure (TF 100 um): blood-borne 31.6%; fixed walls at the mean inner wall (22.3 mmHg on average) 30.0%; fixed walls at 60 mmHg 16.8%; the level gives 89% of the excess over fixed walls at 60 mmHg; blood-borne minus fixed at the mean 1.6 points [0.5, 2.9], higher in 12, lower in 4, equal in 0
+  after the cascade at fixed flow (TF 150 um): blood-borne 22.6%; fixed walls at the mean inner wall (28.5 mmHg on average) 22.1%; fixed walls at 60 mmHg 12.0%; the level gives 95% of the excess over fixed walls at 60 mmHg; blood-borne minus fixed at the mean 0.5 points [0.0, 1.1], higher in 12, lower in 4, equal in 0
+
+Part 5. The perfusion: each draw's flows raised until its open network is perfused at 36.3 mL/100 mL/min (PET in viable glioma), the clots of the cascades kept (64 draws)
+  (192 cases in 383 s; flows raised 9.3 to 14.4 times)
+  every segment open: anoxic with blood-borne oxygen 0.0 +/- 0.0% at glioma's flow, against 2.1% at the networks' own; fixed walls at 60 mmHg 0.0%; blood-borne minus fixed walls 0.0 points [0.0, 0.0] at glioma's flow (higher in 0, lower in 0, equal in 64), 2.1 [1.5, 2.8] at the networks' own; mean inner wall 50.2 mmHg; the blood leaves with 88.4% of its oxygen
+  after the cascade at fixed pressure (TF 100 um): anoxic with blood-borne oxygen 23.7 +/- 27.7% at glioma's flow, against 34.7% at the networks' own; fixed walls at 60 mmHg 21.6%; blood-borne minus fixed walls 2.1 points [1.7, 2.4] at glioma's flow (higher in 57, lower in 0, equal in 7), 13.1 [11.3, 14.8] at the networks' own; mean inner wall 50.0 mmHg; the blood leaves with 88.0% of its oxygen
+  after the cascade at fixed flow (TF 150 um): anoxic with blood-borne oxygen 12.6 +/- 11.8% at glioma's flow, against 22.0% at the networks' own; fixed walls at 60 mmHg 10.9%; blood-borne minus fixed walls 1.7 points [1.5, 1.9] at glioma's flow (higher in 63, lower in 0, equal in 1), 11.1 [10.1, 12.1] at the networks' own; mean inner wall 52.6 mmHg; the blood leaves with 91.8% of its oxygen
+  the distance rule (part D's maps, its reach set for walls at 60 mmHg) against blood-borne oxygen after the cascade: bias 5.52 points [5.05, 5.98] at glioma's flow (limits 0.94 to 10.11; higher in 123 of 128), against -4.68 [-5.32, -4.06] at the networks' own (part E)
+
+Checks
+PASS  every coupled solution of parts 3 and 5 converged, every wall within 0.05 mmHg of what its blood gives it
+PASS  at fixed flow the total blood flow after the cascade is that of the open network (to 1e-6), where any way is left
+
+2 of 2 checks passed

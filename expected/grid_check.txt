@@ -1,0 +1,56 @@
+HemoOS: what depends on the size of the grid's cells
+
+Part 1. The threshold shear rate from clean plasma (1/s), by the length of the cells
+  channel   TF length   5 um      2.5 um    change    1.25 um   change
+  200 um    200 um      28.06     27.49     -2.0%     27.22     -1.0%
+  200 um    100 um      14.57     14.2      -2.5%     -
+  20 um     350 um      63.04     62.03     -1.6%     61.4      -1.0%
+PASS  halving the cell length once moves the threshold by less than 4% (by 1.6 to 2.5%)
+PASS  the threshold is settling: where the cells were halved a second time, the second change is 0.49 and 0.62 times the first
+
+Part 2. A 200 um patch that is already on (200 um channel): does it stay on when the shear rate is stepped up from 40 1/s?
+  cells 5.0 um long: at 40 1/s on (15.67 nM at the wall)
+    stepped to 45.0 1/s: on (15.04 nM)
+    stepped to 50.0 1/s: on (14.48 nM)
+    stepped to 55.0 1/s: on (13.86 nM)
+    stepped to 60.0 1/s: on (9.01 nM)
+    stepped to 62.0 1/s: off (0.1 nM)
+  cells 2.5 um long: at 40 1/s on (14.62 nM at the wall)
+    stepped to 45.0 1/s: off (0.13 nM)
+  stays on up to 60.0 1/s with cells 5 um long (off at 62.0), up to 40.0 1/s with cells 2.5 um long (off at 45.0)
+PASS  with cells 5 um long an active patch stays on up to about 61 1/s, as the Step 2 notes say
+PASS  known limit, still present: with cells 2.5 um long it shuts off at a much lower shear rate (the upper end of the hysteresis is not a converged result)
+
+Part 3. How much of a 350 um patch switches on from clean plasma (20 um channel; threshold 63.0 1/s with cells 5 um long)
+  share of    shear   cells, um          share of the patch   switched on from, um    thrombin leaving
+  threshold   1/s     long x tall        switched on, %       after the patch start   the patch, nM
+  0.3         18.9    5.0 x 1.0          100.0                0.0                     25.62
+  0.3         18.9    2.5 x 1.0          100.0                0.0                     25.6
+  0.3         18.9    1.25 x 1.0         100.0                0.0                     25.59
+  0.3         18.9    0.625 x 1.0        100.0                0.0                     25.58
+  0.3         18.9    1.25 x 0.5         100.0                0.0                     25.61
+  0.3         18.9    0.625 x 0.5        100.0                0.0                     25.6
+  0.5         31.5    5.0 x 1.0          100.0                0.0                     15.68
+  0.5         31.5    2.5 x 1.0          100.0                0.0                     15.65
+  0.5         31.5    1.25 x 1.0         99.6                 1.2                     15.63
+  0.5         31.5    0.625 x 1.0        99.5                 1.9                     15.61
+  0.5         31.5    1.25 x 0.5         99.6                 1.2                     15.64
+  0.5         31.5    0.625 x 0.5        99.5                 1.9                     15.63
+  0.65        41.0    5.0 x 1.0          100.0                0.0                     12.11
+  0.65        41.0    2.5 x 1.0          99.3                 2.5                     12.06
+  0.65        41.0    1.25 x 1.0         86.1                 48.7                    10.48
+  0.65        41.0    0.625 x 1.0        65.2                 121.9                   7.96
+  0.65        41.0    1.25 x 0.5         93.6                 22.5                    11.37
+  0.65        41.0    0.625 x 0.5        74.3                 90.0                    9.07
+
+PASS  at 0.3 of the threshold the whole patch is on, on every grid, and thrombin leaving the patch agrees within 1%
+PASS  at 0.5 of the threshold the whole patch is on, on every grid, and thrombin leaving the patch agrees within 1%
+PASS  known limit, still present: at 0.65 of the threshold less of the patch is on as the cells get shorter (not a converged result)
+
+what this means
+  The threshold at which clotting starts holds on finer grids: it falls by 1.6 to 2.5% when the cells are halved once and by 1.0% more when they are halved again.
+  Two things do not hold on finer grids: how far the hysteresis extends, and how much of a started patch is on above
+  about 30 1/s. Use the model's 'does it start' answers. Do not quote how strongly a patch is on near its threshold, or
+  the upper end of the hysteresis, until the solver has a second-order advection scheme or finer cells on the patch.
+
+7 of 7 checks passed

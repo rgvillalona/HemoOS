@@ -1,0 +1,62 @@
+HemoOS: the clotting rule applied to every vessel of an array
+array: 37 vessels of radius 10.0 um, 180.0 um apart; the inner 19 are scored
+wall shear rates: log-normal, mean 77.0 1/s, coefficient of variation 0.7; 16 independent draws
+
+the rule (Step 2 surface model, channel 20.0 um tall): coagulation starts below
+  TF length 100  um: 19.4 1/s
+  TF length 200  um: 37.0 1/s
+  TF length 400  um: 71.7 1/s
+  TF length 800  um: 140.1 1/s
+PASS  the threshold is found at every TF length and rises with it
+
+the 592 shear rates drawn: mean 76.2 1/s, coefficient of variation 0.67, range 6.5 to 368.4 1/s
+half of such a population is below 63.1 1/s, the threshold for a TF length of 350 um
+PASS  with no vessel blocked there is no necrosis
+with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)
+
+for each TF length: mean over the 16 draws (range in brackets)
+  TF length  threshold  expected share   vessels blocked        tissue necrotic        tissue hypoxic  draws with
+  um         1/s        below it, %      % of the inner 19      % of scored tissue     %, mean         any necrosis
+  100        19.4       3.1              3.3 (0.0-10.5)         0.0 (0.0-0.0)          0.0             0 of 16
+  200        37.0       19.9             18.4 (0.0-36.8)        0.2 (0.0-1.8)          5.3             4 of 16
+  250        45.6       30.4             28.6 (10.5-57.9)       1.2 (0.0-6.0)          15.8            9 of 16
+  300        54.3       40.7             40.5 (15.8-73.7)       6.2 (0.0-30.5)         24.7            14 of 16
+  350        63.0       49.9             50.7 (26.3-84.2)       15.1 (0.2-48.2)        29.4            16 of 16
+  400        71.7       58.0             57.9 (31.6-84.2)       21.4 (0.7-63.0)        32.6            16 of 16
+  500        88.8       70.6             68.8 (36.8-94.7)       36.9 (4.3-74.9)        30.9            16 of 16
+  600        105.9      79.4             79.3 (57.9-100.0)      53.3 (16.2-92.9)       27.1            16 of 16
+distinct sets of blocked vessels produced by the rule: 123
+PASS  every oxygen solve converged
+PASS  blocking more vessels never reduces necrosis
+PASS  necrosis appears only in the territory of a blocked vessel, never in that of an open one
+PASS  the clotted share of the scored vessels agrees with the distribution at every TF length
+
+necrosis against the share of vessels blocked (each distinct set counted once)
+  vessels blocked, % of 19   sets   tissue necrotic, % (mean and range)
+  0 to 10                    13     0.0 (0.0-0.0)
+  10 to 20                   14     0.0 (0.0-0.1)
+  20 to 30                   14     0.4 (0.0-2.5)
+  30 to 40                   18     2.3 (0.0-6.9)
+  40 to 50                   11     5.1 (0.3-11.7)
+  50 to 60                   15     15.8 (4.9-31.9)
+  60 to 80                   26     36.3 (12.3-52.0)
+  80 to 100                  12     66.7 (48.2-92.9)
+with 9 or 10 of the 19 scored vessels blocked (16 sets): tissue necrotic 10.8% (0.3-25.5)
+
+a blocked vessel's own territory, by the number of its six neighbours that are blocked too
+  blocked neighbours   cases   territory necrotic, % (mean and range)   cases with any necrosis
+  0                    47      0.0 (0.0-0.0)                            0
+  1                    78      0.0 (0.0-0.0)                            0
+  2                    159     1.2 (0.0-8.6)                            61
+  3                    205     13.8 (0.0-28.8)                          183
+  4                    220     44.8 (31.0-52.2)                         220
+  5                    220     75.0 (70.6-77.4)                         220
+  6                    102     100.0 (100.0-100.0)                      102
+PASS  a blocked vessel whose six neighbours are all open never causes necrosis at this spacing
+no necrosis in any case with fewer than 2 blocked neighbours
+
+map: draw 4 at a TF length of 350 um (threshold 63.0 1/s): 8 of the inner 19 vessels blocked, 11.7% of the scored tissue necrotic; the vessels drawn outside the coloured tissue are the buffer ring
+wrote results/step3_array.txt, step3_array.csv, step3_array_patterns.csv
+wrote figures/step3_array_curve.svg, step3_array_share.svg, step3_array_neighbours.svg, step3_array_map.svg
+
+7 of 7 checks passed

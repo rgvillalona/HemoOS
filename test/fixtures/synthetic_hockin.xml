@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level2/version4" level="2" version="4">
+  <model id="synthetic" name="synthetic Hockin-Mann style" substanceUnits="mole">
+    <listOfCompartments>
+      <compartment id="plasma" name="plasma" size="1"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="s1" name="TF" compartment="plasma" initialConcentration="5e-12"/>
+      <species id="s2" name="VII" compartment="plasma" initialConcentration="1e-8"/>
+      <species id="s3" name="TF:VII" compartment="plasma" initialConcentration="0"/>
+      <species id="s4" name="VIIa" compartment="plasma" initialConcentration="1e-10"/>
+      <species id="s5" name="TF:VIIa" compartment="plasma" initialConcentration="0"/>
+      <species id="s6" name="X" compartment="plasma" initialConcentration="1.6e-7"/>
+      <species id="s7" name="TF:VIIa:X" compartment="plasma" initialConcentration="0"/>
+      <species id="s8" name="Xa" compartment="plasma" initialConcentration="0"/>
+      <species id="s9" name="TF:VIIa:Xa" compartment="plasma" initialConcentration="0"/>
+      <species id="s10" name="ATIII" compartment="plasma" initialAmount="3.4e-6"/>
+      <species id="s11" name="Xa:ATIII" compartment="plasma" initialConcentration="0"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="kglobal" value="2.5e7"/>
+    </listOfParameters>
+    <listOfReactions>
+      <reaction id="r1" name="TF:VII dissociation" reversible="false">
+        <listOfReactants><speciesReference species="s3"/></listOfReactants>
+        <listOfProducts><speciesReference species="s1"/><speciesReference species="s2"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>k1</ci><ci>s3</ci></apply>
+          </math>
+          <listOfParameters><parameter id="k1" value="3.1e-3"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction id="r2" name="TF + VII association" reversible="false">
+        <listOfReactants><speciesReference species="s1"/><speciesReference species="s2"/></listOfReactants>
+        <listOfProducts><speciesReference species="s3"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>k2</ci><ci>s1</ci><ci>s2</ci></apply>
+          </math>
+          <listOfParameters><parameter id="k2" value="3.2e6"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction id="r9" name="TF:VIIa + X association (global param)" reversible="false">
+        <listOfReactants><speciesReference species="s5"/><speciesReference species="s6"/></listOfReactants>
+        <listOfProducts><speciesReference species="s7"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>kglobal</ci><ci>s5</ci><ci>s6</ci></apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="r10" name="TF:VIIa:X turnover" reversible="false">
+        <listOfReactants><speciesReference species="s7"/></listOfReactants>
+        <listOfProducts><speciesReference species="s9"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>k10</ci><ci>s7</ci></apply>
+          </math>
+          <listOfParameters><parameter id="k10" value="6.0"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction id="r38" name="Xa + ATIII (DELIBERATELY WRONG: 1.5e4 not 1.5e3)" reversible="false">
+        <listOfReactants><speciesReference species="s8"/><speciesReference species="s10"/></listOfReactants>
+        <listOfProducts><speciesReference species="s11"/></listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>k38</ci><ci>s8</ci><ci>s10</ci></apply>
+          </math>
+          <listOfParameters><parameter id="k38" value="1.5e4"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+      <reaction id="rX" name="catalytic step with a modifier (Xa activates II)" reversible="false">
+        <listOfReactants><speciesReference species="s6"/></listOfReactants>
+        <listOfProducts><speciesReference species="s8"/></listOfProducts>
+        <listOfModifiers><modifierSpeciesReference species="s4"/></listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply><times/><ci>kx</ci><ci>s6</ci><ci>s4</ci></apply>
+          </math>
+          <listOfParameters><parameter id="kx" value="1.23e5"/></listOfParameters>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

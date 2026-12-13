@@ -1,0 +1,43 @@
+HemoOS, APS part D: does necrosis follow? Fast rules for the anoxic tissue against the full model
+
+Part 1. One number for each fast rule, set on one vessel of radius 10 um
+  (oxygen values measured in a tumour: 26.0 mmHg at the vessel wall, consumption 10.7 mmHg/s; parts 1, 2 and 4; a test set added after the design)
+  distance rule, label: R = 88.8 um on cells of 2 um, 88.2 um on cells of 4 um (mean over 16 placements of the vessel within a cell; the one-dimensional radial solver: 87.9 um)
+  coarse grid (20.0 um cells): effective vessel pressure 26.79 mmHg (blood 26.0 mmHg): the ring of coarse cells nearest the oxygenated area of one vessel in the radial solver (61 cells against 60.63); the same ring up to 29.86 mmHg, where the coarse grid is also run
+PASS  the distance rule's R agrees with the radial solver within 4 um on both grids
+
+Part 2. The vessel arrays of the January abstract (the full model on cells of 2 um; % of the scored tissue below 0.7 mmHg)
+  vessels 140 um apart: full model 34.5% on average; distance rule 39.9%; coarse grid 35.9% (48 cases: 3 TF lengths x 16 draws)
+  vessels 180 um apart: full model 50.7% on average; distance rule 55.5%; coarse grid 51.7% (48 cases: 3 TF lengths x 16 draws)
+  vessels 220 um apart: full model 69.3% on average; distance rule 70.2%; coarse grid 70.6% (48 cases: 3 TF lengths x 16 draws)
+  vessels 240 um apart: full model 75.1% on average; distance rule 75.1%; coarse grid 75.7% (48 cases: 3 TF lengths x 16 draws)
+  distance rule minus full model: bias 2.76 points [2.35, 3.17], limits of agreement -3.48 to 9.0; 73.4% of 192 cases within 5 points (16 draws)
+  coarse grid minus full model:   bias 1.1 points [0.99, 1.2], limits of agreement -0.07 to 2.27; 100.0% of 192 cases within 5 points (16 draws)
+    at the top of its ring (29.86 mmHg): bias -1.81 points [-1.98, -1.64], limits of agreement -4.11 to 0.49; 100.0% of 192 cases within 5 points (16 draws)
+  Dice overlap of the maps where the full model has 5% or more (189 cases): distance rule 0.949, coarse grid 0.958
+
+Part 4. The networks of part A after the cascade, each segment a vessel crossing the tissue at its midpoint (cells of 4 um)
+  every segment open: the full model leaves 0.0% of the scored tissue below 0.7 mmHg (largest 0.0%); distance rule 11.04%, coarse grid 0.0%
+  (with the measured oxygen values a single vessel's reach, 88.2 um, is shorter than the 129.9 um from the centre of a hexagon to its sides: the distance rule calls that tissue anoxic; in the full model the vessels around it add their oxygen)
+  TF 75 um, after the cascade (fixed pressure, clots together): segments lost 22.7%; anoxic tissue: full model 15.4%, distance rule 27.2%, coarse grid 17.4%
+  TF 75 um, January count: segments lost 9.1%; anoxic tissue: full model 2.8%, distance rule 16.2%, coarse grid 4.5%
+  TF 100 um, after the cascade (fixed pressure, clots together): segments lost 45.1%; anoxic tissue: full model 38.3%, distance rule 47.1%, coarse grid 40.1%
+  TF 100 um, January count: segments lost 12.6%; anoxic tissue: full model 4.6%, distance rule 18.3%, coarse grid 6.7%
+  TF 125 um, after the cascade (fixed pressure, clots together): segments lost 67.0%; anoxic tissue: full model 62.2%, distance rule 67.4%, coarse grid 63.4%
+  TF 125 um, January count: segments lost 16.1%; anoxic tissue: full model 6.8%, distance rule 20.5%, coarse grid 9.2%
+  TF 150 um, after the cascade (fixed flow, clots one by one): segments lost 38.3%; anoxic tissue: full model 30.6%, distance rule 40.3%, coarse grid 32.6%
+  TF 150 um, January count: segments lost 20.5%; anoxic tissue: full model 10.0%, distance rule 23.4%, coarse grid 12.7%
+  TF 75 um, fixed pressure, clots together: anoxic tissue (full model), cascade minus January count on the same draws: 12.6 points [10.4, 15.0]; higher in 64, lower in 0, equal in 0 of 64
+  TF 100 um, fixed pressure, clots together: anoxic tissue (full model), cascade minus January count on the same draws: 33.8 points [28.0, 40.1]; higher in 64, lower in 0, equal in 0 of 64
+  TF 125 um, fixed pressure, clots together: anoxic tissue (full model), cascade minus January count on the same draws: 55.4 points [49.2, 61.5]; higher in 64, lower in 0, equal in 0 of 64
+  TF 150 um, fixed flow, clots one by one: anoxic tissue (full model), cascade minus January count on the same draws: 20.5 points [17.4, 23.7]; higher in 64, lower in 0, equal in 0 of 64
+  after the cascade (256 cases, the design's test set): distance rule minus full model: bias 8.89 points [8.31, 9.45], limits of agreement 1.38 to 16.4; 17.2% of 256 cases within 5 points (64 draws)
+                                              coarse grid minus full model:   bias 1.73 points [1.63, 1.83], limits of agreement 0.45 to 3.01; 100.0% of 256 cases within 5 points (64 draws)
+                                              at the top of its ring (29.86 mmHg): bias -0.72 points [-0.81, -0.63], limits of agreement -1.78 to 0.34; 100.0% of 256 cases within 5 points (64 draws)
+  mean Dice overlap where the full model has 5% or more (247 cases): distance rule 0.832, coarse grid 0.94
+  with the January count's cases added (512 cases, secondary): distance rule bias 11.23 points [10.92, 11.54], limits of agreement 4.13 to 18.34; 8.6% of 512 cases within 5 points (64 draws)
+                                                   coarse grid bias 1.97 points [1.89, 2.05], limits of agreement 0.56 to 3.38; 100.0% of 512 cases within 5 points (64 draws)
+  the grid of the full model: cells of 4 um minus cells of 2 um on the same 16 networks (TF 100 um, fixed pressure, after the cascade): -0.01 points [-0.04, 0.02], largest difference 0.14 points (anoxic share on 2 um 35.1% on average); mean Dice 0.989
+PASS  the full model on cells of 4 um is within 1 point of cells of 2 um in every one of these networks
+
+2 of 2 checks passed
