@@ -1,0 +1,62 @@
+HemoOS, APS part E: oxygen carried by the blood (flow-dependent delivery) on the networks of part D
+
+Networks of part D: 64 width draws of the 8-by-14 honeycomb (167 segments, 79 inner), mean wall shear rate 77 1/s over the inner segments; tissue 2120.0 by 2020.0 um on cells of 4 um, each segment a disc of radius 10 um at its midpoint
+
+Part 1. The blood (none of it fitted)
+  default tissue values (7.0 mmHg/s), human blood (haematocrit 0.45, P50 26.8 mmHg, n 2.7) entering at 60 mmHg: oxygen content 8.45 mol/m^3 at the inflow (saturation 89.8%)
+  (the walls of part D held 60.0 mmHg (26.0 with the measured values); the pressures measured next to flowing vessels of a rat carcinoma were 12 to 26 mmHg)
+
+Part 2. Every network: anoxic tissue (scored, below 0.7 mmHg) with blood-borne oxygen against fixed walls and the January count
+  (192 cases in 990 s)
+  default tissue values (7.0 mmHg/s), human blood (haematocrit 0.45, P50 26.8 mmHg, n 2.7) entering at 60 mmHg; inflow 60.0 mmHg:
+    every segment open: segments lost 0.0%; anoxic tissue with blood-borne oxygen 2.1 +/- 2.6% (median 1.1), with fixed walls 0.0 +/- 0.0%; inner wall pressures 2.1 to 39.4 mmHg (mean of the draws' lowest and highest), mean 21.5 (0 draws with no inner segment perfused); the blood leaves with 8.0% of the oxygen it brought
+      blood-borne minus fixed walls (same perfused segments): 2.1 points [1.5, 2.8]; higher in 61, lower in 0, equal in 3 of 64
+    after the cascade at fixed pressure (TF 100 um, clots together): segments lost 45.1%; anoxic tissue with blood-borne oxygen 34.7 +/- 26.8% (median 23.7), with fixed walls 21.6 +/- 27.6%, January count (fixed walls) 0.0%; inner wall pressures 9.1 to 37.4 mmHg (mean of the draws' lowest and highest), mean 22.8 (4 draws with no inner segment perfused); the blood leaves with 10.1% of the oxygen it brought
+      blood-borne minus fixed walls (same perfused segments): 13.1 points [11.3, 14.7]; higher in 60, lower in 0, equal in 4 of 64
+      blood-borne after the cascade minus the January count: 34.7 points [28.2, 41.4]; higher in 64, lower in 0, equal in 0 of 64
+    after the cascade at fixed flow (TF 150 um, clots one by one): segments lost 38.3%; anoxic tissue with blood-borne oxygen 22.0 +/- 13.0% (median 19.5), with fixed walls 10.9 +/- 11.4%, January count (fixed walls) 0.0%; inner wall pressures 16.1 to 42.3 mmHg (mean of the draws' lowest and highest), mean 28.4 (0 draws with no inner segment perfused); the blood leaves with 28.9% of the oxygen it brought
+      blood-borne minus fixed walls (same perfused segments): 11.1 points [10.1, 12.0]; higher in 64, lower in 0, equal in 0 of 64
+      blood-borne after the cascade minus the January count: 22.0 points [19.0, 25.3]; higher in 64, lower in 0, equal in 0 of 64
+
+Part 3. The fast rules against blood-borne oxygen (the networks after the cascade: TF 100 um at fixed pressure and TF 150 um at fixed flow; tolerances of part D: bias within 2 points, limits within 5)
+  default: 20-um grid with the same blood (factor 1.02, effective 61.44 mmHg at a wall of 60.0): bias 0.7 points [0.62, 0.78], limits of agreement -0.11 to 1.51; 100.0% of 128 cases within 5 points (64 draws)  -> within the tolerances
+           at the top of its ring (factor 1.07): bias 0.33 points [0.28, 0.38], limits of agreement -0.2 to 0.85; 100.0% of 128 cases within 5 points (64 draws)  -> within the tolerances
+           distance rule (part D's maps; it cannot see the blood): bias -4.68 points [-5.32, -4.06], limits of agreement -11.8 to 2.44; 62.5% of 128 cases within 5 points (64 draws)  -> outside the tolerances
+           every segment open: blood-borne 2.12%, 20-um grid 1.99% (top 2.12%), distance rule 0.0%
+
+Part 4. How much the answers move with the blood (the first 16 draws; the fixed walls and the January count do not depend on the blood)
+  (192 cases in 2113 s)
+  default tissue, haematocrit 0.20 (the median measured in rat-tumour microvessels):
+    every segment open: anoxic with blood-borne oxygen 49.6 +/- 10.0% (the main set on the same draws 2.3%), fixed walls 0.0%; mean inner wall 8.0 mmHg
+    after the cascade at fixed pressure (TF 100 um, clots together): anoxic with blood-borne oxygen 65.2 +/- 17.8% (the main set on the same draws 31.6%), fixed walls 16.8%, January count 0.0%; mean inner wall 8.3 mmHg
+    after the cascade at fixed flow (TF 150 um, clots one by one): anoxic with blood-borne oxygen 40.7 +/- 10.3% (the main set on the same draws 22.6%), fixed walls 12.0%, January count 0.0%; mean inner wall 15.9 mmHg
+  default tissue, blood entering at 95 mmHg (arterial):
+    every segment open: anoxic with blood-borne oxygen 1.6 +/- 2.7% (the main set on the same draws 2.3%), fixed walls 0.0%; mean inner wall 24.0 mmHg
+    after the cascade at fixed pressure (TF 100 um, clots together): anoxic with blood-borne oxygen 30.3 +/- 20.3% (the main set on the same draws 31.6%), fixed walls 16.8%, January count 0.0%; mean inner wall 24.1 mmHg
+    after the cascade at fixed flow (TF 150 um, clots one by one): anoxic with blood-borne oxygen 21.5 +/- 11.4% (the main set on the same draws 22.6%), fixed walls 12.0%, January count 0.0%; mean inner wall 31.1 mmHg
+  values measured in a rat carcinoma (10.7 mmHg/s), rat blood entering at 35 mmHg:
+    every segment open: anoxic with blood-borne oxygen 63.0 +/- 8.2%, fixed walls 0.0%; mean inner wall 6.6 mmHg
+    after the cascade at fixed pressure (TF 100 um, clots together): anoxic with blood-borne oxygen 74.9 +/- 13.3%, fixed walls 35.1%, January count 4.6%; mean inner wall 7.4 mmHg
+    after the cascade at fixed flow (TF 150 um, clots one by one): anoxic with blood-borne oxygen 54.6 +/- 8.5%, fixed walls 31.2%, January count 10.5%; mean inner wall 14.4 mmHg
+    fast rules after the cascade: 20-um grid with the same blood bias -0.67 points [-0.94, -0.38], limits of agreement -2.29 to 0.96; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+                                  at the top of its ring bias 0.74 points [0.61, 0.88], limits of agreement 0.05 to 1.44; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+                                  distance rule bias -22.06 points [-25.31, -18.76], limits of agreement -45.84 to 1.73; 12.5% of 32 cases within 5 points (16 draws)  -> outside the tolerances
+  values measured in a rat carcinoma (10.7 mmHg/s), rat blood entering at 50 mmHg:
+    every segment open: anoxic with blood-borne oxygen 43.5 +/- 10.3%, fixed walls 0.0%; mean inner wall 11.9 mmHg
+    after the cascade at fixed pressure (TF 100 um, clots together): anoxic with blood-borne oxygen 60.8 +/- 18.5%, fixed walls 35.1%, January count 4.6%; mean inner wall 13.2 mmHg
+    after the cascade at fixed flow (TF 150 um, clots one by one): anoxic with blood-borne oxygen 39.9 +/- 10.7%, fixed walls 31.2%, January count 10.5%; mean inner wall 22.2 mmHg
+    fast rules after the cascade: 20-um grid with the same blood bias -0.35 points [-0.57, -0.11], limits of agreement -2.09 to 1.38; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+                                  at the top of its ring bias 0.65 points [0.47, 0.82], limits of agreement -0.34 to 1.63; 100.0% of 32 cases within 5 points (16 draws)  -> within the tolerances
+                                  distance rule bias -7.67 points [-10.65, -5.01], limits of agreement -29.99 to 14.66; 25.0% of 32 cases within 5 points (16 draws)  -> outside the tolerances
+
+Checks
+PASS  every coupled solution of part 4 converged, with every wall within 0.05 mmHg of what its blood gives it
+PASS  every coupled solution converged, full model and 20-um grid (tissue to 1e-6 mmHg a sweep, walls to 0.01 mmHg)
+PASS  in every case the oxygen entering minus leaving equals what the segments gave, to 1e-9 of the inflow
+PASS  in every case the tissue took from the segments no more than their blood brought, to 0.1% of its use (largest 0.002%)
+PASS  in every case what the segments gave equals what the tissue used, to 1e-4
+PASS  in every case every wall pressure is within 0.05 mmHg of what its blood gives it
+PASS  the fixed-wall shares computed here (default, 20 cases) are those of part D in results/aps_necrosis.csv (largest difference 0.0 points); the other 180 cases read from it
+PASS  the 20-um twin with a very fast flow and part D's wall pressure at the inflow gives part D's 20-um grid (default, draw 1, 3 cases; largest difference 0.0 points)
+
+8 of 8 checks passed

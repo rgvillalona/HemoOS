@@ -1,0 +1,37 @@
+HemoOS: tissue factor -> coagulation -> blocked vessel (assumed) -> oxygen -> necrosis
+array: 19 vessels of radius 10.0 um, 240.0 um apart; only the central vessel exposes tissue factor
+
+oxygen, all vessels open:        lowest 7.3 mmHg, hypoxic 0.0%, necrotic 0.0%
+oxygen, central vessel blocked:  lowest 0.2 mmHg, hypoxic 9.0%, necrotic core 16768 um^2 (146.1 um wide)
+
+does coagulation start? (Step 2 surface model, channel 20.0 um tall)
+  TF length um | shear 10.0 1/s  | shear 30.0 1/s  | shear 77.0 1/s  | shear 150.0 1/s 
+  100          | starts          | no              | no              | no              
+  200          | starts          | starts          | no              | no              
+  400          | starts          | starts          | no              | no              
+  800          | starts          | starts          | starts          | no              
+wherever it starts, the vessel is taken as blocked and the necrotic core above follows (146.1 um wide)
+
+threshold wall shear rate in this vessel (coagulation starts below it):
+  TF length 100  um: 19.4 1/s  (0.194 1/s per um)
+  TF length 200  um: 37.1 1/s  (0.186 1/s per um)
+  TF length 400  um: 71.9 1/s  (0.18 1/s per um)
+  TF length 800  um: 139.3 1/s  (0.174 1/s per um)
+PASS  the table agrees with the thresholds
+at 77.0 1/s, the mean measured in human tumor vessels, coagulation starts once about 430 um of wall expose TF
+
+the same rule with the source strength tuned to the no-flow experiment instead (J_tf 5.352e-8, 10.2 times lower):
+  TF length 800  um: 14.1 1/s  (0.018 1/s per um)
+  TF length 1600 um: 27.7 1/s  (0.017 1/s per um)
+  thresholds are 9.9 times lower; at 77.0 1/s coagulation would need about 4.5 mm of wall exposing TF (extrapolated)
+and tuned to the upper end of the no-flow measurements (J_tf 2.996e-8, 18.1 times lower):
+  TF length 800  um: 8.8 1/s  (0.011 1/s per um)
+  TF length 1600 um: 17.3 1/s  (0.011 1/s per um)
+  thresholds are 15.8 times lower; at 77.0 1/s coagulation would need about 7.2 mm of wall exposing TF (extrapolated)
+  so these tunings would need 10.5 to 16.8 times more exposed TF at tumor shear rates
+  but with the first tuning a 200 um patch in the 200 um channel starts coagulation only below 0.72 1/s,
+  whereas Shen et al. (2008) saw it start at 5 1/s. Tuned to the no-flow experiments, the model contradicts the flow
+  experiment. One source strength cannot match both; for flowing plasma the flow experiment is the relevant one, and the
+  mismatch means that the model is not valid without flow. Under any of these values, coagulation starts first where
+  flow is slow and the exposed length is long.
+wrote figures/step3_chain_rule.svg and figures/step3_chain_map.svg

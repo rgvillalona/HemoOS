@@ -1,0 +1,162 @@
+HemoOS Step 4 (first version): once clotting has started, does a fibrin gel close the vessel?
+channel 20 um tall, 350 um of exposed TF, plasma; fibrinogen 8.8 uM, kcat 84.0 1/s, Km 7.2 uM, gel point at 20% of the fibrinogen converted
+
+Part 1. Still plasma held at a constant thrombin level: time to the gel point
+  thrombin 2.0   nM: 20.0 s
+  thrombin 5.0   nM: 8.0 s
+  thrombin 10.0  nM: 4.0 s
+  thrombin 20.0  nM: 2.0 s
+  (inversely proportional to thrombin; clinical clotting times are about ten times longer or more, see the notes)
+
+threshold shear rate of Step 2 for this patch and channel: 63.0 1/s (clotting starts below it)
+
+Part 2. Flow held fixed, no gel allowed: where the plasma passes the gel point (steady state, 3000 um computed after the patch)
+  (a) the patch switched on along its whole length: it releases 0.0001 nM*m/s (1e-13 nmol/um^2/s) everywhere
+  share of   shear   thrombin leaving   gel time of still    gel point reached, um after the END of the patch     fibrinogen converted
+  threshold  1/s     the patch, nM      plasma at that, s    lower wall      upper wall      whole vessel         at the outlet, %
+  0.5        31.5    15.93              2.5                  on the patch    75              113                  95
+  0.65       40.9    12.37              3.2                  39              235             296                  81
+  0.8        50.4    10.11              4.0                  294             441             532                  65
+  0.9        56.7    9.02               4.4                  483             606             718                  56
+  0.95       59.8    8.55               4.7                  584             698             820                  52
+  1.0        63.0    8.13               4.9                  691             795             929                  48
+  (b) only the downstream part of the patch switched on. On a fine grid, and with no spreading along the vessel, the switch turns
+      on from the point where the thrombin made by the tissue factor alone has built up enough; at a share f of the threshold
+      that point lies about f of the way along the patch (Part 3). So the last (1 - f) of the patch releases, the rest does not.
+      (At 0.5 itself the whole patch is on, Part 3; the 0.5 row is the limit for shear rates just above it.)
+  share of   shear   length switched   thrombin leaving   gel point reached, um after the END of the patch     fibrinogen converted
+  threshold  1/s     on, um            the patch, nM      lower wall      upper wall      whole vessel         at the outlet, %
+  0.5        31.5    175.0             8.11               342             395             462                  70
+  0.55       34.6    157.5             6.66               552             584             667                  58
+  0.6        37.8    140.0             5.44               829             845             943                  47
+  0.65       40.9    122.5             4.41               1210            1216            1328                 37
+  0.8        50.4    70.0              2.05               not within 3000 not within 3000 not within 3000      16
+  0.9        56.7    35.0              0.91               not within 3000 not within 3000 not within 3000      6
+  0.95       59.8    17.5              0.43               not within 3000 not within 3000 not within 3000      3
+
+PASS  every run of Part 2 reached a steady state
+PASS  balances at the steady state: thrombin released = carried out + inactivated (largest mismatch 0.01%), fibrinogen in = fibrinogen + fibrin out (0.0%)
+PASS  whole patch on: the faster the flow, the farther downstream the gel point is reached and the less fibrinogen is converted
+PASS  downstream part on: the same, and less thrombin leaves the patch at each higher shear rate (tested on the conversion and the thrombin, which are finite in every row)
+PASS  with only the downstream part on, less thrombin leaves the patch and the gel point lies farther downstream
+
+Part 3. The Step 2 switch itself, from clean plasma: how much of the patch switches on (Step 2 solver; cells 1 um tall)
+  share of    cell length   share of the patch   mean release, % of   thrombin leaving
+  threshold   um            switched on, %       the full rate        the patch, nM
+  0.5         5.0           100.0                98.5                 15.69
+  0.5         2.5           100.0                98.4                 15.66
+  0.5         1.25          99.6                 98.2                 15.63
+  0.65        5.0           100.0                98.0                 12.12
+  0.65        2.5           99.3                 97.6                 12.07
+  0.65        1.25          86.4                 84.6                 10.5
+  0.8         5.0           92.9                 90.7                 9.18
+  0.8         2.5           60.0                 58.1                 5.92
+  0.8         1.25          32.5                 31.6                 3.23
+  At half the threshold the whole patch is on, on every grid, and releases at the full rate: case (a) of Part 2 is this model's
+  answer there. At 0.65 and 0.8 of the threshold the usual grid (5 um) shows nearly the whole patch on, and finer grids show less:
+  the 5 um numbers overstate the thrombin released there, and the answer has not settled even at 1.25 um. On a fine grid the
+  switched-on stretch should end up between case (b) of Part 2 and the whole patch.
+
+PASS  at half the threshold the whole patch is on at the full rate on all three grids, and thrombin leaving the patch agrees within 1%
+PASS  known limit, still present: nearer the threshold the release falls as the grid is refined (not a converged result)
+  the Step 4 solver with the Step 2 switch at half the threshold: thrombin leaving the patch 15.7 nM, whole vessel past the gel point from 118 um after the patch; with the fixed release of Part 2(a): 15.93 nM and 113 um
+PASS  at half the threshold the switch and the fixed release agree (thrombin within 3%, distance within 15% plus 10 um)
+  the switch at 1.05 of the threshold (66.1 1/s): not started; largest conversion anywhere 0.2%
+PASS  at 1.05 of the threshold clotting does not start and less than 5% of the fibrinogen is converted anywhere
+
+Part 4. Gel allowed, pressure drop held fixed (two rows with the flow rate held fixed, for contrast): does the vessel close?
+  thrombin        share of   vessel after     first gel   too narrow for      flow below    outcome
+  from            threshold  the patch, um    at, s       red cells at, s     1% at, s
+  switch          0.5        50               12.2        17.7                17.7          closed: the gel spans the vessel
+  switch          0.5        400              9.7         10.4                10.4          closed: the gel spans the vessel
+  switch          0.5        50 (fixed flow)  12.2        -                   -             gel on the wall, up to 8 um thick; flow 100% after 50 s (steady)
+  switch          0.5        400 (fixed flow) 9.7         10.8                11.1          closed: the gel spans the vessel
+  whole patch on  0.8        150              -           -                   -             no gel (steady after 30 s)
+  whole patch on  0.8        800              5.8         6.4                 6.4           closed: the gel spans the vessel
+  whole patch on  0.95       450              -           -                   -             no gel (steady after 30 s)
+  whole patch on  0.95       1100             6.8         7.2                 7.2           closed: the gel spans the vessel
+  the shortest vessel that closes with the whole patch on at 0.8 of the threshold, in steps of 50 um:
+  whole patch on  0.8        200              -           -                   -             no gel (steady after 30 s)
+  whole patch on  0.8        250              -           -                   -             no gel (steady after 30 s)
+  whole patch on  0.8        300              7.0         -                   -             gel on the wall, up to 1 um thick; flow 100% after 40 s (steady)
+  whole patch on  0.8        350              5.9         14.0                14.0          closed: the gel spans the vessel
+  closes from 350 um after the patch (not at 300); Part 2(a) put the gel point at the lower wall at 294 um
+
+PASS  the Step 2 switch at half the threshold closes a vessel that ends 50 um after the patch and one that ends 400 um after it, in the order: clotting starts, first gel, flow stops
+PASS  with the flow rate held fixed instead, the vessel that ends 50 um after the patch gets a layer of gel and stays open (steady), and the one that ends 400 um after it closes as well
+PASS  with the whole patch on, a vessel shorter than Part 2(a) says is needed forms no gel
+PASS  and a longer one closes
+PASS  the shortest vessel that closes is within 100 um of where Part 2(a) puts the gel point at the lower wall
+
+Part 5. What the answer depends on
+  (a) five times more thrombin, 5e-4 nM*m/s = 5e-13 nmol/um^2/s: as a fixed release for both cases of Part 2, then from a stronger switch
+      patch          share of   thrombin leaving   gel point reached, um after the END of the patch     vessel with 100 um after the patch,
+      switched on    threshold  the patch, nM      lower wall      upper wall      whole vessel         fixed pressure: flow below 1% at, s
+      whole          0.5        79.6               on the patch    on the patch    on the patch         2.5
+      whole          0.8        50.6               on the patch    on the patch    24                   2.6
+      whole          0.95       42.8               on the patch    56              97                   2.7
+      downstream     0.65       22.0               on the patch    192             234                  5.3
+      downstream     0.8        10.3               439             579             671                  no gel
+      downstream     0.95       2.1                not within 1000 not within 1000 not within 1000      no gel
+      the same release from a switch five times as strong (J_amp x 5 and J_tf / 5, which leaves the threshold where it is); clotting
+      has to start by itself; cells 0.5 um tall, which this steeper switch needs:
+      share of threshold 0.8: 100% of the patch on with cells 5 um long, 100% with 1.25 um; 50.5 nM leave the patch; the vessel with 100 um after the patch: started 2.8 s, flow below 1% at 6.6 s
+      share of threshold 0.95: 100% of the patch on with cells 5 um long, 100% with 1.25 um; 42.7 nM leave the patch; the vessel with 100 um after the patch: started 3.2 s, flow below 1% at 7.3 s
+      (how strongly the switch holds against the flow, J_amp / (K sqrt(D shear)): 4.02 here; for the model's own switch 1.11 at half the
+      threshold, where the whole patch is on, and 0.97 at 0.65 of it, where only part is: Part 3)
+PASS  with five times the thrombin release and the whole patch on, every one of the three shear rates closes a vessel that ends 100 um after the patch
+PASS  a switch five times as strong has the whole patch on at 0.8 and 0.95 of the threshold on both grids, and closes that vessel: the whole-patch rows are the model's answer for five times the release
+PASS  what-if only (the stronger switch does not stay in this state): with five times the release on the downstream part alone, that vessel would close at 0.65 of the threshold and not at 0.8 or 0.95
+  (b) fibrin gelling ten times more slowly (kcat divided by 10), the whole patch on at the model's rate:
+      share of threshold 0.5: lower wall 3530, whole vessel 3617 um after the patch (5000 um computed); converted at the outlet 24%
+      share of threshold 0.8: lower wall not within 8000, whole vessel not within 8000 um after the patch (8000 um computed); converted at the outlet 15%
+      at half the threshold the whole vessel passes the gel point 32 times farther downstream than with the literature's rate (113 um)
+
+Part 6. What this means for the vessel array of Step 3 (shear rates log-normal, mean 77 1/s, coefficient of variation 0.7)
+  clotting starts in the 49.9% of vessels below 63.0 1/s. A vessel is counted as closing if the gel point is reached at its
+  lower wall before the vessel ends (Part 2); in the gel runs of Part 4 closing needed a few tens of um more than that.
+  Upper estimate: every patch that starts is on along its whole length (Part 2a). Lower estimate: that holds only up to
+  half the threshold, where finer grids confirm it (Part 3); above that only the downstream part of the patch is on
+  (Part 2b). Straight lines between the computed shear rates.
+  vessel after     upper estimate                               lower estimate
+  the patch, um    closes below, 1/s   share of the vessels     closes below, 1/s   share of the vessels
+                                       that started, %                              that started, %
+  50               41.3                50                       31.5                27
+  100              43.2                55                       31.5                27
+  250              48.8                68                       31.5                27
+  500              57.2                88                       33.9                33
+  1000             63.0 (all)          100                      39.2                45
+  2000             63.0 (all)          100                      40.9 or more        49 or more
+  (if closing needs 50 um more than the gel point's distance, as in Part 4, the 250 um row reads 64% and 27% instead of 68% and 27%)
+  (the model's own thrombin release. With five times the release the switch holds the whole patch on right up to the threshold,
+  and every started vessel closes within 100 um: Part 5a)
+
+Part 7. Grid check and pictures
+  the whole patch on at 0.8 of the threshold, 1500 um computed after the patch:
+    cells 5 by 1 um (as used)   thrombin leaving the patch 10.11 nM; gel point at the lower wall 294 um, whole vessel 532 um after the patch
+    cells half as tall          thrombin leaving the patch 10.11 nM; gel point at the lower wall 293 um, whole vessel 531 um after the patch
+    cells half as long          thrombin leaving the patch 10.11 nM; gel point at the lower wall 297 um, whole vessel 534 um after the patch
+PASS  with a fixed release, halving the cell height or the cell length moves thrombin by less than 2% and the distances by less than 10%
+  wrote figures/step4_before.svg, step4_closed.svg, step4_after.svg, step4_flow.svg and step4_clot.html (123 frames)
+
+what was found
+  1. Fibrin forms fast. A patch that is on along its whole length brings the plasma next to the lower wall to the gel point on the patch, 294, 584 um
+     after the patch at 0.5, 0.8, 0.95 of the threshold shear rate. A vessel that runs on a few tens of um farther than that closes
+     within a minute at fixed pressure (Part 4); one that ends sooner forms no gel. At a fixed flow rate a short vessel only gets a
+     layer of gel on its wall and stays open; a longer one closes as well.
+  2. Whether the whole patch is on is the open point. At half the threshold it is, on every grid tried, and the vessel closes
+     even if it ends 50 um after the patch. Nearer the threshold the switch turns on only the downstream part of the patch, and how
+     much depends on the grid (Part 3): the usual 5 um grid overstates it. With only the downstream part on, the gel point at the
+     lower wall is reached 1210, not within 3000 um after the patch at 0.65, 0.8 of the threshold.
+  3. So in this model 'clotting starts' becomes 'vessel blocked' up to about half the threshold shear rate. Between half and the
+     whole threshold it is not settled: of the array's vessels in which clotting starts, between 27% and 68% would close
+     if the vessel runs on 250 um after the patch (Part 6; 27% to 64% if closing needs 50 um more than the gel point's distance).
+     This is for 350 um of exposed TF, where half the threshold is about 30 1/s; other TF lengths were not computed on fine grids.
+  4. It also depends on things this model does not fix. With the thrombin release measured on TF surfaces in whole blood (five
+     times the model's) the switch is strong enough to hold the whole patch on right up to the threshold, on both grids tried, and
+     the vessel closes within 100 um at every shear rate tried. If fibrin gels ten times more slowly, which is about what
+     clinical clotting times suggest, the gel point at half the threshold is reached 32 times farther downstream (3.6 mm),
+     and at 0.8 of it not within 8 mm: a vessel of ordinary length would then not close.
+     Plasma only: no platelets, no red cells; the gel is assumed to stick and to hold.
+
+18 of 18 checks passed

@@ -1,0 +1,270 @@
+{
+ "name": "Twin-first: HemoOS-Twin, tested fast rules from clot spread to necrosis, timed to tumor scale",
+ "title": "Fast rules for a glioblastoma digital twin: clot cascades in perfused microvascular networks and a tested rule for the necrosis that follows",
+ "objective": "Give a whole-tumor digital twin of glioblastoma the steps that follow the January clotting-onset rule: (1) how clots spread when vessels share flow, and (2) which tissue then dies, and when. Each step is built as a fast rule or algorithm, and its agreement with the detailed HemoOS model (Poiseuille network, fine-grid oxygen, the published Martinez-Gonzalez 2012 cell model) is tested against tolerances fixed before the runs. The form and the single parameter of the necrosis rule are also tested against independent tumor data. Cost is measured from the 167-segment test network up to 3-D networks of 10^6 to 10^7 segments, and the inputs a twin would need from a patient are named.",
+ "hypothesis": "H1: A clot lowers the wall shear rate of the vessels that share its flow. So counting each vessel independently (the January procedure) underestimates vessel loss in a perfused network by more than 5 percentage points at TF lengths of 100 to 150 um. This must hold under a fixed pressure difference and also under a fixed total flow with clots forming one by one, where the sign is not fixed by construction. H2: Oxygen converges into tissue that perfused vessels surround. So a necrosis rule based only on the distance to the nearest perfused vessel, with one parameter set on a single vessel, will overestimate necrotic tissue against the detailed model on vessel arrays and post-cascade networks (bias above +2 points, or 95% limits beyond +/-5 points). By its form it also gives a viable-rim to critical-radius ratio of 1.0, where human tumor cords show about 0.6. A 20-um coarse oxygen grid, with one parameter set the same way, stays inside all tolerances. Each part is rejected if its pre-set criterion fails. Design-time estimates support H2 but are not HemoOS runs: pure-Python checks in aps/design_twin/ (not package code, not reviewed) give a ratio of 0.67-0.70 for the Michaelis-Menten label at a supply pO2 of 26-60 mmHg. They also show that the distance rule at R = 145 um puts 4-8 points more tissue below 0.7 mmHg than the step 3 array means (2 um grid).",
+ "how_it_advances_the_goal": "The January abstract had one rule (clotting onset from shear rate and TF length) for single, independent vessels. It equated low oxygen with necrosis in an array of independent vessels, and its speed claim was a million rule checks in milliseconds. This package turns that into a twin pipeline, with each step tested against something. (1) Clotting in a perfused network. The rule runs inside a Poiseuille network and the flow is recomputed after every set of clots. This is done in 2-D and in 3-D networks with 3 or 4 vessels per junction, with 600 and 200 draws and paired statistics. The January independent count becomes a measured shortcut error. The rule's length-by-width table is checked against the step 2 PDE at held-out points. The step 4 closure result enters as a lower bracket, so that 'onset equals blockage' is no longer the only case. (2) A necrosis rule that is tested. The reference is now a published cell model run for 10 days, with and without hypoxic adaptation, not the oxygen label. Two fast rules, each with one parameter calibrated only on a single vessel, are tested on arrays and on post-cascade networks against pre-set tolerances. A death clock (when necrosis follows) is tested against the cell model's time course. (3) The rule's form and parameter are tested against independent tumor data. The converging-geometry ratio from human cords does not depend on supply pO2 or O2 use, so it tests the form. The single-vessel cord radius is tested with measured U251 O2 use (mouse cords). The glioma-xenograft profile of hypoxia against distance is checked. The TF length implied by human GBM thrombus counts is computed under network and under independent counting. (4) Speed at tumor scale. A sparse solver lets the cascade run on 3-D networks of 10^6 to 10^7 segments, and necrosis maps reach about 3x10^8 voxels. The detailed model's cost is measured and then extrapolated, labelled as such. (5) The twin's inputs are named, and those a patient could supply are separated from the unknowns: network topology (junction degree), TF-exposed length, O2 use and vessel pO2 (or a histological cord radius). The default O2 values are then checked against the data.",
+ "primary_outcome": "Two co-primary outcomes, one for each half of the January goal, each judged against a tolerance fixed in refs/aps_notes.md before any run. (1) Clot spread. Outcome: vessels lost in the network minus vessels lost when each vessel is counted independently. It is paired on the same width draws, at TF 100 and 150 um, in the 2-D honeycomb with 600 draws (3 seeds of 200), under fixed pressure with clots together and under fixed total flow with clots one by one. 'Lost' means clotted or left without flow; the split is reported. The independent count is an adequate twin shortcut only if |difference| <= 5 points. (2) Necrosis follows. Outcome: agreement of each fast rule (distance rule; 20-um grid) with each detailed reference (fine 2-um oxygen label; cell models C and A at day 10). It is measured as the per-draw difference in necrotic share of scored tissue (rule minus detailed) and summarised by the bias with its 95% bootstrap CI and by Bland-Altman 95% limits. The test sets are arrays (16 draws x 4 spacings x 3 TF lengths for the label; 32 draws for cells) and post-cascade networks (64 draws for the label; 8 for cells). A rule is adequate for a reference only if all of these hold on both arrays and networks: |bias| <= 2 points, limits within +/-5 points, >= 90% of draws within +/-5 points, and pixel Dice >= 0.8 in draws whose detailed share is >= 5%.",
+ "secondary_outcomes": [
+  "How lost segments split (clotted while blood flowed / left without flow), flow left, rounds, and draws with no way through (Wilson 95% CI); brackets for drive (s = 0, 0.5, 1) and order (together / one by one); the step 4 lower bracket (onset counts as blockage only below half the threshold).",
+  "Topology: 3-D degree-3 network against its unturned control (stacked 2-D honeycombs, same code and size) against the diamond (degree 4), at matched width spread (30%) and matched shear spread (40% widths); size trend from 89 to 1,536 segments; random-cut shares against bond-percolation thresholds.",
+  "Rule table against the step 2 PDE threshold at 10 held-out (L, d) pairs.",
+  "Necrosis missed by the January chain (blocked set from independent vessels, all other vessels supplying) against the network chain on the same draws; clustered cascade losses against the same number of losses scattered at random with flow recomputed; perfused (open and flowing) against open regardless of flow (the step 7 assumption).",
+  "Death clock: dead(t) = F(t) x rule area, where F is the exact two-step anoxic chain (half dead at 34.3 h), against the cell model's dead tissue at days 1, 2 and 4 (fraction of final within +/-0.1). Weak in-vitro check: 23.8% alive at 70 h against 20-30% plating efficiency (Shrieve 1983, different endpoint).",
+  "Converging geometry: ratio T/Rcrit for every necrosis form, and the supply pO2 (P0*) or O2 use (M0* at 60 mmHg) needed to match human cords.",
+  "Single-vessel viable radius at default and at measured U251 O2 use for models A, B and C against mouse cords; whether the fivefold cut is favoured; consistency of the M0 implied by three independent data sets.",
+  "Share of tissue below 10 mmHg in 50-um bins of distance to the nearest perfused vessel, against the glioma-xenograft marker profile.",
+  "TF length implied by human GBM thrombus counts under network and under independent counting (inference, not validation).",
+  "Cost against size for the cascade (dense, CG), the distance rule (EDT), the coarse grid, fine oxygen and the cell model per simulated day; fitted log-log exponents; memory; extrapolated whole-tumor cost of the detailed model.",
+  "Optional, only if on schedule: the hypoxia->TF loop run with the coarse-grid rule on networks against network_loop on the fine grid (gain 0-4, own territory and 200-um zone, 64 draws)."
+ ],
+ "conditions_and_controls": [
+  "Control for the cascade: the independent-vessel count (January procedure) on the same width draws; every condition shares common seeds, so all comparisons are paired.",
+  "Drive: fixed pressure difference (s = 0), half the drop upstream (s = 0.5), fixed total flow (s = 1). Order: clots together or one by one; these bracket the unknown ratio of clot time to flow time.",
+  "Blockage brackets: onset counts as blockage (main), or only below half the threshold (step 4 lower bracket, where the whole patch is on and vessels close within 6-18 s).",
+  "TF length 25-350 um on every segment; L0 = 0 (no clot) as a negative control for margins and numerics.",
+  "Topology controls: honeycomb with open sides against wrap = true (no side edges); 3-D chains turned (degree-3 3-D network) against unturned (stacked 2-D honeycombs, same code and segment count); diamond (degree 4) at 30% and at 40% width spread; uniform widths (equal shear everywhere, so no lattice-made pattern).",
+  "Necrosis references: fine oxygen label (2 um, step 3); cell model C (full O2 use, no movement or growth) and A (fivefold cut, movement, growth), 10 days, 4 um. Fast rules: distance to the nearest perfused vessel (R = 145 / 154 / 262 um for label / C / A, from the single-vessel runs in results/step5_vessel.csv and step 3), and the coarse grid at 10 and 20 um (threshold P* set on one vessel; adapted-consumption fixed point for A).",
+  "Test geometries: the abstract's arrays (the same 16 shear draws, spacings 140/180/220/240 um, TF 250/350/500 um); post-cascade honeycombs in a crossing-disc layout (150-um segments, so hexagon centres are 130 um from the nearest disc; TF 75/100/125 um at fixed pressure and 150 um at fixed flow one by one); converging cords; single vessels.",
+  "Scattered control: the cascade's clot count placed at random, flow recomputed, no-flow segments removed.",
+  "All-open control: with every vessel open, no scored tissue below 0.7 mmHg by any method, and none below 7 mmHg in the detailed model (checked for every new geometry).",
+  "Numerical controls: 2 against 4 um (detailed), 10 against 20 um (coarse), dt 300 against 900 s (cells, 4 draws, 3 days; within 0.5 points before 900 s is used), oxygen tolerance 1e-4 against 1e-6, CG against dense (identical blocked sets), EDT against brute-force distances. Cells at 240 um only from the existing 4-um runs, flagged."
+ ],
+ "new_code": [
+  {
+   "item": "Sparse network flow (core): CSR assembly from open segments, connectivity by BFS on the CSR, Jacobi-preconditioned conjugate gradients with warm start and threaded SpMV; a solver = :dense | :cg keyword in network_flow, pressure_for_mean_shear and clot_cascade (default :dense, so existing results are unchanged; warm start carried between cascade rounds).",
+   "files": "src/netsolve.jl (new); src/vesselnet.jl (keyword pass-through only); test/runtests.jl",
+   "hours": 3.5,
+   "risk": "Slow convergence at 10^7 segments with a d^4 spread of conductances (fall back to 10^6 and the fitted exponent). This edits reviewed code, so tests must show identical blocked sets on all 600 draws and every condition; near-ties at the threshold are handled with a relative residual of 1e-12."
+  },
+  {
+   "item": "3-D networks (core): chain_lattice_network(slabs, ny, nz; side, diameter, murray, turn), giving the degree-3 hyperhoneycomb or stacked 2-D honeycombs, periodic across the flow; diamond_network(nxc, nyc, layers); inner masks; way_through and random_cut_share moved out of scripts/step7.jl.",
+   "files": "src/vesselnet3d.jl (from aps/research/r5/proto3d_defs.jl, about 130 lines); test/runtests.jl",
+   "hours": 3,
+   "risk": "Low; the prototype runs. Tests: node degrees, uniform widths give equal shear to 1e-10, flow conserved, turn = false reproduces separate periodic honeycombs, cut shares near 34.7% (honeycomb) and 61.2% (diamond, recalled)."
+  },
+  {
+   "item": "Fast necrosis rules (core): rasterise centre points and centre lines; exact squared Euclidean distance transform in 2-D and 3-D (Felzenszwalb-Huttenlocher); perfused_segments (open and shear > 1e-9 of max); distance_rule; coarse_oxygen (perfused vessels as fixed source cells on a 10/20-um slice via oxygen_field's fixed argument; adapted-consumption fixed point with use_h below 7 mmHg via oxygen_with_cells!); calibrate_on_vessel (bisects R or P* on one vessel); agreement (sensitivity, precision, Dice, shares); death_clock(t).",
+   "files": "src/twinrules.jl; test/runtests.jl",
+   "hours": 5,
+   "risk": "Moderate. Tests: EDT against brute force on random masks; the adapted fixed point converges (damped) and matches a radial solver; the coarse single-vessel radius is reported before calibration."
+  },
+  {
+   "item": "Layouts (core): network_discs (each segment a 10-um-radius vessel crossing the slice at its midpoint; territories; scored mask of inner segments); cord_geometry(R, P0; h) (a disc of tissue with a one-cell supplied ring, for oxygen_field and cell_grid); finders for Rcrit and the rim.",
+   "files": "src/twinrules.jl; test/runtests.jl",
+   "hours": 2,
+   "risk": "Low. Tests: territories partition the tissue; with every vessel open there is no scored tissue below 7 mmHg; the cord with zero-order consumption matches Krogh's sqrt(4KP0/M0)."
+  },
+  {
+   "item": "Statistics additions (core): bootstrap_diff_ci (unpaired), holm, bland_altman (bias, limits, bootstrap CIs).",
+   "files": "src/stats.jl, coordinated with the concurrent edits there; test/runtests.jl",
+   "hours": 1,
+   "risk": "Low; other sessions are editing stats.jl and HemoOS.jl now, so make additive changes only."
+  },
+  {
+   "item": "scripts/aps_cascade.jl (core): 600 draws in 3 seeds, 9 TF lengths, 6 drive/order modes, independent count, lower bracket, loss split, wrap and size trend, 3-D networks at 200 draws, CG identity, per-draw CSV, checks. Reconcile the 2.4-3.9-point gap to the step 7 reviewer's 200 draws first.",
+   "files": "scripts/aps_cascade.jl; results/aps_cascade.txt, aps_cascade.csv, aps_net3d.csv",
+   "hours": 2.5,
+   "risk": "Low."
+  },
+  {
+   "item": "scripts/aps_scale.jl (core): CG cascades on 3-D lattices of 10^3-10^7 segments; 3-D EDT necrosis maps; 2-D slices of 1-100 mm2 timing fine and coarse oxygen, EDT and one 8-h cell round; fitted exponents and an extrapolation table (labelled).",
+   "files": "scripts/aps_scale.jl; results/aps_scale.txt, aps_scale.csv",
+   "hours": 2,
+   "risk": "Moderate (memory and time at 10^7; about 2 GB expected)."
+  },
+  {
+   "item": "scripts/aps_necrosis.jl (core): arrays (2-um label, coarse and distance rules; cells C and A at 140 and 220 um, saving maps) and networks (cascade, then disc layout: label, rules, January chain, scattered control; cells on 8 draws), agreement tables, Bland-Altman, Dice, death clock, distance-binned hypoxia, Prayson-type counting, per-draw CSVs, all-open and L0 = 0 checks.",
+   "files": "scripts/aps_necrosis.jl; results/aps_necrosis.txt, aps_necrosis_arrays.csv, aps_necrosis_networks.csv",
+   "hours": 4,
+   "risk": "Moderate (long cell runs; heaviest orchestration)."
+  },
+  {
+   "item": "scripts/aps_validation.jl (core T&G, secondary Tannock): converging cords (oxygen-only scan, then cells A/C near Rcrit and at R = 600 um); single vessel of radius 9.5 um, A/B/C x P_blood 40/60 x M0 7.0/28.6 mmHg/s; implied M0 values.",
+   "files": "scripts/aps_validation.jl; results/aps_validation.txt, aps_validation.csv",
+   "hours": 2.5,
+   "risk": "Low-moderate."
+  },
+  {
+   "item": "scripts/aps_rule_check.jl (secondary): step 2 PDE thresholds at 10 held-out (L, d) pairs against rule_with_width.",
+   "files": "scripts/aps_rule_check.jl; results/aps_rule_check.txt",
+   "hours": 1,
+   "risk": "Low; this tests interpolation on the same grid, not grid convergence (the threshold falls 3-5% on finer grids, step 4)."
+  },
+  {
+   "item": "Figures (3 SVG) with the existing svg.jl helpers; representative maps chosen by rule (median draw), not by eye.",
+   "files": "scripts/aps_figures.jl; figures/aps_fig1-3.svg",
+   "hours": 3,
+   "risk": "Low."
+  },
+  {
+   "item": "Notes and docs: refs/aps_notes.md, with the criteria section written and dated before the runs, then results, limitations and what may and may not be said; expected/aps_*.txt; a RUN_ON_YOUR_MACHINE.md section.",
+   "files": "refs/aps_notes.md; expected/; RUN_ON_YOUR_MACHINE.md",
+   "hours": 5,
+   "risk": "Low."
+  },
+  {
+   "item": "Independent review (about 1.5 h: recompute distance-rule shares for 8 array and 8 network draws with own brute-force code, 20 cascades, the T&G ratio with own radial solver; trace abstract numbers) plus fixes (1.5 h).",
+   "files": "refs/aps_notes.md section 'Independent checks'",
+   "hours": 3,
+   "risk": "Moderate: findings may force a rerun (buffer reserved)."
+  },
+  {
+   "item": "Abstract (3,200 characters with title): filled from results/aps_*.txt only, character count, fact check of every number and citation.",
+   "files": "aps/abstract (outside the package)",
+   "hours": 3,
+   "risk": "Low; length is tight once numbers replace placeholders."
+  }
+ ],
+ "runs": [
+  {
+   "run": "2-D honeycomb cascade, 167 segments, dense solver: 3 seeds x 200 draws, 9 TF lengths (25-350 um), 6 drive/order modes plus independent count and step 4 lower bracket",
+   "draws": 600,
+   "minutes_on_4_cores": 5
+  },
+  {
+   "run": "2-D controls and size trend: wrap = true; 89, 358, 670 segments",
+   "draws": 200,
+   "minutes_on_4_cores": 6
+  },
+  {
+   "run": "3-D networks: degree 3 turned (450, 1184 segments) and unturned control (450); diamond degree 4 (576, 1536) at 30% and 40% width spread; random cuts with 1000 orders each",
+   "draws": 200,
+   "minutes_on_4_cores": 30
+  },
+  {
+   "run": "CG against dense identity: 600 2-D draws x TF 75/100/150 x fixed pressure and fixed flow; 200 draws of the 1184-segment 3-D network",
+   "draws": 600,
+   "minutes_on_4_cores": 15
+  },
+  {
+   "run": "Rule table against step 2 PDE at 10 held-out (L, d) pairs, bisection to 1%",
+   "draws": 10,
+   "minutes_on_4_cores": 20
+  },
+  {
+   "run": "Scale: CG cascade (TF 100 um, fixed pressure, together) on 3-D degree-3 lattices of 10^3, 10^4, 10^5, 10^6 segments (3 draws each) and 10^7 (1 draw); 3-D EDT necrosis maps at 20-um voxels (up to about 3x10^8 voxels)",
+   "draws": 3,
+   "minutes_on_4_cores": 120
+  },
+  {
+   "run": "Scale, 2-D slices of 1, 4, 16, 100 mm2 (disc-layout honeycombs): fine oxygen at 4 um (2 um up to 4 mm2), coarse at 10/20 um, EDT, one 8-h cell round at 1 and 4 mm2",
+   "draws": 1,
+   "minutes_on_4_cores": 60
+  },
+  {
+   "run": "Arrays: 2-um oxygen label plus coarse and distance rules on the abstract's blocked sets, 4 spacings x TF 250/350/500 um",
+   "draws": 16,
+   "minutes_on_4_cores": 20
+  },
+  {
+   "run": "Arrays: cell models C and A, 10 days, 4 um, dt 300 s, at 140 and 220 um, TF 350 um (64 runs; maps saved)",
+   "draws": 16,
+   "minutes_on_4_cores": 90
+  },
+  {
+   "run": "Networks (disc layout, 150-um segments): cascades at TF 75/100/125 um fixed pressure and 150 um fixed flow one by one; 2-um label, coarse and distance rules; January chain and flow-respecting scattered control (about 640 fine solves, warm-started)",
+   "draws": 64,
+   "minutes_on_4_cores": 90
+  },
+  {
+   "run": "Networks: cell models C and A, 10 days, 4 um, dt 900 s (after the dt check), TF 100 um fixed pressure (16 runs)",
+   "draws": 8,
+   "minutes_on_4_cores": 45
+  },
+  {
+   "run": "Numerical checks: dt 900 against 300 s (4 network draws, 3 days); 2-um repeat of cells (2 array draws, 2 days); L0 = 0 margin control; all-open controls",
+   "draws": 4,
+   "minutes_on_4_cores": 60
+  },
+  {
+   "run": "Converging cords (Thomlinson-Gray): oxygen-only scan, P0 20/26/40/60 mmHg x R 100-400 um (2 um); cells A and C near Rcrit and at R = 600 um (4 um, 10 days; about 30 runs)",
+   "draws": 30,
+   "minutes_on_4_cores": 45
+  },
+  {
+   "run": "Single vessel (Tannock): models A, B, C x P_blood 40/60 mmHg x M0 7.0/28.6 mmHg/s, radius 9.5 um, 600-um disc, 4 um, 10 days (12 runs)",
+   "draws": 12,
+   "minutes_on_4_cores": 30
+  }
+ ],
+ "validation": [
+  {
+   "data": "Human bronchial squamous carcinoma cords fed only from stroma (about 160 tumor areas). No central necrosis below 160 um cord radius, always necrosis above 200 um; five plotted critical radii 140-190 um (mean 169 um). Viable rim around large necroses about 100 um, never above 180 um.",
+   "source": "Thomlinson RH, Gray LH. Br J Cancer 1955;9(4):539-549. doi:10.1038/bjc.1955.55; PMC2073776 (PMC full text, OCR; re-read the PDF before quoting).",
+   "comparison": "Converging geometry: a disc of tissue of radius R supplied from a one-cell ring held at P0. For each necrosis form (distance rule; 20-um grid; 2-um oxygen label; cell models C and A at day 10) find Rcrit(P0), the smallest R with any necrotic or mostly-dead tissue (10-um steps, then bisection), and the rim T at R = 600 um, for P0 = 26, 40 and 60 mmHg. Form test: T/Rcrit, which does not depend on P0 or M0 in Krogh theory. Calibration: P0*, and M0* at 60 mmHg, giving Rcrit = 169 um.",
+   "agreement_criterion": "Fixed before running. A form agrees if T/Rcrit lies in 0.40-0.80 at every P0 (a rim of 75-125 um over an Rcrit of 160-200 um) and disagrees outside. The distance rule's 1.0 follows from its form; it is reported, not tuned. At P0*: no necrosis for R <= 150 um, necrosis for R >= 210 um (10-um allowance), and T between 75 and 180 um. P0* inside 10-60 mmHg is a plausibility statement only. This is a shape test of the oxygen physics in a human non-glioma tumor."
+  },
+  {
+   "data": "Viable cord radius around single axial vessels (vessel radius 9.5 +/- 1.3 um): mean 85 and 90 um in two groups, most cords 60-120 um; mouse BICR/SA1 mammary adenocarcinoma in female Strong A mice. U251 O2 consumption 2.46 +/- 0.6 nmol/min per 10^6 cells, which is 28.6 mmHg/s at the model's assumed 7.4e8 cells/cm3 (4.1x the default).",
+   "source": "Tannock IF. Br J Cancer 1968;22(2):258-273. doi:10.1038/bjc.1968.34; PMC2008239 (PMC full text). Griguer CE et al. PLoS ONE 2008;3(11):e3655. doi:10.1371/journal.pone.0003655; PMC2577012 (PMC full text).",
+   "comparison": "One vessel of radius 9.5 um in a 600-um disc, all cells alive at t = 0. Cell models A, B and C run for 10 days on a 4-um grid, at P_blood 60 and 40 mmHg and M0 7.0 and 28.6 mmHg/s. Viable radius is the first one-cell ring that is mostly dead; also report the t = 0 radius of 0.7 mmHg, and the M0 at which each variant gives 87.5 um (interpolated).",
+   "agreement_criterion": "Fixed before running. Agreement 60-120 um; close agreement 74-101 um; disagreement outside. At the default M0, existing results (154-262 um) already disagree by 1.7-3x; this is read as a parameter problem (M0 or P_blood), not a failure of the equations. The fivefold cut is judged only at 28.6 mmHg/s: a variant is favoured if it agrees at both P_blood values and the other does not; otherwise the test does not discriminate. Any tuning to 87.5 um is labelled calibration. Consistency: the M0 implied by Tannock and by Thomlinson-Gray (both at 60 mmHg) lie within a factor of 1.5 of each other and of 28.6 mmHg/s."
+  },
+  {
+   "data": "Hypoxia-marker binding (pimonidazole or NITP, which bind below about 10 mmHg) against distance to Hoechst-perfused vessels in human glioma xenografts, in 50-um zones: binding begins about 60-80 um from the vessel, rises significantly beyond about 80 um and is highest beyond 100 um.",
+   "source": "Rijken PF et al. Int J Radiat Oncol Biol Phys 2000;48(2):571-582. doi:10.1016/s0360-3016(00)00686-6 (PubMed abstract). Mayer A et al. Int J Oncol 2012;41(4):1260-1270, PMC3583842 (PMC full text, describing the same data).",
+   "comparison": "In post-cascade network draws and arrays (2-um detailed oxygen and the 20-um grid): share of scored tissue below 10 mmHg in 50-um bins of distance to the nearest perfused vessel.",
+   "agreement_criterion": "Fixed before running. Consistent if, at default M0, the share is below 10% within 50 um, rises across 50-100 um and is highest beyond 100 um; inconsistent otherwise. Also reported at 28.6 mmHg/s. Weak shape test: the marker threshold is approximate and the tumors are xenografts."
+  },
+  {
+   "data": "Share of vessels with thrombi in non-necrotic areas of resected glioblastoma: mean 10.7%, range 1.1-42.9%, in the 66 of 96 tumors that had any thrombi (30 had none); no correlation with % necrosis.",
+   "source": "Prayson NF, Angelov L, Prayson RA. Ann Diagn Pathol 2009;13(5):291-296. doi:10.1016/j.anndiagpath.2009.05.002 (PubMed abstract).",
+   "comparison": "For TF lengths 25-350 um, per draw: share of scored segments that clotted while blood still flowed and lie in tissue the twin's necrosis rule calls non-necrotic, under network and under independent counting.",
+   "agreement_criterion": "Fixed before running. A TF length is admissible if the mean is within a factor of 2 of 10.7% and >= 80% of draws lie in 1.1-42.9%. Report the admissible interval for each counting. This is an inference (how much the TF length read from histology depends on modelling flow), not a validation: onset is not a thrombus, sections are 2-D, and Prayson excluded necrotic areas."
+  },
+  {
+   "data": "Internal reference: the detailed HemoOS chain on the same perfused sets. Fine-grid (2 um) steady oxygen (step 3, checked against Krogh) and the step 5 cell model (models C and A, 10 days, 4 um).",
+   "source": "HemoOS steps 3 and 5 (refs/step3_notes.md, refs/step5_notes.md; single-vessel and line cases recomputed independently).",
+   "comparison": "Distance rule and 20-um grid, one parameter each set on a single vessel (label 145 um; C 154 um; A 262 um), applied to arrays and networks.",
+   "agreement_criterion": "The primary-outcome tolerances: |bias| <= 2 points, 95% limits within +/-5 points, >= 90% of draws within +/-5 points, Dice >= 0.8 where the detailed share is >= 5%; required on both arrays and networks."
+  },
+  {
+   "data": "Internal: step 2 surface-model thresholds at 10 (L, d) pairs not in the rule table (L 60-700 um, d 8-40 um, drawn by seed).",
+   "source": "HemoOS step 2 solver, in a plane channel as tall as the vessel is wide.",
+   "comparison": "Interpolated rule (rule_with_width) against the bisected PDE threshold (1%).",
+   "agreement_criterion": "|rule - PDE| <= 5% at every pair; otherwise refine the table and rerun the cascades."
+  },
+  {
+   "data": "Internal numerical: dense Cholesky flow (recomputed independently in step 7, all 864 rows) and bond-percolation thresholds (honeycomb 1 - 2 sin(pi/18) = 0.6527, i.e. 34.7% cut; diamond 0.388, i.e. 61.2% cut; recalled).",
+   "source": "src/vesselnet.jl; percolation theory (recalled, not re-read).",
+   "comparison": "CG against dense blocked sets and flows; random-cut share at the largest size of each lattice.",
+   "agreement_criterion": "Identical blocked sets in every draw and condition; flows within 1e-8 relative; cut shares within 2 points of theory at the largest size."
+  }
+ ],
+ "statistics": "Unit of replication. One network draw (one set of vessel widths) or one array draw (one set of shear rates). Segments and pixels within a draw are not independent and are never resampled. Per condition. n; mean +/- SD (spread between draws); 95% percentile bootstrap CI of the mean (10,000 resamples, fixed seed, the package's own generator, so it reproduces on any machine); median [IQR], because shares near 0 or 100% and near the percolation point are skewed or bimodal. Paired comparisons on common draws (network vs independent count; rule vs detailed; cut vs no cut; capped vs uncapped rule). Mean difference with bootstrap CI, and counts of draws higher, lower and equal. A sign-flip permutation p (exact for n <= 16) is given only where the sign can go either way. It is never given for 'network >= independent with clots together', which is true by construction. Holm correction applies across the few p values quoted. Agreement of the fast rules. Bland-Altman bias and 95% limits (bias +/- 1.96 SD of the differences), each with a bootstrap CI; share of draws within +/-5 points with a Wilson 95% CI; pixel Dice, sensitivity and precision, both pooled and as median [IQR] over draws with a detailed share >= 5%. Unpaired comparisons between networks (2-D vs 3-D, degree 3 vs 4). Bootstrap CI of the difference of means (new bootstrap_diff_ci). Proportions (draws with no way through, draws adequate). Wilson 95% CI (wilson_ci, already in src/stats.jl). Timing. Median of 5 repeats per size; least-squares log-log slope; extrapolations labelled as such. Sample sizes. The between-draw SD is 13-22 points for the cascade, so the SE is <= 0.9 points at 600 draws and about 1.5 at 200. Three seeds of 200 agree within 2 points. Paired rule-vs-detailed differences should have SD <= 3 points, so the SE is about 0.4-0.75 at 16-64 draws. Cell references use 32 array draws and 8 network draws. Adequacy is decided by the pre-set tolerances, not by significance tests.",
+ "figures": [
+  "Figure 1. Clotting in a perfused network. (A) Vessels lost (% of scored segments) against TF-exposed length, comparing the independent-vessel count (January procedure) with the network cascade under fixed pressure and fixed flow. Shown for the 2-D honeycomb (600 draws) and for 3-D networks with 3 or 4 vessels per junction (200 draws). Points are means, bars are 95% bootstrap CIs, shading is +/-1 SD. (B) The median draw at 100 um: segments clotted while flowing, segments left without flow, open segments, with the independent-vessel clots marked. (C) Inset: draws with no way through (Wilson 95% CI).",
+  "Figure 2. A tested necrosis rule. (A) Necrotic tissue per draw, fast rule against detailed model (identity line), for arrays at four spacings and post-cascade networks; distance rule and 20-um grid, against the oxygen label and cell models C and A. (B) Bland-Altman plot with bias and 95% limits (every draw shown). (C) Converging geometry: viable rim against cord radius for the distance rule (slope 1), the detailed model and the Thomlinson-Gray band. Inset: single-vessel viable radius against O2 consumption for models A, B and C, with Tannock's 60-120 um band.",
+  "Figure 3. Cost at tumor scale. Time against size: cascade (dense vs CG; 2-D and 3-D; up to 10^7 segments) and necrosis maps (distance rule in 2-D and 3-D; 20-um grid; 2-um oxygen; cell model per simulated day). Measured values are solid, extrapolations dashed, with model-lattice volumes (1 mm3, 1 cm3) marked."
+ ],
+ "topic_category": "Microcirculation (computational or mathematical modeling subtopic if offered); second choice: Hypoxia.",
+ "abstract_outline": "TITLE: Fast rules for a glioblastoma digital twin: clot cascades in perfused microvascular networks and a tested rule for the necrosis that follows\n\nTumor-cell tissue factor (TF) triggers microvascular thrombosis in glioblastoma; necrosis is thought to follow. A fast rule for clotting onset (wall shear rate vs TF-exposed length) existed only for independent vessels, with low oxygen taken as necrosis. Objective: to give a tumor-scale digital twin the next steps (how clots spread when vessels share flow, which tissue then dies) as fast rules tested against a detailed model, and to time them at tumor scale. Hypothesis: a clot lowers the shear rate of vessels sharing its flow, so independent-vessel counts underestimate vessel loss; oxygen converges into tissue that perfused vessels surround, so a nearest-perfused-vessel distance rule overestimates necrosis, whereas a coarse oxygen grid does not.\nMethods: Poiseuille flow in two-dimensional (2-D) honeycomb and 3-D networks with 3 or 4 vessels per junction (log-normal widths, 30% variation; mean wall shear rate 77 s-1; [600] and [200] draws); the clotting rule was applied and flow recomputed until no vessel clotted. Detailed necrosis: steady oxygen on a 2-um grid and a published cell model (Martinez-Gonzalez et al., 2012) run 10 d, with or without a fivefold cut in O2 use by hypoxic cells. Fast rules, each with one parameter set on a single vessel: distance to the nearest perfused vessel, or oxygen on a 20-um grid; tested on vessel arrays and post-cascade networks ([n] draws). Data: human carcinoma cords (necrosis from 160-200 um radius, viable rim ~100 um; Thomlinson & Gray, 1955), mouse carcinoma cords around single vessels (85-90 um; Tannock, 1968), U251 O2 consumption (Griguer et al., 2008). Statistics: mean +/- SD, 95% bootstrap CI, paired differences, Bland-Altman limits.\nResults: With [100] um of TF the network lost [X]% of vessels (95% CI [a-b]), independent vessels [Y]% (paired difference [Z] points); 3-D networks with 3 or 4 vessels per junction lost [..]% and [..]%. Necrotic tissue, rule minus detailed: distance rule [..] points (limits [..]), 20-um grid [..] ([..]); Dice [..] and [..]. In cords the viable rim was [..] of the critical radius (detailed), 1.0 (distance rule), ~0.6 (human). Single-vessel viable radius was 154-262 um with default O2 use and [..]-[..] um with the measured U251 rate (mouse: 85-90 um). A [10^6]-segment 3-D network cascaded in [..] s and its necrosis map took [..] s on one core; the detailed model would need [..] (extrapolated).\nConclusions (both branches pre-written; keep the one the pre-set criteria support): [Independent-vessel counts are / are not an adequate shortcut: they miss [..] points of vessel loss.] [Necrosis follows from the perfused set within [..] points by [the distance rule / the 20-um grid / neither rule] at [..]-fold lower cost.] [Default O2 use is [..]-fold too low for tumor cords; the rule's one parameter must be set per tumor.]\nFunding: [none / sources].\n\nNotes. About 2,900 characters with the title; real numbers keep it under 3,200. Existing numbers used: 77 s-1 (input); 154-262 um (results/step5_vessel.csv); literature values as cited. Every other number is a placeholder filled only from results/aps_*.txt. In the final text use the micro sign and superscripts.",
+ "presentation_rigor_items": [
+  "Transparency and reproducibility: standard-library Julia only; every abstract number traced to a line of results/aps_*.txt. Scripts carry fixed seeds from a generator written in the package, so the draws are the same on any machine. Expected outputs, run times, the Julia version and a one-command rerun per figure are given in RUN_ON_YOUR_MACHINE.md; per-draw CSVs carry seed and draw index.",
+  "Rigor and bias: tolerances and agreement criteria are written and dated in refs/aps_notes.md before any run (run logs come later; the commit hash is shown on the poster). Fast-rule parameters are set on a single vessel only and never tuned on the test sets. All draws are reported and none excluded. Scoring is by script. The analogue of blinding: the independent reviewer did not write the code and recomputes the headline items without seeing the expected values.",
+  "Statistical methods on a dedicated panel: unit of replication = draw; mean +/- SD; percentile bootstrap 95% CI; paired comparisons on common draws; Bland-Altman limits; Wilson intervals; Holm correction. p values are omitted where the sign is fixed by construction.",
+  "Sample sizes stated and justified for every condition (600 / 200 / 64 / 32 / 16 draws), with the standard error they give.",
+  "Replication: three independent seeds of 200 draws; two grids for each method; two time steps; independent recomputation (step 7: 864 rows already; here distance-rule shares, CG cascades and the cord ratio); CG against dense.",
+  "Controls: independent-vessel count; L0 = 0; all-open; turn = false and wrap = true topologies; flow-respecting scattered losses; perfused vs open-regardless-of-flow; the distance rule as the null form in converging geometry; the step 4 lower bracket.",
+  "Biological variables, named per source (the simulations contain none). Clotting rule fitted to human plasma (Shen 2008). Shear rates from human melanoma vessels (Fisher 2016). Cell and O2 parameters from the Martinez-Gonzalez 2012 glioblastoma model, with O2 use from the human U251 line (Griguer 2008) and O2 diffusivity measured in rat carcinosarcoma. Human bronchial carcinoma resections (Thomlinson & Gray). Female Strong A mice with BICR/SA1 mammary adenocarcinoma (Tannock). Human glioma xenografts in nude mice (Rijken). 96 GBM patients, 53 men and 43 women, aged 21-92 years (Prayson).",
+  "Raw data: every draw plotted (scatter and Bland-Altman), per-draw tables, maps of the median and extreme draws chosen by rule, and every script check printed as PASS/FAIL.",
+  "Error bars defined in every caption: SD = spread between draws; 95% CI = precision of the mean; shading vs bars kept consistent across figures.",
+  "Limits stated on the poster: fast rules tested only against a 2-D model (3-D results cover speed only); idealised networks and a crossing-disc construct; plasma-only rule fitted to one experiment; onset counted as blockage except in the lower bracket; validation data from non-glioma tumors and an assumed cell density; no comparison with in vivo occlusion experiments (outside the project's scope)."
+ ],
+ "fallback": "Decided at fixed checkpoints. Hour 12: if the sparse solver fails its identity tests, drop CG and report scale only up to about 3,000 nodes with the dense solver plus the measured exponent (no 10^6 claim). Hour 20: if the disc layout or its cell runs are late, test the necrosis rules on the arrays (2-um label for all spacings; cells at 140 and 220 um; the existing per-draw cell CSVs at 140/240 um) and on networks with the oxygen label only. Hour 26: if the 3-D generators or the 10^7 run are late, keep the 2-D 600-draw cascade, use no scratch 3-D numbers, and stop the scale claim at the largest size reached. T&G and Tannock fall back to oxygen-only labels (no cells). Cut order: 10^7 run and 3-D EDT; rule-vs-PDE checks; Prayson inference; network cell runs; diamond; Tannock. Never cut: the 600-draw cascade with paired statistics, the rule-vs-detailed tests on arrays and networks, the T&G form test, CG to 10^6, the independent review. Minimum abstract that still advances the goal: network cascade vs independent count; distance and 20-um rules vs the detailed model; the T&G form ratio; timing to the largest size reached. If the 20-um grid also fails, the abstract says that neither fast rule is adequate where perfused vessels surround lost tissue and gives the cost of the fine solve there. The conclusion is always written from whichever pre-set criteria hold.",
+ "total_hours": 41,
+ "main_risks": [
+  "Narrative risk, not completion risk: the distance rule is expected to fail where perfused vessels surround lost tissue. If the 20-um grid also fails (vessel sub-grid representation), the twin has no validated fast necrosis rule there; the conclusions are pre-written for both branches.",
+  "CG convergence at 10^7 segments with a d^4 conductance spread. Mitigation: Jacobi preconditioning, warm starts, threaded SpMV; fall back to 10^6 and the fitted exponent.",
+  "Compute contention: about 10.7 h of runs on 4 cores plus test suites. Long runs (cells, 10^7) go overnight; dt 900 s is used only after it agrees with 300 s within 0.5 points.",
+  "Over-claiming from idealised 2-D geometry: the rules are tested only against a 2-D detailed model; the crossing-disc layout is a construct; honeycomb and diamond are idealised; 3-D results are speed only.",
+  "Validation data are not glioma-specific (human lung carcinoma, mouse mammary carcinoma); the U251 M0 depends on an assumed cell density; P0 is unknown; histology shrinkage and oblique cords. The 'about 100 um' rim comes from one figure description and must be re-read in the PDF.",
+  "Grid dependence at 240 um for cells on the 4-um grid: labels at 2 um, cells only at 140/220 um; the 240-um cell data come from existing runs and are flagged.",
+  "Onset = blockage is inherited; the step 4 lower bracket only partly addresses it, and the rule is plasma-only, with no platelets or wall inhibitors.",
+  "Concurrent edits to src/stats.jl and src/HemoOS.jl by other sessions; edits to reviewed vesselnet.jl are kept to a keyword with an unchanged default, guarded by identity tests.",
+  "A 1.5-hour review can check only a subset: the headline items (distance-rule shares, CG identity, cord ratio, abstract numbers) are prioritised.",
+  "The 2.4-3.9-point gap between the package's 200 draws and the step 7 reviewer's must be reconciled before any CI is quoted.",
+  "Abstract length: with real numbers the outline is close to 3,200 characters; the secondary results go to the poster."
+ ]
+}

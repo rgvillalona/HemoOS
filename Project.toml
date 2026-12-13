@@ -1,0 +1,13 @@
+name = "HemoOS"
+uuid = "b886f56b-a6e9-4be4-99f1-1ab4beba448e"
+authors = ["Rudy Villalona"]
+version = "0.1.0"
+
+# Approved dependency set for this project: LinearAlgebra, Statistics, Random (all
+# standard library, nothing to install). Statistics and Random are declared here when
+# a module first uses them. Nothing outside these standard-library modules is approved.
+[deps]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+
+[compat]
+julia = "1.10"
