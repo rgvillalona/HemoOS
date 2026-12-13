@@ -1,0 +1,195 @@
+HemoOS, APS 2027: the numbers of the abstract, from the result files, and the criteria (each labelled by when it was written)
+(full result files)
+
+A. Clot spread in the 2-D honeycomb of step 7 (results/aps_cascade.csv; 600 draws of the vessel widths, 3 sets of 200)
+  TF 100 um, segments lost (% of the scored segments): mean +/- SD [95% bootstrap CI of the mean], n draws
+    each vessel alone (January count)           12.3 +/- 3.3 [12.0, 12.5], n = 600
+    network, fixed pressure, clots together     44.4 +/- 20.7 [42.8, 46.1], n = 600
+    network, fixed flow, clots one by one       22.6 +/- 9.1 [21.9, 23.4], n = 600
+    paired, network, fixed pressure, clots together minus each vessel alone: 32.2 points [30.6, 33.8]; higher in 596, lower in 0, equal in 4 of 600 (cannot be negative: the first clots are in every final set)
+    paired, network, fixed flow, clots one by one minus each vessel alone: 10.4 points [9.8, 11.0]; higher in 551, lower in 27, equal in 22 of 600; sign-flip p < 0.0001 (Holm over the 2 quoted < 0.0001)
+  TF 150 um, segments lost (% of the scored segments): mean +/- SD [95% bootstrap CI of the mean], n draws
+    each vessel alone (January count)           20.4 +/- 3.9 [20.1, 20.7], n = 600
+    network, fixed pressure, clots together     89.7 +/- 14.1 [88.6, 90.8], n = 600
+    network, fixed flow, clots one by one       38.8 +/- 11.3 [37.9, 39.7], n = 600
+    paired, network, fixed pressure, clots together minus each vessel alone: 69.3 points [68.2, 70.4]; higher in 600, lower in 0, equal in 0 of 600 (cannot be negative: the first clots are in every final set)
+    paired, network, fixed flow, clots one by one minus each vessel alone: 18.4 points [17.6, 19.2]; higher in 584, lower in 11, equal in 5 of 600; sign-flip p < 0.0001 (Holm over the 2 quoted < 0.0001)
+  what the lost segments are, mean % of the scored segments: clotted (lost minus left without flow) / left without flow; paired, clotted minus each vessel alone
+    TF 100 um, network, fixed pressure, clots together     27.8 / 16.7; clotted minus alone 15.5 [14.8, 16.2] (592 higher, 0 lower, 8 equal)
+    TF 100 um, network, fixed flow, clots one by one       15.2 / 7.4; clotted minus alone 3.0 [2.7, 3.3] (446 higher, 86 lower, 68 equal)
+    TF 150 um, network, fixed pressure, clots together     46.5 / 43.2; clotted minus alone 26.1 [25.3, 26.8] (593 higher, 0 lower, 7 equal)
+    TF 150 um, network, fixed flow, clots one by one       21.8 / 17.0; clotted minus alone 1.4 [1.1, 1.8] (356 higher, 185 lower, 59 equal)
+    TF 250 um, network, fixed pressure, clots together     42.9 / 57.0; clotted minus alone 4.1 [3.5, 4.7] (177 higher, 0 lower, 423 equal)
+    TF 250 um, network, fixed flow, clots one by one       27.7 / 32.5; clotted minus alone -11.1 [-11.5, -10.8] (4 higher, 593 lower, 3 equal)
+    fixed flow, one by one, TF 100 um: of the excess over each vessel alone (10.4 points), 7.4 are segments left without flow and 3.0 are clots beyond the January count
+    fixed flow, one by one, TF 150 um: of the excess over each vessel alone (18.4 points), 17.0 are segments left without flow and 1.4 are clots beyond the January count
+    fixed flow, one by one, TF 250 um: of the excess over each vessel alone (21.4 points), 32.5 are segments left without flow; there are 11.1 points fewer clots than in the January count (segments that would clot are left without flow first)
+    (so 'lost' is the measure: at a fixed total flow most of the excess is segments left without flow, but at 100 and 150 um there are also more clots)
+  criterion (H1; written after a pilot of 200 draws had shown the effect, so a confirmation, not a blind test): counting each vessel alone is an adequate shortcut for the twin only if the paired difference is within 5 points
+  MET      [written after a pilot] H1 (shortcut not adequate), TF 100 um, network, fixed pressure, clots together: network minus each vessel alone above 5 points (lower CI end 30.62)
+  MET      [written after a pilot] H1 (shortcut not adequate), TF 100 um, network, fixed flow, clots one by one: network minus each vessel alone above 5 points (lower CI end 9.76)
+  MET      [written after a pilot] H1 (shortcut not adequate), TF 150 um, network, fixed pressure, clots together: network minus each vessel alone above 5 points (lower CI end 68.20)
+  MET      [written after a pilot] H1 (shortcut not adequate), TF 150 um, network, fixed flow, clots one by one: network minus each vessel alone above 5 points (lower CI end 17.57)
+  the lower bracket of step 4 (a segment is lost only below half its threshold; aps_cascade.jl part 7), paired on the same draws, % of the scored segments:
+    TF 100 um, network, fixed pressure, clots together     7.4 +/- 4.6 vs alone 5.0 +/- 2.4; difference 2.4 [2.2, 2.7] (363 higher, 0 lower, 237 equal)
+    TF 100 um, network, fixed flow, clots one by one       6.4 +/- 3.7 vs alone 5.0 +/- 2.4; difference 1.4 [1.2, 1.6] (294 higher, 75 lower, 231 equal)
+    TF 150 um, network, fixed pressure, clots together     18.0 +/- 10.8 vs alone 8.1 +/- 2.9; difference 9.9 [9.2, 10.7] (555 higher, 0 lower, 45 equal)
+    TF 150 um, network, fixed flow, clots one by one       12.6 +/- 6.3 vs alone 8.1 +/- 2.9; difference 4.5 [4.1, 4.9] (468 higher, 48 lower, 84 equal)
+
+B. Two and three dimensions, 3 or 4 vessels per junction (results/aps_net3d.csv; 200 draws per network), TF 100 um, fixed pressure, clots together
+    2-D honeycomb of step 7 (sides open)            alone 12.2 +/- 3.3, network 44.2 +/- 21.8 [41.2, 47.3]; difference 32.0 [29.2, 35.0]; ratio x3.62; n = 200
+    2-D, degree 3: honeycomb periodic across        alone 12.1 +/- 1.5, network 46.7 +/- 13.2 [45.0, 48.6]; difference 34.6 [32.9, 36.4]; ratio x3.85; n = 200
+    3-D, degree 3                                   alone 12.3 +/- 1.6, network 45.6 +/- 11.3 [44.0, 47.1]; difference 33.3 [31.8, 34.7]; ratio x3.71; n = 200
+    3-D, degree 4: diamond                          alone 8.9 +/- 1.5, network 13.4 +/- 3.1 [13.0, 13.9]; difference 4.5 [4.2, 4.9]; ratio x1.51; n = 200
+    3-D, degree 4: diamond, matched shear spread    alone 13.7 +/- 1.8, network 27.4 +/- 5.5 [26.6, 28.2]; difference 13.7 [13.0, 14.3]; ratio x1.99; n = 200
+  fixed flow, clots one by one, network minus vessels alone at 100 um (paired; H1's criterion is a lower CI end above 5 points):
+    2-D honeycomb of step 7 (sides open)            10.5 [9.5, 11.7]
+    2-D, degree 3: honeycomb periodic across        10.8 [10.4, 11.3]
+    3-D, degree 3                                   11.3 [10.8, 11.8]
+    3-D, degree 4: diamond                          1.8 [1.7, 2.1]   <- not above 5 points
+    3-D, degree 4: diamond, matched shear spread    5.1 [4.8, 5.5]   <- not above 5 points
+  3-D minus 2-D, both 3 vessels per junction, the same number of segments and the same width draws (paired): -1.2 points [-3.0, 0.6]; higher in 95, lower in 103, equal in 2 of 200 (no detectable difference)
+    at every TF length and drive (21 paired comparisons, Holm-adjusted): the smallest adjusted p = 0.13 (TF 350 um, each vessel alone (January count), -0.5 points); differences from -1.2 to 1.0 points
+  unpaired differences of the network's losses (bootstrap CI of the difference of means; the diamond's draws are not matched to the lattice's):
+    4 minus 3 vessels per junction (3-D; the diamond's shear rates as uneven as the lattice's): -18.2 points [-19.9, -16.5]
+    4 minus 3 vessels per junction (3-D; the same width spread, so less uneven shear rates): -32.1 points [-33.7, -30.5]
+
+C. The twin's calculation at tumour scale (results/aps_scale.csv; 3-D lattice with 3 vessels per junction, segments 100 um long, TF 100 um)
+     12^3:      1332 segments, a cube about 1.2 mm (77.1 mm of vessel per mm^3); 3 draw(s), means
+          lost % (clots together at both drives): fixed pressure 45.9, fixed flow 31.1, each vessel alone 11.5; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.4, after the cascade at fixed pressure 4.3 / 30.7, at fixed flow 0.3 / 18.6, January 0.0 / 9.9
+          seconds on one thread: flow solve 0.00 (189 iterations), cascade at fixed pressure 0.7 (9 rounds), at fixed flow 0.0, January count 0.00, one anoxic map 0.07; the three stages (flow, cascade, one map): fixed pressure 0.8 s, fixed flow 0.1 s
+     20^3:      6100 segments, a cube about 2.0 mm (76.2 mm of vessel per mm^3); 3 draw(s), means
+          lost % (clots together at both drives): fixed pressure 51.2, fixed flow 31.3, each vessel alone 12.2; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.4, after the cascade at fixed pressure 8.1 / 36.9, at fixed flow 1.0 / 20.8, January 0.0 / 9.9
+          seconds on one thread: flow solve 0.01 (280 iterations), cascade at fixed pressure 0.1 (13 rounds), at fixed flow 0.1, January count 0.03, one anoxic map 0.06; the three stages (flow, cascade, one map): fixed pressure 0.2 s, fixed flow 0.1 s
+     30^3:     20475 segments, a cube about 3.0 mm (75.8 mm of vessel per mm^3); 3 draw(s), means
+          lost % (clots together at both drives): fixed pressure 53.5, fixed flow 30.4, each vessel alone 11.9; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.4, after the cascade at fixed pressure 11.3 / 40.5, at fixed flow 0.8 / 20.6, January 0.0 / 9.9
+          seconds on one thread: flow solve 0.04 (390 iterations), cascade at fixed pressure 0.7 (21 rounds), at fixed flow 0.4, January count 0.08, one anoxic map 0.08; the three stages (flow, cascade, one map): fixed pressure 0.8 s, fixed flow 0.5 s
+     40^3:     48400 segments, a cube about 4.0 mm (75.6 mm of vessel per mm^3); 3 draw(s), means
+          lost % (clots together at both drives): fixed pressure 54.1, fixed flow 30.8, each vessel alone 12.2; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.4, after the cascade at fixed pressure 11.0 / 40.7, at fixed flow 0.9 / 20.8, January 0.0 / 9.9
+          seconds on one thread: flow solve 0.11 (492 iterations), cascade at fixed pressure 2.8 (21 rounds), at fixed flow 1.4, January count 0.26, one anoxic map 0.12; the three stages (flow, cascade, one map): fixed pressure 3.1 s, fixed flow 1.6 s
+     60^3:    162900 segments, a cube about 6.0 mm (75.4 mm of vessel per mm^3); 1 draw(s), means
+          lost % (clots together at both drives): fixed pressure 57.7, fixed flow 30.6, each vessel alone 12.1; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.3, after the cascade at fixed pressure 15.6 / 45.2, at fixed flow 1.0 / 21.0, January 0.0 / 9.8
+          seconds on one thread: flow solve 0.55 (693 iterations), cascade at fixed pressure 34.4 (49 rounds), at fixed flow 9.8, January count 1.40, one anoxic map 0.23; the three stages (flow, cascade, one map): fixed pressure 35.2 s, fixed flow 10.6 s
+     80^3:    385600 segments, a cube about 8.0 mm (75.3 mm of vessel per mm^3); 1 draw(s), means
+          lost % (clots together at both drives): fixed pressure 75.9, fixed flow 30.2, each vessel alone 12.1; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.5, after the cascade at fixed pressure 43.5 / 66.7, at fixed flow 0.9 / 20.7, January 0.0 / 10.0
+          seconds on one thread: flow solve 1.96 (867 iterations), cascade at fixed pressure 172.4 (116 rounds), at fixed flow 22.2, January count 4.30, one anoxic map 0.32; the three stages (flow, cascade, one map): fixed pressure 174.7 s, fixed flow 24.5 s
+    110^3:   1001275 segments, a cube about 11.0 mm (75.2 mm of vessel per mm^3); 1 draw(s), means
+          lost % (clots together at both drives): fixed pressure 99.4, fixed flow 30.7, each vessel alone 12.2; anoxic % by distance (default / measured oxygen): all open 0.0 / 9.5, after the cascade at fixed pressure 98.0 / 99.1, at fixed flow 0.9 / 21.1, January 0.0 / 10.0
+          seconds on one thread: flow solve 6.71 (1141 iterations), cascade at fixed pressure 442.4 (130 rounds), at fixed flow 101.2, January count 15.75, one anoxic map 0.55; the three stages (flow, cascade, one map): fixed pressure 449.6 s, fixed flow 108.4 s
+  fixed flow, clots together, every network of every size (15 networks): lost 30.1-32.1% against 10.9-12.4% each vessel alone (in the 2-D honeycomb of part A at 100 um: fixed flow, clots together 28.4%; one by one 22.6%)
+  the coarse grid in three dimensions (cubic cells of 20 um), first draw, anoxic % of the scored box: coarse grid (distance rule)
+    20^3 (6100 segments, 1122110 cells), default  : all open 0.0 (0.0), after the cascade at fixed pressure 2.9 (6.9), after the cascade at fixed flow 0.0 (0.8), January 0.0 (0.0); 9.6 s per map
+    20^3 (6100 segments, 1122110 cells), measured : all open 0.0 (9.4), after the cascade at fixed pressure 27.8 (35.2), after the cascade at fixed flow 9.3 (20.1), January 0.0 (9.8); 9.1 s per map
+    30^3 (20475 segments, 3600000 cells), default  : all open 0.0 (0.0), after the cascade at fixed pressure 2.8 (7.2), after the cascade at fixed flow 0.0 (0.6), January 0.0 (0.0); 45.7 s per map
+    30^3 (20475 segments, 3600000 cells), measured : all open 0.0 (9.3), after the cascade at fixed pressure 28.1 (35.4), after the cascade at fixed flow 9.1 (20.0), January 0.0 (9.8); 41.9 s per map
+    40^3 (48400 segments, 8484210 cells), default  : all open 0.0 (0.0), after the cascade at fixed pressure 7.3 (12.5), after the cascade at fixed flow 0.0 (0.8), January 0.0 (0.0); 141.2 s per map
+    40^3 (48400 segments, 8484210 cells), measured : all open 0.0 (9.4), after the cascade at fixed pressure 36.1 (42.4), after the cascade at fixed flow 9.5 (20.4), January 0.0 (10.0); 127.1 s per map
+    20^3 (6100 segments, 1122110 cells), default_top: all open 0.0 (0.0), after the cascade at fixed pressure 2.5 (6.9), after the cascade at fixed flow 0.0 (0.8), January 0.0 (0.0)
+    20^3 (6100 segments, 1122110 cells), measured_top: all open 0.0 (9.4), after the cascade at fixed pressure 25.0 (35.2), after the cascade at fixed flow 7.5 (20.1), January 0.0 (9.8)
+    (one draw per size and no interval: a description, not a test; the coarse grid is the form that agreed with the full model in two dimensions, section D; '_top': the same grid at the top of its calibration's ring of cells)
+
+D. Does necrosis follow? The fast rules against the full model (results/aps_necrosis.csv; % of the scored tissue below 0.7 mmHg)
+  vessel arrays of the January abstract (2 um cells; 16 shear draws x 4 spacings x 3 TF lengths):
+    distance rule bias 5.51 points [5.05, 5.95]; limits of agreement -2.07 [-2.74, -1.32] to 13.09 [11.89, 14.25]; 50.0% of 192 cases within 5 points (31.2% of 16 draws by their mean [14.2, 55.6], Wilson); mean Dice 0.872 (lowest 0.485; 133 cases with >= 5%, 28 below 0.8; lowest mean of a draw 0.798 (draw 6))
+  NOT MET  [set before the comparisons] H2, arrays, distance rule adequate (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+    20 um grid    bias 0.79 points [0.67, 0.92]; limits of agreement -0.55 [-0.67, -0.42] to 2.13 [1.88, 2.40]; 100.0% of 192 cases within 5 points (100.0% of 16 draws by their mean [80.6, 100.0], Wilson); mean Dice 0.953 (lowest 0.863; 133 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.933 (draw 8))
+      at the top of its calibration's ring of cells: bias -0.31 points [-0.41, -0.21]; limits of agreement -1.32 [-1.52, -1.09] to 0.69 [0.59, 0.79]; 100.0% of 192 cases within 5 points (100.0% of 16 draws by their mean [80.6, 100.0], Wilson); mean Dice 0.956 (lowest 0.887; 0 below 0.8; lowest mean of a draw 0.938 (draw 13)); the tolerances met there
+  MET      [set before the comparisons] H2, arrays, 20 um grid adequate at both ends of its calibration's ring of cells (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+  default oxygen values: networks after the cascade (4 um cells; 64 width draws; TF 75 um fixed pressure, clots together, TF 100 um fixed pressure, clots together, TF 125 um fixed pressure, clots together, TF 150 um fixed flow, clots one by one; 256 cases):
+    distance rule bias 6.55 points [6.02, 7.05]; limits of agreement -0.31 [-1.11, 0.58] to 13.41 [12.64, 14.16]; 34.8% of 256 cases within 5 points (23.4% of 64 draws by their mean [14.7, 35.1], Wilson); mean Dice 0.820 (lowest 0.486; 148 cases with >= 5%, 65 below 0.8; lowest mean of a draw 0.529 (draw 46))
+  NOT MET  [set before the comparisons] H2, networks, distance rule adequate (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+    20 um grid    bias 0.53 points [0.46, 0.60]; limits of agreement -0.32 [-0.39, -0.24] to 1.37 [1.25, 1.50]; 100.0% of 256 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.976 (lowest 0.929; 148 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.941 (draw 21))
+      at the top of its calibration's ring of cells: bias 0.04 points [0.01, 0.08]; limits of agreement -0.32 [-0.38, -0.25] to 0.41 [0.34, 0.46]; 100.0% of 256 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.979 (lowest 0.933; 0 below 0.8; lowest mean of a draw 0.953 (draw 46)); the tolerances met there
+  MET      [set before the comparisons] H2, networks, 20 um grid adequate at both ends of its calibration's ring of cells (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+    fixed pressure, clots together only (192 cases):
+    distance rule bias 6.06 points [5.50, 6.60]; limits of agreement -0.94 [-1.76, 0.00] to 13.06 [12.22, 13.86]; 39.6% of 192 cases within 5 points (26.6% of 64 draws by their mean [17.3, 38.5], Wilson); mean Dice 0.847 (lowest 0.529; 109 cases with >= 5%, 38 below 0.8; lowest mean of a draw 0.529 (draw 46))
+    20 um grid    bias 0.50 points [0.43, 0.57]; limits of agreement -0.35 [-0.43, -0.27] to 1.36 [1.22, 1.49]; 100.0% of 192 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.980 (lowest 0.936; 109 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.941 (draw 21))
+      at the top of its calibration's ring of cells: bias 0.05 points [0.02, 0.08]; limits of agreement -0.30 [-0.36, -0.24] to 0.40 [0.34, 0.46]; 100.0% of 192 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.983 (lowest 0.943; 0 below 0.8; lowest mean of a draw 0.953 (draw 46)); the tolerances met there
+    fixed flow, clots one by one only (64 cases):
+    distance rule bias 8.00 points [7.30, 8.69]; limits of agreement 2.44 [1.46, 3.59] to 13.56 [12.52, 14.47]; 20.3% of 64 cases within 5 points (20.3% of 64 draws by their mean [12.3, 31.7], Wilson); mean Dice 0.744 (lowest 0.486; 39 cases with >= 5%, 27 below 0.8; lowest mean of a draw 0.486 (draw 6))
+    20 um grid    bias 0.60 points [0.50, 0.70]; limits of agreement -0.21 [-0.33, -0.08] to 1.42 [1.22, 1.59]; 100.0% of 64 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.965 (lowest 0.929; 39 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.929 (draw 6))
+      at the top of its calibration's ring of cells: bias 0.03 points [-0.02, 0.07]; limits of agreement -0.36 [-0.46, -0.27] to 0.41 [0.31, 0.51]; 100.0% of 64 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.969 (lowest 0.933; 0 below 0.8; lowest mean of a draw 0.933 (draw 6)); the tolerances met there
+  the same networks with the January count's cases added (secondary; not in the design: 512 cases):
+    distance rule bias 3.36 points [3.10, 3.62]; limits of agreement -4.57 [-4.87, -4.27] to 11.29 [10.62, 11.98]; 67.4% of 512 cases within 5 points (96.9% of 64 draws by their mean [89.3, 99.1], Wilson); mean Dice 0.820 (lowest 0.486; 148 cases with >= 5%, 65 below 0.8; lowest mean of a draw 0.529 (draw 46))
+    20 um grid    bias 0.26 points [0.23, 0.30]; limits of agreement -0.53 [-0.57, -0.48] to 1.05 [0.95, 1.16]; 100.0% of 512 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.976 (lowest 0.929; 148 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.941 (draw 21))
+      at the top of its calibration's ring of cells: bias 0.02 points [0.01, 0.04]; limits of agreement -0.24 [-0.28, -0.20] to 0.28 [0.24, 0.32]; 100.0% of 512 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.979 (lowest 0.933; 0 below 0.8; lowest mean of a draw 0.953 (draw 46)); the tolerances met there
+    the January count's cases alone: full model 0.0% in 254 of 256, 20 um grid 0.0% in 254; distance rule above 0 in 220 (largest 2.70%)
+    TF 75 um, fixed pressure, clots together: segments lost 22.7 +/- 10.4% after the cascade vs 9.1 +/- 2.9% counted alone; anoxic tissue (full model) 3.2 +/- 6.6% (median 0.6 [IQR 0.0-3.1]; above 0 in 39 of 64) vs 0.0 +/- 0.0%; paired difference 3.2 [1.8, 5.0] (39 higher, 0 lower, 25 equal of 64)
+    TF 100 um, fixed pressure, clots together: segments lost 45.1 +/- 23.7% after the cascade vs 12.6 +/- 3.1% counted alone; anoxic tissue (full model) 21.6 +/- 27.6% (median 9.1 [IQR 2.1-32.3]; above 0 in 58 of 64) vs 0.0 +/- 0.0%; paired difference 21.6 [15.3, 28.6] (58 higher, 0 lower, 6 equal of 64)
+    TF 125 um, fixed pressure, clots together: segments lost 67.0 +/- 22.9% after the cascade vs 16.1 +/- 3.4% counted alone; anoxic tissue (full model) 46.0 +/- 32.4% (median 44.4 [IQR 16.5-70.1]; above 0 in 63 of 64) vs 0.0 +/- 0.0%; paired difference 46.0 [38.3, 53.9] (63 higher, 0 lower, 1 equal of 64)
+    TF 150 um, fixed flow, clots one by one: segments lost 38.3 +/- 12.8% after the cascade vs 20.5 +/- 4.0% counted alone; anoxic tissue (full model) 10.9 +/- 11.4% (median 7.3 [IQR 2.2-16.5]; above 0 in 63 of 64) vs 0.0 +/- 0.0%; paired difference 10.9 [8.3, 13.8] (63 higher, 0 lower, 1 equal of 64)
+    control, every segment open: full model 0.00% anoxic on average, 0.00% at most (64 draws)
+    the full model's grid: cells of 4 um minus cells of 2 um on the same 16 networks (TF 100 um, fixed pressure, clots together): 0.00 points on average, largest 0.04 (2-um share 16.8% on average; mean Dice of the two maps 0.996)
+  with the oxygen values measured in a tumour (26 mmHg, 10.7 mmHg/s; aps_necrosis.jl measured; test sets added after the design, the same tolerances):
+    arrays: detailed model 57.4% of the scored tissue below 0.7 mmHg on average (192 cases)
+    distance rule bias 2.76 points [2.35, 3.17]; limits of agreement -3.48 [-3.76, -3.15] to 9.00 [8.14, 9.79]; 73.4% of 192 cases within 5 points (100.0% of 16 draws by their mean [80.6, 100.0], Wilson); mean Dice 0.949 (lowest 0.588; 189 cases with >= 5%, 13 below 0.8; lowest mean of a draw 0.897 (draw 8))
+  NOT MET  [added after the design] H2 extended, arrays with measured oxygen values, distance rule adequate (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+    20 um grid    bias 1.10 points [0.99, 1.20]; limits of agreement -0.07 [-0.26, 0.10] to 2.27 [2.12, 2.40]; 100.0% of 192 cases within 5 points (100.0% of 16 draws by their mean [80.6, 100.0], Wilson); mean Dice 0.958 (lowest 0.857; 189 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.928 (draw 8))
+      at the top of its calibration's ring of cells: bias -1.81 points [-1.98, -1.64]; limits of agreement -4.11 [-4.45, -3.78] to 0.49 [0.25, 0.70]; 100.0% of 192 cases within 5 points (100.0% of 16 draws by their mean [80.6, 100.0], Wilson); mean Dice 0.955 (lowest 0.788; 1 below 0.8; lowest mean of a draw 0.923 (draw 8)); the tolerances met there
+  MET      [added after the design] H2 extended, arrays with measured oxygen values, 20 um grid adequate at both ends of its calibration's ring of cells (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+  measured oxygen values: networks after the cascade (4 um cells; 64 width draws; TF 75 um fixed pressure, clots together, TF 100 um fixed pressure, clots together, TF 125 um fixed pressure, clots together, TF 150 um fixed flow, clots one by one; 256 cases):
+    distance rule bias 8.89 points [8.31, 9.45]; limits of agreement 1.38 [0.29, 2.54] to 16.40 [15.81, 16.94]; 17.2% of 256 cases within 5 points (7.8% of 64 draws by their mean [3.4, 17.0], Wilson); mean Dice 0.832 (lowest 0.427; 247 cases with >= 5%, 83 below 0.8; lowest mean of a draw 0.608 (draw 1))
+  NOT MET  [added after the design] H2 extended, networks with measured oxygen values, distance rule adequate (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+    20 um grid    bias 1.73 points [1.63, 1.83]; limits of agreement 0.45 [0.25, 0.66] to 3.01 [2.87, 3.14]; 100.0% of 256 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.940 (lowest 0.720; 247 cases with >= 5%, 4 below 0.8; lowest mean of a draw 0.823 (draw 1))
+      at the top of its calibration's ring of cells: bias -0.72 points [-0.81, -0.63]; limits of agreement -1.78 [-1.94, -1.61] to 0.34 [0.20, 0.46]; 100.0% of 256 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.944 (lowest 0.656; 3 below 0.8; lowest mean of a draw 0.792 (draw 1)); the tolerances met there
+      (with Dice read by draw, every draw's mean at least 0.8, instead of over the cases, the verdict below would be not met: lowest mean of a draw 0.792 at the top of the ring)
+  MET      [added after the design] H2 extended, networks with measured oxygen values, 20 um grid adequate at both ends of its calibration's ring of cells (|bias| <= 2 points, both limits of agreement within +/-5 points, >= 90% of cases within 5 points, mean Dice >= 0.8 over the cases where the full model has >= 5%)
+    fixed pressure, clots together only (192 cases):
+    distance rule bias 8.59 points [7.93, 9.24]; limits of agreement 0.35 [-0.86, 1.64] to 16.84 [16.19, 17.42]; 21.9% of 192 cases within 5 points (9.4% of 64 draws by their mean [4.4, 19.0], Wilson); mean Dice 0.831 (lowest 0.427; 183 cases with >= 5%, 67 below 0.8; lowest mean of a draw 0.449 (draw 1))
+    20 um grid    bias 1.63 points [1.51, 1.75]; limits of agreement 0.28 [0.05, 0.52] to 2.98 [2.83, 3.12]; 100.0% of 192 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.941 (lowest 0.720; 183 cases with >= 5%, 4 below 0.8; lowest mean of a draw 0.720 (draw 1))
+      at the top of its calibration's ring of cells: bias -0.68 points [-0.78, -0.59]; limits of agreement -1.74 [-1.91, -1.55] to 0.37 [0.23, 0.49]; 100.0% of 192 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.945 (lowest 0.656; 3 below 0.8; lowest mean of a draw 0.656 (draw 1)); the tolerances met there
+    fixed flow, clots one by one only (64 cases):
+    distance rule bias 9.79 points [9.24, 10.31]; limits of agreement 5.52 [4.54, 6.60] to 14.06 [13.28, 14.72]; 3.1% of 64 cases within 5 points (3.1% of 64 draws by their mean [0.9, 10.7], Wilson); mean Dice 0.833 (lowest 0.579; 64 cases with >= 5%, 16 below 0.8; lowest mean of a draw 0.579 (draw 3))
+    20 um grid    bias 2.04 points [1.94, 2.14]; limits of agreement 1.25 [1.12, 1.41] to 2.83 [2.67, 2.96]; 100.0% of 64 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.938 (lowest 0.829; 64 cases with >= 5%, 0 below 0.8; lowest mean of a draw 0.829 (draw 3))
+      at the top of its calibration's ring of cells: bias -0.82 points [-0.95, -0.69]; limits of agreement -1.87 [-2.05, -1.67] to 0.23 [-0.02, 0.45]; 100.0% of 64 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.941 (lowest 0.833; 0 below 0.8; lowest mean of a draw 0.833 (draw 3)); the tolerances met there
+  the same networks with the January count's cases added (secondary; not in the design: 512 cases):
+    distance rule bias 11.23 points [10.92, 11.54]; limits of agreement 4.13 [3.25, 5.08] to 18.34 [17.85, 18.78]; 8.6% of 512 cases within 5 points (0.0% of 64 draws by their mean [0.0, 5.7], Wilson); mean Dice 0.728 (lowest 0.405; 388 cases with >= 5%, 224 below 0.8; lowest mean of a draw 0.553 (draw 1))
+    20 um grid    bias 1.97 points [1.89, 2.05]; limits of agreement 0.56 [0.41, 0.72] to 3.38 [3.22, 3.54]; 100.0% of 512 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.885 (lowest 0.657; 388 cases with >= 5%, 84 below 0.8; lowest mean of a draw 0.777 (draw 1))
+      at the top of its calibration's ring of cells: bias -0.93 points [-1.00, -0.85]; limits of agreement -2.11 [-2.26, -1.96] to 0.26 [0.16, 0.36]; 100.0% of 512 cases within 5 points (100.0% of 64 draws by their mean [94.3, 100.0], Wilson); mean Dice 0.882 (lowest 0.594; 98 below 0.8; lowest mean of a draw 0.737 (draw 1)); the tolerances met there
+    the January count's cases alone: full model 0.0% in 0 of 256, 20 um grid 0.0% in 0; distance rule above 0 in 256 (largest 28.35%)
+    TF 75 um, fixed pressure, clots together: segments lost 22.7 +/- 10.4% after the cascade vs 9.1 +/- 2.9% counted alone; anoxic tissue (full model) 15.4 +/- 10.3% (median 14.5 [IQR 7.3-19.9]; above 0 in 64 of 64) vs 2.8 +/- 1.5%; paired difference 12.6 [10.4, 15.0] (64 higher, 0 lower, 0 equal of 64)
+    TF 100 um, fixed pressure, clots together: segments lost 45.1 +/- 23.7% after the cascade vs 12.6 +/- 3.1% counted alone; anoxic tissue (full model) 38.3 +/- 25.8% (median 30.3 [IQR 19.0-55.2]; above 0 in 64 of 64) vs 4.6 +/- 1.9%; paired difference 33.8 [28.0, 40.1] (64 higher, 0 lower, 0 equal of 64)
+    TF 125 um, fixed pressure, clots together: segments lost 67.0 +/- 22.9% after the cascade vs 16.1 +/- 3.4% counted alone; anoxic tissue (full model) 62.2 +/- 25.9% (median 62.8 [IQR 40.3-83.6]; above 0 in 64 of 64) vs 6.8 +/- 2.3%; paired difference 55.4 [49.2, 61.5] (64 higher, 0 lower, 0 equal of 64)
+    TF 150 um, fixed flow, clots one by one: segments lost 38.3 +/- 12.8% after the cascade vs 20.5 +/- 4.0% counted alone; anoxic tissue (full model) 30.6 +/- 13.7% (median 28.8 [IQR 21.2-37.8]; above 0 in 64 of 64) vs 10.0 +/- 3.0%; paired difference 20.5 [17.4, 23.7] (64 higher, 0 lower, 0 equal of 64)
+    control, every segment open: full model 0.00% anoxic on average, 0.00% at most (64 draws)
+    the full model's grid: cells of 4 um minus cells of 2 um on the same 16 networks (TF 100 um, fixed pressure, clots together): -0.01 points on average, largest 0.14 (2-um share 35.1% on average; mean Dice of the two maps 0.989)
+  distance rule against the cells of step 5, full oxygen use (arrays 140 and 240 um, TF 350 um, 10 days): bias 3.31 points [2.24, 4.44]; limits of agreement -5.32 [-6.77, -3.06] to 11.95 [7.77, 15.27]; 78.1% of 32 cases within 5 points (75.0% of 16 draws by their mean [50.5, 89.8], Wilson)
+  distance rule against the cells of step 5, fivefold cut (arrays 140 and 240 um, TF 350 um, 10 days): bias 1.95 points [1.11, 2.86]; limits of agreement -4.49 [-5.34, -3.20] to 8.39 [5.58, 10.76]; 78.1% of 32 cases within 5 points (93.8% of 16 draws by their mean [71.7, 98.9], Wilson)
+  distance rule against the oxygen label, 4 um (arrays 140 and 240 um, TF 350 um, 10 days): bias 4.67 points [3.44, 6.01]; limits of agreement -4.96 [-6.64, -2.53] to 14.29 [9.67, 18.21]; 78.1% of 32 cases within 5 points (62.5% of 16 draws by their mean [38.6, 81.5], Wilson)
+
+E. Against tumour histology, no fitting (one-dimensional solvers of step 3; the oxygen label, 0.7 mmHg)
+  parameters: default 60.0 mmHg in the vessel, consumption 6.98 mmHg/s; measured in tumours (Dewhirst): 26 mmHg, 10.7 mmHg/s
+  one vessel of radius 9.5 um: oxygenated to 86.9 um from its axis with the measured parameters (143.3 um with the defaults); histology (Tannock 1968, mouse mammary carcinoma): 85-90 um, most cords 60-120 um
+  MET      [added after the design] Tannock, with the parameters measured in tumours: the edge of the oxygenated cord within 60-120 um (the design's own Tannock test used the cell models of step 5 at 40 and 60 mmHg, which were not run here)
+  over the measured ranges (wall pO2 9-31 mmHg, the centre and periphery values +/- their spread; consumption 5.8-15.6 mmHg/s): 48.8-118.7 um; so this comparison has little power to reject
+  with the U251 rate measured in culture (Griguer 2008; 28.6 mmHg/s at the model's assumed cell density): 59.9 um at 26 mmHg, 81.6 um at 60 mmHg
+  the oxygen label at the design's four Tannock cases (vessel 40 or 60 mmHg; consumption 7.0 or 28.6 mmHg/s), against 60-120 um: 40 mmHg and 7.0 mmHg/s 121.9 um (outside); 40 mmHg and 28.6 mmHg/s 70.3 um; 60 mmHg and 7.0 mmHg/s 143.1 um (outside); 60 mmHg and 28.6 mmHg/s 81.6 um
+  cord fed from its surface, measured consumption, P0 20 mmHg: critical radius 154.6 um, rim 104.8 um, ratio 0.678
+  cord fed from its surface, measured consumption, P0 26 mmHg: critical radius 171.3 um, rim 118.8 um, ratio 0.694
+  cord fed from its surface, measured consumption, P0 40 mmHg: critical radius 203.1 um, rim 145.6 um, ratio 0.717
+  rim / critical radius over both parameter sets and P0 = 26, 40, 60 mmHg: 0.694 to 0.749; distance rule 1 by its form; Thomlinson and Gray 1955: critical radii 140-190 um, rim about 100 um (ratio about 0.6)
+  zero-order consumption (Pm = 0, the default rate) with the same 0.7-mmHg label: ratio 0.607, 0.624, 0.652, 0.677 at P0 = 20, 26, 40, 60 mmHg (1/sqrt(2) = 0.707 only for a zero threshold and a cord much wider than its rim; 1 in a slab)
+  MET      [set before the comparisons] Thomlinson and Gray form test (band set after a design-time estimate of 0.67-0.70; any diffusion-consumption model passes it): rim / critical radius within 0.40-0.80 at every P0
+  NOT MET  [set before the comparisons] Thomlinson and Gray form test: the distance rule's ratio (1.0 by its form) within 0.40-0.80
+
+F. A calibration from glioblastoma histology (not a validation): the TF length at which the mean share of vessels thrombosed equals 10.7%
+  (Prayson NF et al., Ann Diagn Pathol 2009;13:291-296: in 66 of 96 resected glioblastomas with thrombi, 1.1-42.9% of the vessels carried a thrombus, mean 10.7%, counted in non-necrotic areas)
+  (TF lengths: those of part A with 51 more from results/aps_cascade_fine.csv, 1 um apart from 50 to 100 um; straight lines between them)
+    each vessel alone                                               90.0 um [88.4, 91.9] (600 draws; linear between the TF lengths run)
+    network, fixed flow, one by one, clotted while blood flowed     74.8 um [73.0, 76.9] (600 draws; linear between the TF lengths run)
+    network, fixed flow, one by one, lost                           64.5 um [63.0, 66.0] (600 draws; linear between the TF lengths run)
+    network, fixed pressure, together, clotted while blood flowed   61.6 um [60.5, 62.7] (600 draws; linear between the TF lengths run)
+  at the TF length where the network's clotted share is 10.7%: segments lost in the network and counted alone at that length (means; 95% CI over draws, 2,000 resamples):
+    network, fixed flow, clots one by one       TF 74.8 um: lost 13.8% (10.7% clotted, the rest left without flow) against 8.6% alone; ratio 1.61 [1.56, 1.66], difference 5.2 points [4.91, 5.53]
+    network, fixed pressure, clots together     TF 61.6 um: lost 12.8% (10.7% clotted, the rest left without flow) against 6.9% alone; ratio 1.86 [1.81, 1.92], difference 5.9 points [5.68, 6.18]
+  (biases: the histology counts non-necrotic areas of tumours with thrombi, in two-dimensional sections; the model counts the onset of clotting as a thrombus)
+  the design's criterion as written: a TF length is admissible if the mean share is within a factor of 2 of 10.7% and at least 80% of the draws lie in 1.1-42.9%
+  (applied here to all scored segments: the design restricted it to tissue the necrosis rule calls non-necrotic, which part A does not compute); admissible TF lengths among those run:
+    each vessel alone                                               50-150 um
+    network, fixed flow, one by one, clotted while blood flowed     50-125 um
+    network, fixed pressure, together, clotted while blood flowed   50-86 um
+    network, fixed flow, one by one, lost                           50-96 um
+
+Criteria set before the comparisons: 3 of 6 met
+Criteria written after a pilot: 4 of 4 met
+Criteria added after the design: 3 of 5 met

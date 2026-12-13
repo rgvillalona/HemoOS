@@ -1,0 +1,102 @@
+HemoOS Step 5: cells on the oxygen map (model: src/cells.jl)
+cell model of Martinez-Gonzalez et al. (2012): cells switch to a low-oxygen state below 7.0 mmHg in about 1.0 h and back in 96.0 h;
+  in that state they use 0.2 of the oxygen, move 10.0 times faster and grow in 48.0 h instead of 24.0 h; below 0.7 mmHg they die with a mean time of 48.0 h
+
+Part 1. The solver on its own
+PASS  with every cell present the oxygen field is the Step 3 field, digit for digit (largest difference 0.0 mmHg)
+  living cells out to 70.0 um around a vessel, dead beyond: the formula gives 45.77 mmHg at the edge of the living cells;
+    the dead shell holds 45.92 to 45.92 mmHg; largest difference from the formula among the living cells 0.32% of the vessel pressure
+PASS  dead tissue uses no oxygen: flat pressure in the dead shell, Krogh's formula inside it (within 2%)
+  movement alone for 20.0 h: share of the cells lost or gained below 1e-12; growth of the variance over 2 D t = 1.0
+PASS  movement keeps every cell (to 1e-10) and spreads at the stated rate (within 1%)
+  tissue with no oxygen at all: dead after 3 days 0.77212, exact 0.77212; half of the cells are dead after 34.3 h (exact 34.3 h)
+PASS  death without oxygen follows the exact curve (within 2e-4), and half the cells are dead at the exact time (within 0.1 h)
+  a front of well-supplied cells moves at 13.66 um/day between days 6 and 14 and at 14.56 um/day between days 14 and 30;
+    Fisher's speed 2 sqrt(D/tau) is 15.1 um/day and is reached slowly from below: the long-time law for such a front gives 13.9 and 14.56 um/day for those days
+    on a grid twice as fine (1 um instead of 2 um) the front moves at 13.64 and 14.53 um/day (Fisher's speed for cells in the low-oxygen state is 33.77 um/day)
+PASS  the front stays below Fisher's speed, within 3% of the long-time law, and a finer grid changes it by less than 1%
+
+Part 2. The line between two vessels of Martinez-Gonzalez et al. (2012)
+  cells fill the half of the line next to one vessel; that vessel is blocked at time 0, or stays open
+  vessels 300.0 um apart: the far vessel is reached (cell density 0.45 next to it) after 8.92 days with the block and 11.92 days without;
+    mostly-dead core after 16 days 0.0 um (62.0 um if low-oxygen cells keep the full oxygen use); at time 0, 11.3% of the line is below 0.7 mmHg
+  vessels 400.0 um apart: the far vessel is reached (cell density 0.45 next to it) after 9.88 days with the block and 15.38 days without;
+    mostly-dead core after 16 days 22.0 um (164.0 um if low-oxygen cells keep the full oxygen use); at time 0, 26.0% of the line is below 0.7 mmHg
+  the paper reports 8 days with the block and 13.5 days without (300 um), and dead cores of about 30 um (300 um) and 60 um (400 um);
+    its 400 um case starts with a few cells already at the far vessel, which is not done here
+PASS  with a blocked vessel the far vessel is reached sooner than without, at both distances
+PASS  300 um apart: within 2 days of the paper's 8 and 13.5 days
+  the same blocked line (300 um) with the tissue's oxygen use scaled (the paper's own oxygen supply cannot be recovered from its text):
+    oxygen use x 1.0: mostly-dead core 0.0 um, far vessel reached after 8.92 days
+    oxygen use x 2.0: mostly-dead core 30.0 um, far vessel reached after 7.46 days
+    oxygen use x 4.0: mostly-dead core 102.0 um, far vessel reached after 6.62 days
+    oxygen use x 8.0: mostly-dead core 154.0 um, far vessel reached after 6.21 days
+PASS  more oxygen use never shrinks the dead core
+  with twice the oxygen use: dead cores 30.0 um (300 um apart) and 128.0 um (400 um apart), against the paper's about 30 and 60 um;
+    300 um apart the far vessel is reached after 7.46 days with the block and 11.67 days without (paper: 8 and 13.5)
+  on that line, halving the time step moves the arrival time from 7.46 to 7.46 days and the dead material from 37.715 to 37.711 um; an oxygen tolerance 100 times tighter gives 7.46 days and 37.703 um
+PASS  halving the time step or tightening the oxygen tolerance changes the arrival time by less than 2% and the dead material by less than 0.5%
+
+Part 3. One working vessel alone: how far from it do cells survive?
+  a vessel of radius 10 um in the middle of a disc of tissue 600 um in radius, every cell alive at the start;
+  distance from the vessel centre beyond which the tissue is mostly dead (after 5 days; after 10 days), in um:
+    low-oxygen cells use 0.2 of the oxygen (the full model)    262.0   262.0
+    low-oxygen cells use 0.35 of the oxygen                    218.0   218.0
+    low-oxygen cells use 0.5 of the oxygen                     194.0   194.0
+    low-oxygen cells use 0.75 of the oxygen                    170.0   170.0
+    full oxygen use, no movement, no growth                    154.0   154.0
+    the full model in a disc of 800 um                         262.0   262.0
+    the full model in a disc of 350 um                         274.0   274.0
+    full use, no movement, no growth, in a disc of 350 um      154.0   154.0
+  at the start the oxygen is below 0.7 mmHg beyond 146.0 um (146.0 um in the disc of 350 um): that is where the Step 3 label "necrotic" begins
+  the distances are larger in the small disc: with less tissue beyond, fewer cells draw oxygen while they die
+PASS  without the cut in oxygen use the dead tissue begins within 12 um of where the Step 3 label begins, in both discs
+PASS  the less oxygen the low-oxygen cells use, the farther from the vessel cells survive
+PASS  the distance moves by no more than 4 um between days 5 and 10, and a disc of 800 um gives the same as one of 600 um (within 4 um)
+
+Part 4. A cluster of blocked vessels in the Step 3 array (19 vessels 240 um apart, the central 7 blocked)
+  at the moment the vessels block, 28.8% of the tissue is below 0.7 mmHg: that is the Step 3 "necrotic" label
+  dead tissue, % of all tissue (dead material counted up to the tissue's capacity at every point):
+    day    A full model    B full oxygen use    C full use, no movement, no growth
+    0.25   0.8             2.8                  2.8
+    0.5    1.1             5.8                  5.8
+    1.0    1.7             10.7                 10.8
+    2.0    2.3             17.3                 17.5
+    3.0    2.7             21.2                 21.3
+    4.0    2.9             23.6                 23.5
+    6.0    3.2             25.6                 25.5
+    8.0    3.3             26.0                 26.0
+    10.0   3.4             26.1                 26.1
+  after 10 days: tissue that is mostly dead 2.7% (A), 26.1% (B) and 27.4% (C); the label was 28.8%
+  dead material without that limit: 3.6% (A), 28.3% (B), 26.1% (C) of what the tissue can hold; in B it is still rising, because cells keep moving into the dead zone and dying there
+  model C reaches half of its dead tissue after 1.29 days
+  model A: within 6 hours the cells in the low-oxygen state are 45.2% of the cells the tissue started with, and the share of tissue below 0.7 mmHg has fallen from 28.8% to 3.2%
+PASS  without the cut in oxygen use, movement or growth, the dead tissue ends within a quarter of the Step 3 label and below it
+PASS  the cut in oxygen use by low-oxygen cells leaves less than a third of that tissue dead
+PASS  without movement and growth no cell is created or lost: living cells and dead material add up to 100% (model C, to 1e-9)
+  numerics (model A, dead tissue after 2 days): 2.323%; with an oxygen tolerance 100 times tighter 2.323%; with half the time step 2.329%
+PASS  a tighter oxygen tolerance or half the time step changes the dead tissue of the cluster by less than 1% of its value
+  grid: with cells of 2 um instead of 4 um the label is 28.2% (28.8%) and the dead tissue of model A after 4 days 2.69% (2.89%), 6.9% of its value apart
+PASS  halving the grid cells moves the label by less than one percentage point and the dead tissue of model A after 4 days by less than 10% of its value
+
+Part 5. The same cluster with one assumption changed at a time (dead tissue after 10 days, % of all tissue; the full model gives 3.4)
+    low-oxygen cells use 0.35 of the oxygen                        11.03  (7.65 after 2 days; mostly dead 10.58; label 28.8)
+    low-oxygen cells use 0.5 of the oxygen                         16.07  (10.91 after 2 days; mostly dead 15.84; label 28.8)
+    low-oxygen cells use 0.75 of the oxygen                        21.83  (14.59 after 2 days; mostly dead 21.69; label 28.8)
+    death in anoxia takes 24 h instead of 48 h                     3.71   (2.98 after 2 days; mostly dead 2.61; label 28.8)
+    death in anoxia takes 96 h instead of 48 h                     3.07   (1.56 after 2 days; mostly dead 2.59; label 28.8)
+    the switch to the low-oxygen state takes 6 h instead of 1 h    4.44   (3.69 after 2 days; mostly dead 1.96; label 28.8)
+    no movement                                                    3.86   (2.55 after 2 days; mostly dead 3.75; label 28.8)
+    no growth                                                      3.64   (2.49 after 2 days; mostly dead 2.81; label 28.8)
+    sharp oxygen switches                                          2.8    (2.31 after 2 days; mostly dead 2.21; label 28.8)
+    the tissue uses twice the oxygen                               16.03  (10.9 after 2 days; mostly dead 15.57; label 47.8)
+    anoxia kills cells in either state (switch 1 h)                3.57   (2.56 after 2 days; mostly dead 2.53; label 28.8)
+    anoxia kills cells in either state, switch 6 h                 5.41   (5.02 after 2 days; mostly dead 1.22; label 28.8)
+    anoxia kills cells in either state, switch 24 h                11.35  (11.27 after 2 days; mostly dead 9.25; label 28.8)
+    anoxia kills cells in either state, switch 48 h                15.37  (14.15 after 2 days; mostly dead 17.0; label 28.8)
+PASS  the more oxygen low-oxygen cells use, the more tissue dies
+PASS  the time death takes changes when tissue dies, not how much by more than a third
+PASS  when anoxia kills cells in either state, the longer the switch takes the more tissue dies, and never more than without the cut in oxygen use
+  wrote results/step5_vessel.csv, step5_cluster.csv, step5_sensitivity.csv, figures/step5_dead.svg, step5_cells_start.svg, step5_cells_day10.svg, step5_lowoxygen_day1.svg, step5_cells_day10_C.svg, step5_cells.html
+
+20 of 20 checks passed

@@ -1,0 +1,58 @@
+# HemoOS
+
+Simulation software for blood flow, clotting and oxygen delivery in vascular networks, toward digital
+twins of the vascular system.
+
+> **Research use only.** HemoOS is a research prototype. It is not a medical device, has not been
+> validated for clinical use, and must not be used to diagnose, treat or make decisions about any
+> patient.
+
+## What it does today
+
+HemoOS is written in Julia using only the standard library. Its parts, each with its own tests and
+notes:
+
+- **Clotting chemistry.** The Hockin-Mann (2002) coagulation network and a stiff ODE solver (Radau IIA,
+  order 5) written and verified here; an SBML reader to check the model against BioModels.
+- **When clotting starts under flow.** Thrombin released by a tissue-factor patch, carried by flow
+  and removed by antithrombin; a one-line rule for clotting onset from wall shear rate and the length
+  of exposed tissue factor.
+- **Oxygen in tissue.** Diffusion with Michaelis-Menten consumption around vessels; the tissue left
+  without oxygen when vessels clot; cells that live, die and move on the oxygen map.
+- **Vessel networks.** Steady Poiseuille flow in 2-D and 3-D networks (direct and conjugate-gradient
+  solvers, up to a million segments); clot cascades as flow redistributes; oxygen carried by the blood.
+- **Pulsatile flow (in progress).** Each vessel a compliant transmission line with Womersley's
+  impedance; the heartbeat solved harmonic by harmonic through networks with loops.
+
+## Quick start
+
+Requires Julia 1.10 or newer. Nothing else to install.
+
+```
+julia --project=. test/runtests.jl
+```
+
+The suite (724 tests) ends with `all tests passed`. `RUN_ON_YOUR_MACHINE.md` gives every step and
+how to rerun each study script and compare its output with `expected/`.
+
+## Layout
+
+| Folder | Contents |
+| --- | --- |
+| `src/` | The engine: one file per model or solver |
+| `test/` | The test suite (`runtests.jl`) and its fixtures |
+| `scripts/` | The study scripts that produce each result |
+| `expected/` | Saved outputs the scripts are checked against |
+| `refs/` | Notes for each step, the conference records and sources |
+| `results/`, `figures/` | Written by the scripts; not kept in the repository |
+
+## Verification
+
+Every solver is checked against exact solutions, separately written solvers or published values
+(for example Krogh's cylinder, Leveque's solution, Womersley's oscillatory flow, exact
+transmission-line impedances), and the study scripts reproduce their saved outputs exactly. The notes
+in `refs/` record what each check found, including the limits of each model.
+
+## License
+
+GNU Affero General Public License v3.0 or later. See `LICENSE`.
