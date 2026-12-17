@@ -46,7 +46,19 @@ how to rerun each study script and compare its output with `expected/`.
 | `refs/` | Notes for each step, the conference records and sources |
 | `results/`, `figures/` | Written by the scripts; not kept in the repository |
 
-## Records and documentation
+## Documentation
+
+Start with **`docs/overview.md`**.
+
+| File | What it holds |
+| --- | --- |
+| `docs/overview.md` | What HemoOS is, the problem it addresses and what it computes today |
+| `docs/models.md` | Every model: the equations, every parameter with its source, and the functions to call |
+| `docs/usage.md` | Install, test, and run any study script |
+| `docs/verification.md` | Every check and its result, the failures included, and what has never been checked |
+| `docs/applications.md` | What it has been used for, and where it is aimed (kept separate) |
+
+### Records
 
 | File | What it holds |
 | --- | --- |
@@ -61,8 +73,9 @@ how to rerun each study script and compare its output with `expected/`.
 
 Every solver is checked against exact solutions, separately written solvers or published values
 (for example Krogh's cylinder, Leveque's solution, Womersley's oscillatory flow, exact
-transmission-line impedances), and the study scripts reproduce their saved outputs exactly. The notes
-in `refs/` record what each check found, including the limits of each model.
+transmission-line impedances), and the study scripts reproduce their saved outputs exactly.
+`docs/verification.md` lists every check and its result, including the checks that failed and the
+things that have never been checked.
 
 ## License
 

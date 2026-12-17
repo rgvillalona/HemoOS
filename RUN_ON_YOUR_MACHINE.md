@@ -91,7 +91,7 @@ cd .\HemoOS
 (Get-ChildItem src).Count; (Get-ChildItem scripts).Count
 ```
 
-The last line should print 23 and then 33 (files in `src` and in `scripts`). If it prints
+The last line should print 25 and then 36 (files in `src` and in `scripts`). If it prints
 smaller numbers, the wrong zip was unpacked: check the name in the first line. On the laptop the
 folder is `D:\Projects\HemoOS`: use `cd D:\Projects` in the second line and the rest is the
 same.

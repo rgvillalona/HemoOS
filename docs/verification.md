@@ -1,0 +1,152 @@
+# What has been checked, and what has not
+
+Two different questions, and this page keeps them apart:
+
+- **Verification: does the code solve its equations correctly?** Answered well, by exact solutions,
+  separately written solvers and reproducible runs.
+- **Validation: do those equations describe a real vessel?** Barely begun. Almost everything here is
+  verification.
+
+A model can pass every check on this page and still be wrong about biology. The failures are listed as
+prominently as the passes, because a verification record that only lists passes is not evidence.
+
+## The test suite
+
+```
+julia --project=. test/runtests.jl     →     passed: 724   failed: 0   total: 724
+```
+
+About two and a half minutes, and it exits non-zero on any failure. It is not a smoke test: most of it
+compares against something computed independently of the code under test.
+
+What it covers, in the run guide's own words: number formatting; the stiff solver (an exact solution,
+an order-5 test, the Robertson benchmark); the analytic Jacobian; mass conservation in the clotting
+network; the SBML reader, including a **deliberately planted wrong constant**; the transport solver
+(exact solutions and an exact mass budget); the step 2 models; the oxygen solver (Krogh's cylinder, a
+one-dimensional solver, a published calculation, conservation); the chain from a clot decision to an
+oxygen map; the fibrin gel; the cell model (including the speed of an invading front and a published
+line between two vessels); the feedback loop; the vessel network; the APS pieces; and the FEDSM
+pieces.
+
+## What each solver is checked against
+
+| Solver | Checked against | Result |
+| --- | --- | --- |
+| Coagulation table (42 constants) | The published BioModels file, constant by constant | `43 of 43` agree within 1% |
+| Stiff ODE solver | An exact solution, an order test, the Robertson benchmark | Order 5 confirmed |
+| Transport | An exact cosine-mode decay; an exact discrete mass budget; the advection speed of a band | 2%; 1e-10 relative; 5% |
+| Clotting switch | Lévêque's boundary-layer solution | Within 2.2% |
+| Oxygen field | Krogh's cylinder; a one-dimensional radial solver; a published calculation | Within 0.8% |
+| Network flow | A bridge of five unequal segments solved by hand; two tubes in series and in parallel; a honeycomb where every segment must carry the same shear | Agreement to 12 digits |
+| Network conservation | What flows into each junction leaves it, in all 16 draws | 9 digits |
+| Mesh independence | Half the mesh size must give the same shear rates | Confirmed (mesh matters only for oxygen) |
+| Large-network solver | The direct solver on 360 random open-segment sets over six networks; a replica using sparse Cholesky | Identical clot sets, rounds and losses at every size up to 10⁶ segments |
+| 10⁶-segment solve | True relative residual, and flows against an exact solve | 9.7e-13; within 7.5e-10 of the largest flow |
+| Womersley impedance | Reference values and the same quantity summed in 256-bit arithmetic | Relative error below 1e-12, alpha 1e-4 to 60 |
+| Oscillatory pipe flow | A **separately written** radial finite-difference solver | Converges to Womersley at second order |
+| Transmission line | Exact input impedance of a tube, the same tube in seven pieces, and a loaded bifurcation | 3e-16 to 1e-10 |
+| Zero-frequency limit | The pulsatile solver must reproduce the steady solver exactly | Pressures to 1e-12, flows to 1e-10 |
+| Network power | Power in = power lost + power out, and no segment may create energy | Balance to 2e-16 |
+
+## Independent recomputation
+
+Several results were recomputed by **separate sessions given only the package, the result files and the
+figures** — not the reasoning that produced them.
+
+- **The network step.** A reviewer wrote its own node-equation assembly, its own solver, its own
+  cascade, and rebuilt the rule from the saved table. Across all 864 rows of the results (9 tissue-factor
+  lengths × 6 drive-and-order combinations × 16 draws): the share below threshold, the share lost, whether a
+  way through survived and the number of rounds **matched in every row**, with the remaining flow agreeing
+  to 13 digits. It found no error that changed a reported result, but did find one false quantity and
+  several overstatements, which were corrected.
+- **The tumour-scale step.** An independent recomputation with its own sparse-Cholesky flows and its
+  own cascade reproduced every lost share and round count of all 15 networks at both drives, including
+  the million-segment run (99.363871% lost in 130 rounds). It found no disagreement in any number.
+- **The oxygen work.** Independent programs recomputed the detailed model on 512 network cases.
+
+What those reviews explicitly did **not** cover is recorded too: the literature, the rule itself, and
+whatever was changed after the review.
+
+## Reproducibility
+
+- Every study script's output is saved in `expected/`. Reruns are compared byte for byte.
+- **Checked on 13 December 2026**, after the pulsatile work was added: `cross_check.jl`,
+  `rule_in_array.jl 140` and `rule_in_array.jl 240` reproduced their saved outputs **byte for byte**.
+- The same day, allowing one viscosity per segment was checked not to disturb anything: flows,
+  pressures and clot cascades on nine networks were **bit-for-bit identical** to the previous version.
+- `scripts/aps_summary.jl` rebuilds every number of the APS abstract from the result files, so the whole
+  set can be re-derived in seconds.
+
+## Criteria set in advance
+
+The oxygen work fixed its tolerances **before** running the comparisons: bias within 2 percentage
+points, both 95% limits of agreement within 5 points, at least 90% of cases within 5 points, and a mean
+Dice overlap of at least 0.8. The results carry the label of when each criterion was written:
+
+| | Met |
+| --- | --- |
+| Criteria set before the comparisons | **3 of 6** |
+| Criteria written after a pilot (so a confirmation, not a test) | 4 of 4 |
+| Criteria added after the design | 3 of 5 |
+
+Three of six is reported as it stands. A record that passed everything it set itself would be less
+informative, not more.
+
+## What failed
+
+- **The distance rule failed every tolerance set for it**, in two dimensions, in a slab and against
+  blood-borne oxygen (biases +6.55, +5.09 and −4.68 points). It is kept in the package as the thing the
+  better rule had to beat.
+- **The 20 µm grid missed one tolerance**: in the three-dimensional slab with rat-tumour oxygen values,
+  at the top of its calibration range, bias −2.46 points against a limit of 2.
+- **The clotting model fails the no-flow experiments.** It switches on for patches of 7-8 µm, where the
+  published experiment found the threshold between 50 and 100 µm. No single value of the fitted
+  parameter fits both the flow and no-flow data, so the rule applies to flowing plasma only.
+- **The one flow measurement the fit does not fix is missed by 28%**: the model's threshold patch at
+  40 /s is 290 µm, where the experiment measured about 400.
+- **Some step 4 results were withdrawn before submission** because they used the clotting switch close
+  to its threshold and turned out to depend on the grid.
+- **A bug was found in the conjugate-gradient solver** by independent review: it stopped on the residual
+  it updates, which can drift from the true residual after a poor start. It now computes the true
+  residual and restarts.
+- **A known limitation was documented rather than fixed**: with the iterative solver above about 10⁵
+  segments, the count of stagnant segments can miss a few (2 of 37,305 in the case measured). No
+  reported number depends on it.
+
+## Validation: what has been compared with measurements
+
+Very little, and never by fitting.
+
+| Comparison | Outcome |
+| --- | --- |
+| Oxygenated cord width against histology (Tannock 1968) | Model 86.9 µm with measured tumour parameters, against 85-90 µm measured. **But** the measured parameter ranges give 48.8-118.7 µm, so the comparison has little power to reject |
+| Rim-to-critical-radius ratio (Thomlinson & Gray 1955) | Model 0.69-0.75 against about 0.6. Passed a band set in advance — which any diffusion-consumption model would pass |
+| Thrombosed vessel share in resected glioblastoma (Prayson 2009) | Used as a **calibration**, not a validation |
+| Agreement with another model's thresholds (Bouchnita 2023) | **Not an independent test**: that model was tuned to the same experiment |
+
+**Nothing has been compared with glioblastoma tissue.** The two histology comparisons are both
+carcinomas, not glioma.
+
+## What has never been checked
+
+- **The equations themselves against a real vessel.** That is the whole validation gap above.
+- **The assumed parameters.** The cell density behind the consumption rate, the shear-rate spread, the
+  vessel radius, blood density and viscosity in the pulsatile solver. Results that depend on them are
+  swept, not trusted.
+- **Independence of the tests from the code.** The tests and the code were written by the same author,
+  which shared blind spots will survive. The strongest fix is a tester who sees only the equations, and
+  that has not been done yet. (The independent recomputations above are the nearest thing, and they are
+  why some claims were corrected.)
+- **Tolerances chosen after seeing results.** The APS work fixed its tolerances in advance and labels
+  the ones it did not. Earlier work does not carry those labels.
+- **The pulsatile solver beyond its own mathematics.** Build 1 is verified; nothing in it has been
+  compared with a measurement. The benchmark and the MRI comparison are the next steps.
+
+## How to extend this record
+
+1. **Write down the prediction and the tolerance before running the comparison**, and commit it. Git's
+   timestamps then prove the order.
+2. **Report misses as plainly as matches.** The 28% miss is more informative than the agreements.
+3. **Prefer other people's benchmarks** to checks written alongside the code.
+4. **Test relationships, not only values**: doubling the viscosity must halve the flow; splitting a
+   segment in two must change nothing.

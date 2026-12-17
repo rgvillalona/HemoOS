@@ -1,0 +1,86 @@
+# HemoOS: what it is
+
+> **Research use only.** HemoOS is a research prototype. It is not a medical device, has not been
+> validated for clinical use, and must not be used to diagnose, treat or make decisions about any
+> patient.
+
+## The problem
+
+Blood vessels fail in ways that are hard to watch and hard to measure. In a tumour, clots started by
+the tumour's own tissue factor block microvessels, and the tissue behind them dies. In the brain, the
+pulse from a stiffening aorta reaches the smallest vessels and is thought to damage them over years.
+In both cases the quantities that matter — the shear rate inside a 20-micrometre vessel, the oxygen
+10 micrometres from its wall, the pressure pulse in a capillary — cannot be measured in a person.
+
+Models can compute them. The difficulty is that the honest ones are slow. Simulating the chemistry of
+clotting in a single vessel takes seconds; a tumour has millions of vessels. So models of growing
+tumours leave the clotting out, and models of the brain's circulation stop at the arteries, well short
+of the capillaries.
+
+## What HemoOS does about it
+
+HemoOS is simulation software for blood flow, clotting and oxygen delivery in vascular networks. Its
+approach throughout is the same: **work out the expensive physics once, in one vessel, reduce it to a
+rule or a fast solver, and check that reduction against the physics it came from.**
+
+That pattern has been applied three times so far.
+
+- **One vessel.** Solve the coagulation chemistry under flow, and extract a one-line rule: clotting
+  starts when the wall shear rate falls below about 0.14 times the length of wall exposing tissue
+  factor. The chemistry takes seconds per vessel; the rule checks a million vessels in milliseconds.
+- **A network.** Put that rule in a network where the blood reroutes when a vessel closes. Clots
+  spread, because a clot lowers the shear rate in the vessels that shared its flow, which pushes them
+  past the same threshold. Counting vessels one at a time, as a fast model would, underestimates the
+  loss badly.
+- **The pulse.** Generalize the same network solver from steady flow to a beating one, so the
+  heartbeat can be followed from the aorta into the capillaries. This part is under construction.
+
+## What it computes today
+
+| | |
+| --- | --- |
+| **Coagulation chemistry** | The Hockin-Mann reaction network, solved with a stiff solver written in the package and checked against the published model |
+| **Clotting onset under flow** | Thrombin released by a tissue-factor patch, carried by flow: does a clot start, and at what shear rate |
+| **Whether a clot closes a vessel** | A fibrin gel model: flow around the growing gel, and whether it bridges the lumen |
+| **Flow in vessel networks** | Poiseuille flow in 2-D and 3-D networks, from a few hundred to a million segments |
+| **Clot cascades** | The rule applied repeatedly as the flow redistributes, under either a fixed pressure difference or a fixed total flow |
+| **Oxygen in tissue** | Diffusion with Michaelis-Menten consumption around vessels, and the tissue left below a chosen threshold |
+| **Oxygen carried by blood** | The blood gives up oxygen along each segment, so each vessel wall gets its own value instead of an assumed one |
+| **Cells** | Cells that live, divide, move and die on the oxygen map, and a feedback loop where low oxygen raises tissue factor |
+| **Pulsatile flow** | Each vessel as a compliant transmission line with Womersley's impedance, solved one cardiac harmonic at a time (build 1 of several) |
+
+## How it is built
+
+Julia 1.10 or newer, **standard library only** — LinearAlgebra, Statistics and Random. Nothing to
+install, no package that can break the build later, and every numerical method in the package is one
+that can be read and checked: the stiff solver, the conjugate-gradient solver, the Bessel functions,
+the statistics and even the figure drawing are written here.
+
+About 6,500 lines across 25 source files, with 724 tests in one suite that runs in about two and a
+half minutes. The tests are not only "does it run": each solver is checked against an exact solution,
+a separately written solver, or a published value.
+
+Thirty-six study scripts produce the results, each with its output saved in `expected/`. A rerun that
+does not reproduce its saved output byte for byte is a problem to explain, not to accept.
+
+## What it is not
+
+- **Not validated against glioblastoma tissue.** Comparisons so far are with published measurements
+  in other tumours, and they are made without fitting.
+- **Not a patient model.** Nothing in it is specific to a person. Vessel geometries are regular
+  lattices with randomly drawn widths, not anyone's anatomy.
+- **Not complete physiology.** Red cells, platelets, vessel growth, immune response and time-dependent
+  chemistry are absent from most of the model. Each file says what it leaves out.
+- **Not a package for other people's code yet.** It is organized as a Julia project because that is
+  how Julia code is tested and loaded, but the goal is standalone software, not a library.
+
+## Where to go next
+
+| You want | Read |
+| --- | --- |
+| The equations, parameters and sources | `docs/models.md` |
+| How to install, test and run a study | `docs/usage.md` |
+| What has been checked, and what failed | `docs/verification.md` |
+| What it has been used for, and where it is aimed | `docs/applications.md` |
+| Which source file holds what | `refs/architecture.md` |
+| The conference submissions | `refs/submissions.md` |

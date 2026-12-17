@@ -1,6 +1,6 @@
 # The source: what each file holds and how the pieces connect
 
-24 files, about 6,500 lines of Julia, standard library only (LinearAlgebra, Statistics, Random).
+25 files, 6,477 lines of Julia, standard library only (LinearAlgebra, Statistics, Random).
 Nothing to install. Every file opens with a header in plain language saying what it models, what it
 leaves out, and where its equations come from.
 
