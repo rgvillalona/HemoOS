@@ -46,6 +46,17 @@ how to rerun each study script and compare its output with `expected/`.
 | `refs/` | Notes for each step, the conference records and sources |
 | `results/`, `figures/` | Written by the scripts; not kept in the repository |
 
+## Records and documentation
+
+| File | What it holds |
+| --- | --- |
+| `refs/submissions.md` | The three submissions at a glance: what was sent where, the dates ahead, what is built and what is owed |
+| `refs/architecture.md` | What each source file holds and how the pieces connect |
+| `refs/cmbe_record.md` | CMBE 2027: the abstract as submitted, its figures, its methods, the corrected numbers, and how each is reproduced |
+| `refs/aps_record.md` | APS 2027: the same for the networks side |
+| `refs/fedsm_notes.md` | FEDSM 2027: the abstract as submitted, the reviewed corrections for the full paper, and the build plan |
+| `refs/step2_notes.md` to `step7_notes.md`, `aps_notes.md` | The long research notes behind each step |
+
 ## Verification
 
 Every solver is checked against exact solutions, separately written solvers or published values
