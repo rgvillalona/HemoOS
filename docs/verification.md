@@ -32,14 +32,14 @@ pieces.
 
 | Solver | Checked against | Result |
 | --- | --- | --- |
-| Coagulation table (42 constants) | The published BioModels file, constant by constant | `43 of 43` agree within 1% |
+| Coagulation table (43 entries, 42 distinct constants; k25 serves two reactions) | The published BioModels file, entry by entry | `43 of 43` agree within 1% |
 | Stiff ODE solver | An exact solution, an order test, the Robertson benchmark | Order 5 confirmed |
 | Transport | An exact cosine-mode decay; an exact discrete mass budget; the advection speed of a band | 2%; 1e-10 relative; 5% |
-| Clotting switch | Lévêque's boundary-layer solution | Within 2.2% |
+| Transport, against theory | Lévêque's boundary-layer solution (the switch's amplification and clearance turned off) | Within 2.2% |
 | Oxygen field | Krogh's cylinder; a one-dimensional radial solver; a published calculation | Within 0.8% |
 | Network flow | A bridge of five unequal segments solved by hand; two tubes in series and in parallel; a honeycomb where every segment must carry the same shear | Agreement to 12 digits |
 | Network conservation | What flows into each junction leaves it, in all 16 draws | 9 digits |
-| Mesh independence | Half the mesh size must give the same shear rates | Confirmed (mesh matters only for oxygen) |
+| Network lattice spacing | Halving the honeycomb's segment length must give the same shear rates | Confirmed (the lattice spacing matters only for the oxygen, not the flow) |
 | Large-network solver | The direct solver on 360 random open-segment sets over six networks; a replica using sparse Cholesky | Identical clot sets, rounds and losses at every size up to 10⁶ segments |
 | 10⁶-segment solve | True relative residual, and flows against an exact solve | 9.7e-13; within 7.5e-10 of the largest flow |
 | Womersley impedance | Reference values and the same quantity summed in 256-bit arithmetic | Relative error below 1e-12, alpha 1e-4 to 60 |
@@ -57,8 +57,8 @@ figures** — not the reasoning that produced them.
   cascade, and rebuilt the rule from the saved table. Across all 864 rows of the results (9 tissue-factor
   lengths × 6 drive-and-order combinations × 16 draws): the share below threshold, the share lost, whether a
   way through survived and the number of rounds **matched in every row**, with the remaining flow agreeing
-  to 13 digits. It found no error that changed a reported result, but did find one false quantity and
-  several overstatements, which were corrected.
+  to 13 digits. It found no error **in the flow solver or the cascade** that changed a reported result,
+  but did find one false quantity and several overstatements, which were corrected.
 - **The tumour-scale step.** An independent recomputation with its own sparse-Cholesky flows and its
   own cascade reproduced every lost share and round count of all 15 networks at both drives, including
   the million-segment run (99.363871% lost in 130 rounds). It found no disagreement in any number.
@@ -69,7 +69,8 @@ whatever was changed after the review.
 
 ## Reproducibility
 
-- Every study script's output is saved in `expected/`. Reruns are compared byte for byte.
+- Eighteen of the 36 study scripts have their output saved in `expected/` — every script behind a
+  published number. Reruns are compared byte for byte.
 - **Checked on 13 December 2026**, after the pulsatile work was added: `cross_check.jl`,
   `rule_in_array.jl 140` and `rule_in_array.jl 240` reproduced their saved outputs **byte for byte**.
 - The same day, allowing one viscosity per segment was checked not to disturb anything: flows,
@@ -94,14 +95,17 @@ informative, not more.
 
 ## What failed
 
-- **The distance rule failed every tolerance set for it**, in two dimensions, in a slab and against
-  blood-borne oxygen (biases +6.55, +5.09 and −4.68 points). It is kept in the package as the thing the
-  better rule had to beat.
+- **The distance rule failed the composite criterion everywhere it was tested** — in two dimensions,
+  in a slab and against blood-borne oxygen (biases +6.55, +5.09 and −4.68 points). It missed on bias,
+  on the limits of agreement and on the share of cases within 5 points in every setting; it did meet
+  the overlap bar in some. It is kept in the package as the thing the better rule had to beat.
 - **The 20 µm grid missed one tolerance**: in the three-dimensional slab with rat-tumour oxygen values,
   at the top of its calibration range, bias −2.46 points against a limit of 2.
-- **The clotting model fails the no-flow experiments.** It switches on for patches of 7-8 µm, where the
-  published experiment found the threshold between 50 and 100 µm. No single value of the fitted
-  parameter fits both the flow and no-flow data, so the rule applies to flowing plasma only.
+- **The clotting model fails the no-flow experiments.** It switches on for patches of 7-8 µm, where
+  the published experiments found that patches of 165 µm and above clotted and 90 µm and below did
+  not — a threshold the notes place at about 128 µm, so the model is out by a factor of roughly 17.
+  No single value of the fitted parameter fits both the flow and the no-flow data, so the rule applies
+  to flowing plasma only.
 - **The one flow measurement the fit does not fix is missed by 28%**: the model's threshold patch at
   40 /s is 290 µm, where the experiment measured about 400.
 - **Some step 4 results were withdrawn before submission** because they used the clotting switch close
@@ -140,7 +144,8 @@ carcinomas, not glioma.
 - **Tolerances chosen after seeing results.** The APS work fixed its tolerances in advance and labels
   the ones it did not. Earlier work does not carry those labels.
 - **The pulsatile solver beyond its own mathematics.** Build 1 is verified; nothing in it has been
-  compared with a measurement. The benchmark and the MRI comparison are the next steps.
+  compared with a measurement. The published benchmark and the MRI comparison are items 7 and 8 of the
+  eight-step build plan, so they come last, not next.
 
 ## How to extend this record
 

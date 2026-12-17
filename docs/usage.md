@@ -42,45 +42,66 @@ check script. What it covers is listed in `docs/verification.md`.
 
 ## Using it from Julia
 
+This block was run as written; the printed values below are what it produced.
+
 ```julia
 using HemoOS
 
-# Does a clot start? The one-line rule: the threshold shear rate (1/s)
-# for a vessel exposing 350 um of tissue factor, in a 20 um channel.
-switch_shear(350e-6)
-
-# Flow through a honeycomb network, with the driving pressure chosen
-# so the mean wall shear rate over the segments is 77 1/s.
-hc  = honeycomb_network(8, 14; side = 200e-6).net
-dp  = pressure_for_mean_shear(hc, 77.0; viscosity = 3.5e-3)
-f   = network_flow(hc; dp = dp, viscosity = 3.5e-3)
-f.flow, f.shear, f.pressure      # per segment, per segment, per node
+# A network, and the flow through it. The driving pressure is chosen so the
+# mean wall shear rate over the segments is 77 1/s.
+hc = honeycomb_network(8, 14; side = 200e-6).net      # 167 segments
+dp = pressure_for_mean_shear(hc, 77.0; viscosity = 3.5e-3)   # 207.0 Pa
+f  = network_flow(hc; dp = dp, viscosity = 3.5e-3)
+f.flow, f.shear, f.pressure       # per segment, per segment, per node
 
 # Let the clots spread: apply the rule, recompute the flow, repeat.
-c = clot_cascade(hc, rule; L = 100e-6, dp = dp, viscosity = 3.5e-3)
-c.blocked, c.rounds              # which segments went, how many rounds it took
+# `threshold(L, d)` is the step 2 rule. The calibrated version is read from
+# results/step7_rule.csv with `rule_from_table`; this stand-in is the rule's
+# coefficient for a 20 um vessel, about 0.18 1/s per um of tissue factor.
+rule(L, d) = 0.18 * L * 1e6
+
+c = clot_cascade(hc, rule; L = 350e-6, dp = dp, viscosity = 3.5e-3)
+count(c.blocked), c.rounds        # 167 of 167, in 8 rounds
+
+# The same thing at a fixed total flow, clots taken one at a time:
+c2 = clot_cascade(hc, rule; L = 350e-6, dp = dp, viscosity = 3.5e-3,
+                  upstream_share = 1.0, order = :one_by_one)
+count(c2.blocked)                 # 50 of 167
 
 # One harmonic of a pulse through the same network (the FEDSM work).
 h = harmonic_flow(hc, 2pi * 1.2; compliance = 1e-13, inflow = 1e-12)
-h.pressure, h.power              # complex amplitudes; time-averaged power lost
+h.pressure, h.power               # complex amplitudes; time-averaged power lost
 ```
+
+The contrast in the middle is the APS result in miniature: under a fixed pressure difference the
+cascade takes the whole network, while at a fixed total flow it takes under a third of it. (These
+numbers use the simplified rule above, not the calibrated table, so they are an illustration, not
+the published figures.)
+
+To get the rule itself rather than a stand-in, `switch_shear(p, patch_len; H = 20e-6)` solves for the
+threshold shear rate, where `p` is a `SurfaceClotting()`. Note the default channel height is 200 µm,
+Shen's experimental geometry, so a microvessel needs `H` given explicitly.
 
 `docs/models.md` gives the full signatures, their units and what each returns. `src/HemoOS.jl` lists
 every exported name in one place.
 
 ## The study scripts
 
-Thirty-six scripts in `scripts/` produce the results. Each writes to `results/`, and most have a saved
-copy of their output in `expected/` to compare against. **A rerun should match its saved output; a
-difference is something to explain, not to accept.**
+Thirty-six scripts in `scripts/` produce the results. Most write to `results/` (eight only print, or
+write figures), and **18 of the 36 have a saved copy of their output in `expected/`** — every script
+behind a published number does. **A rerun should match its saved output; a difference is something to
+explain, not to accept.**
 
 ```
 julia --project=. scripts/step3.jl                 # run one
 diff results/step3_chain.txt expected/step3_chain.txt
 ```
 
-Run times below are from a four-core machine. Scripts marked `-t auto` use threads: run them as
-`julia -t auto --project=. scripts/<name>.jl`. Most have a `quick` mode that takes a few minutes.
+Run times below are from a four-core machine, and several differ from the figure in the script's own
+header; where they disagree the run guide's value is given here. Nine scripts use threads and should
+be run as `julia -t auto --project=. scripts/<name>.jl`: `step5`, `step6`, `step7`, and every
+`aps_*` script except `aps_scale` (which asks for a single core). Fourteen accept a `quick` argument
+that takes a few minutes, including all nine APS scripts.
 
 ### The clotting chemistry and the rule (steps 1 and 2)
 
@@ -105,7 +126,7 @@ Run times below are from a four-core machine. Scripts marked `-t auto` use threa
 | --- | --- | --- | --- |
 | `step3.jl` | The oxygen solver and its checks (Krogh, conservation) | ~1 min | — |
 | `necrosis_chain.jl` | From a clot decision to an oxygen map | 3-5 min | `expected/step3_chain.txt` |
-| `rule_in_array.jl [spacing]` | **The rule applied to a vessel array; the CMBE necrosis numbers.** Run with 140, 180, 220, 240 | 10-40 min each | `expected/step3_array*.txt` |
+| `rule_in_array.jl [spacing]` | **The rule applied to a vessel array; the CMBE necrosis numbers.** Run with 140, 180, 220, 240 | 10-25 min each | `expected/step3_array*.txt` |
 | `array_figure.jl` | The CMBE figure panel C | seconds | — |
 
 ### The fibrin gel (step 4)
@@ -134,9 +155,11 @@ Run times below are from a four-core machine. Scripts marked `-t auto` use threa
 | `step7.jl [quick\|rule]` | **Flow in a network and the first clot cascades** | ~20 min | `expected/step7.txt` |
 | `network_try.jl <args>` | One network run | seconds | — |
 
-### The APS study (about two and a half hours in all)
+### The APS study (about five hours in all)
 
-Every one needs `results/step7_rule.csv` first, which `step7.jl` writes (its `quick` mode will do).
+All but `aps_summary.jl` and `aps_figures.jl` need `results/step7_rule.csv` first, which `step7.jl`
+writes (its `quick` mode will do). Parts A to D are about two and a half hours; parts E and F
+(`aps_flowo2`, `aps_flowo2_budget`, `aps_slab3d`) add about another two and a half.
 
 | Script | What it does | Time | Compare with |
 | --- | --- | --- | --- |
@@ -154,13 +177,13 @@ Every one needs `results/step7_rule.csv` first, which `step7.jl` writes (its `qu
 
 The pulsatile solver (`src/pulsatile.jl`, the FEDSM work) exports seven functions and is covered by 43
 tests, but **has no study script and no section in the run guide yet**. It is used from Julia directly,
-as in the example above. That gap closes with the next build.
+as in the example above. No script is scheduled for it in the current build plan.
 
 ## If something goes wrong
 
 - **A test fails.** Paste the whole output. The suite names the section and the expression that failed.
 - **A script's output differs from `expected/`.** Timing lines are expected to differ; anything else is
-  a finding. The APS scripts say in their own output which lines are timings.
+  a finding. `RUN_ON_YOUR_MACHINE.md` says for each script which lines differ only in timings.
 - **Julia offers to install a package.** Say no and check `Project.toml` has not been edited.
 - **Windows "Bad Image" or a `.dll` error** when starting Julia: delete the compiled cache under
   `%USERPROFILE%\.julia\compiled\<version>` once, and add `--pkgimages=no` to every `julia` command.
@@ -169,9 +192,14 @@ as in the example above. That gap closes with the next build.
 
 Found while compiling this page, and worth fixing in `RUN_ON_YOUR_MACHINE.md`:
 
-- Its folder tree and "what the pieces are" table predate the APS and FEDSM work: `necrosis.jl`,
-  `vesselnet3d.jl`, `bignet.jl`, `oxygen3d.jl`, `o2transport.jl`, `stats.jl` and `pulsatile.jl` are
-  missing from the `src/` list, and the nine `aps_*.jl` scripts from the `scripts/` list.
-- The run time it gives for `step4.jl` (5 to 15 minutes) disagrees with that script's own header
-  (10 to 30 minutes).
-- The file counts it quotes were stale and have been corrected to 25 and 36.
+- **Its folder tree predates the APS and FEDSM work**: `necrosis.jl`, `vesselnet3d.jl`, `bignet.jl`,
+  `oxygen3d.jl`, `o2transport.jl`, `stats.jl` and `pulsatile.jl` are missing from its `src/` list, and
+  all nine `aps_*.jl` scripts from its `scripts/` list.
+- **Its "what the pieces are" table** is nearer complete: only `o2transport.jl`, `pulsatile.jl`,
+  `aps_flowo2.jl`, `aps_flowo2_budget.jl` and `aps_slab3d.jl` are missing from it.
+- **Six run times disagree with the scripts' own headers**: `step4` (guide 5-15 min, header 10-30),
+  `aps_net3d` (22 vs 5-10), `aps_scale` (41 min vs about an hour), `aps_necrosis` (41 min vs about an
+  hour), `aps_flowo2` (55 min vs about an hour), `aps_flowo2_budget` (16 vs about 30). The tables
+  above use the guide's figures.
+- **The test suite takes about 2.5 minutes**, not the 5 the guide quotes.
+- The file counts it quoted were stale and have been corrected to 25 and 36.

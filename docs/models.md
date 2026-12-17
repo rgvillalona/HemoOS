@@ -43,8 +43,9 @@ Thrombin is reported as Hockin et al. plot it: **`IIa + 1.2·mIIa`**.
    usually breaks one of them.
 2. **The published model.** `scripts/check_sbml.jl` compares every constant against the BioModels
    file `BIOMD0000000335`, and expects `agree (within 1%): 43 of 43`. The source file explicitly defers
-   authority to that comparison rather than claiming the transcription is right — which is the correct
-   posture for a hand-copied table of 42 constants.
+   authority to that comparison rather than claiming the transcription is right. That posture is more
+   necessary than it sounds: the file's header records that the table was written down **from the paper
+   as remembered**, not transcribed from the page. The SBML comparison is what makes it trustworthy.
 
 **Solver.** Three-stage Radau IIA (order 5), written in the package, with relative tolerance 1e-8 and
 absolute 1e-18 by default.
@@ -95,9 +96,14 @@ shear rate, off and on. Below a critical shear the off state disappears and clea
 a fold. A patch already on stays on up to a higher washout shear, so the model has hysteresis. With
 `n = 1` there is one steady state and no jump.
 
-**Is the wall-anchoring doing the work?** `reduced.jl` exists to answer that: the same switch
-dissolved in the plasma instead of anchored to the wall. The notes record the comparison. Anchoring is
-an assumption of this model, not a requirement for a threshold.
+**Is the wall-anchoring doing the work?** `reduced.jl` is the *earlier* step 2 model, kept for
+comparison: a bistable cubic (Nagumo-type) reaction dissolved in the flowing plasma rather than
+anchored to the wall. It is **not a controlled test of anchoring**, and the notes are explicit about
+why: it differs in more than where the feedback sits — no antithrombin term, a patch source two to
+four times larger, and a switch level of 25 nM against `K = 2` nM. Differences between the two models
+therefore cannot be put down to anchoring alone. What the comparison does support is weaker and still
+useful: a threshold and bistability do not *require* feedback anchored to the surface. Anchoring
+remains an assumption of this model.
 
 **Entry points.** `switch_shear(p, patch_len)` — the critical shear rate by geometric bisection, and
 **the rule itself**; `static_switch_length(p)` — the shortest patch that switches on with no flow;
@@ -122,8 +128,8 @@ fibrin is carried and diffuses, and where it reaches the gel point next to a wal
 gel it becomes gel. Gel narrows the channel, the flow is recomputed, and the run reports when gel
 first forms, when the gap is too narrow for a red cell, and when flow stops.
 
-This matters because every other part of HemoOS **assumes clotting onset means blockage**. This file is
-the test of that assumption, and it does not fully support it.
+This matters because the array and network work **assumes clotting onset means blockage**. This file
+is the test of that assumption, and it does not fully support it.
 
 **Equations.** Three fields (thrombin nM, fibrinogen µM, fibrin µM) advected and diffusing, coupled by
 
@@ -145,11 +151,13 @@ so the discrete flow field is divergence-free in every cell.
 | `F0` | 8.8 | µM | Plasma fibrinogen (3 g/L at 340 kDa), from a textbook range of 2-4 g/L | ASSUMED |
 | `kcat` | 84.0 | 1/s | Higgins, Lewis & Shafer 1983 (PMID 6409903), 84 ± 4 | CITED |
 | `Km` | 7.2 | µM | Same source, 7.2 ± 0.9 | CITED |
-| `theta` | 0.2 | — | The gel point: Weisel & Litvinov 2013 give 15-20% of fibrinogen incorporated; 20% chosen | CITED (a point inside a range) |
+| `theta` | 0.2 | — | The gel point: Weisel & Litvinov 2013 give 15-20% of fibrinogen incorporated; 20% chosen | CITED (the top of the quoted range) |
 | `D_F`, `D_P` | 2.47e-11, 1.50e-11 | m²/s | Fibrinogen and pre-gel fibrin diffusivities, from the same preprint table as `D` above | CITED |
 
-**What it found, and what was withdrawn.** The gel closes between **27% and 68%** of the vessels in
-which clotting starts, and from none to all under plausible changes to its inputs. The notes also
+**What it found, and what was withdrawn.** With 350 µm of tissue factor and 250 µm of vessel beyond
+the patch, the gel closes between **27% and 68%** of the vessels in which clotting starts — and the
+range is strongly condition-dependent: 27-50% at 50 µm of vessel beyond the patch, 45-100% at 1000 µm.
+Under plausible changes to its inputs the answer runs from none to all. The notes also
 record that results which used the step 2 switch close to its threshold **turned out to depend on the
 grid and were withdrawn** before submission.
 
@@ -220,8 +228,9 @@ about half the vessels there carried no flow), `tf_length` (the input the clotti
 The notes state the consequence plainly: *the default 60 mmHg is two to five times what was measured
 next to flowing tumour vessels.* This is why every oxygen result is reported for both sets.
 
-**Entry points.** `oxygen_field(p, slice, vessels; tol)` returns the field and the tissue state;
-`tissue_state`, `krogh_profile`, `krogh_supply_radius`, `radial_profile`, `hex_vessels`,
+**Entry points.** `oxygen_field(p, slice, vessels; tol)` returns the oxygen field with its
+convergence record and a supply-and-demand budget; `tissue_state` is the separate function that turns
+a field into the hypoxic and necrotic masks and their areas. Also `krogh_profile`, `krogh_supply_radius`, `radial_profile`, `hex_vessels`,
 `coagulation_starts`, `apply_clot_rule`.
 
 **Left out.** Time (it is a steady state), oxygen carried by the blood (added separately in
@@ -235,13 +244,20 @@ next to flowing tumour vessels.* This is why every oxygen result is reported for
 than a fine grid can handle. Each has **one parameter, calibrated on a single vessel**:
 
 - **The distance rule.** Tissue is anoxic beyond a fixed distance from the nearest perfused vessel.
-  The distance comes from `calibrate_reach`, a one-dimensional radial solve.
+  `calibrate_reach` sets that distance by running the **full two-dimensional solver** around a single
+  vessel and measuring how far its oxygenated area reaches (about 145 µm with the default values,
+  about 88 µm with the measured tumour set).
 - **The coarse grid.** The same diffusion-consumption equations on cells of 20 µm instead of 2-4 µm,
-  with the vessel's effective wall value adjusted by `calibrate_coarse` so one vessel on the coarse
-  grid supplies the same tissue as on the fine one.
+  with the vessel's effective wall value adjusted by `calibrate_coarse` (about 61.4 mmHg where the
+  true wall is 60). Its default target is the **one-dimensional radial solver's** oxygenated area,
+  which is the setting the APS runs used; `from = :fine` matches the full solver instead.
 
-`oxygen3d.jl` is the coarse grid in three dimensions, with `segment_cells` marking the cells a
-cylindrical segment passes through.
+Neither number is a **FITTED** parameter in the sense of the table at the top of this page: each is
+set against another model in the package, not against a measurement.
+
+`oxygen3d.jl` is the coarse grid in three dimensions, with `segment_cells` marking the **line of cells
+a segment's axis passes through**, sampled every quarter cell — so an oblique segment can clip the
+corner of a cell between samples and miss it.
 
 **Why both exist.** They were built to be tested, not trusted: see `docs/verification.md`. The
 distance rule failed every tolerance set in advance; the coarse grid passed all but one.
@@ -266,9 +282,11 @@ cut by clots cannot keep supplying 60 mmHg at every wall.
 **Entry points.** `BloodO2`, `o2_saturation`, `o2_content`, `o2_pressure`, `oxygen_field_walls`,
 `blood_oxygen`, `flow_oxygen`.
 
-**What the APS study found with it.** At the networks' own perfusion (3.1 mL/100 mL/min) blood-borne
-oxygen **added 13.1 and 11.1 percentage points** of anoxic tissue over fixed walls; at the perfusion
-measured in viable glioma by PET (36.3 mL/100 mL/min) it added only 2.1 and 1.7. The assumed inflow
+**What the APS study found with it.** **After the clot cascade**, at the networks' own perfusion
+(3.1 mL/100 mL/min), blood-borne oxygen **added 13.1 and 11.1 percentage points** of anoxic tissue
+over fixed walls (tissue factor 100 µm at fixed pressure, and 150 µm at fixed flow). With every
+segment open the excess is only 2.1 points, and at the perfusion measured in viable glioma by PET
+(36.3 mL/100 mL/min, the clots kept) it falls to 2.1 and 1.7. The assumed inflow
 is 60 mmHg; at a haematocrit of 0.20, the median measured in rat tumour microvessels, half the tissue
 is anoxic with every segment open.
 
@@ -278,8 +296,9 @@ is anoxic with every segment open.
 
 **What they compute.** `cells.jl` puts cells on the oxygen map: they live, divide, move and die
 according to the oxygen they sit in, and their consumption feeds back into the field. `loop.jl`
-closes the circle of the whole project: low oxygen raises tissue factor, which lowers the clotting
-threshold, which clots more vessels, which lowers the oxygen further.
+closes the circle of the whole project: low oxygen raises tissue factor, which **raises the
+threshold shear rate** at which clotting starts, so more vessels fall below it and clot, which lowers
+the oxygen further.
 
 **Entry points.** `CellModel`, `CellGrid`, `TissueCells`, `cell_grid`, `tissue_cells`,
 `oxygen_with_cells!`, `step_cells!`, `advance!`, `cell_summary`, `fisher_speed`; `rule_from_table`,
@@ -306,7 +325,8 @@ at every inner node        the flows add up to zero
 
 Inlets are held at the driving pressure, outlets at zero, and the inner-node pressures follow from one
 linear system. The matrix is the weighted graph Laplacian, symmetric and positive definite, solved by
-a dense Cholesky factorisation; rows are scaled by the largest conductance. Nodes that no open path
+a dense Cholesky factorisation; every conductance is divided by the largest one before assembly, so
+the whole system is scaled to order one. Nodes that no open path
 joins to a boundary keep `NaN`.
 
 `bignet.jl` solves the same equations by preconditioned conjugate gradients, storing only the
@@ -424,7 +444,7 @@ Because the package takes no outside dependency, the methods it needs are writte
 | Bessel functions | `pulsatile.jl` | `J0` and `J1` by power series, and `J1/J0` by a backward continued fraction |
 | Statistics | `stats.jl` | Quantiles, bootstrap and paired bootstrap intervals, sign-flip tests, Wilson intervals, Holm adjustment |
 | Figures | `svg.jl`, `svgfield.jl` | Line plots and field maps written directly as SVG |
-| Number formatting | `fmt.jl` | Fixed, scientific and general formats against Base, in place of Printf |
+| Number formatting | `fmt.jl` | Fixed, scientific and general formats with Base only, in place of Printf; checked against hand-written expected strings |
 
 ---
 
@@ -432,21 +452,35 @@ Because the package takes no outside dependency, the methods it needs are writte
 
 The single most important line in this document:
 
-> **One parameter in HemoOS is fitted.** `J_tf = 5.434e-7` nM·m/s in `src/surface.jl`, chosen so that a
-> 200 µm tissue-factor patch switches at 28 /s. Everything else is cited, derived or assumed, and the
-> assumed ones are swept.
+> **One parameter in HemoOS is fitted to experimental data.** `J_tf = 5.434e-7` nM·m/s in
+> `src/surface.jl`, chosen so that a 200 µm tissue-factor patch switches at 28 /s.
+
+Two further constants are **calibrated, but against other models in this package rather than against
+data**: the distance rule's reach (about 145 µm) and the coarse grid's effective wall pressure (about
+61.4 mmHg), both set on a single vessel. They are not fitted in the sense above, and they are not
+cited, derived or assumed either; they are consequences of the reference model.
+
+One caveat on the fitted number itself: only the combination `J_tf · J_amp / K²` is pinned by the
+switch shear rate, so `J_tf`'s value depends on the chosen `J_amp` and `K`. It is one fitted
+parameter, but it rests on two assumed ones.
 
 **Cited from measurements**: the oxygen diffusivity and solubility (Grote 1977); the consumption
 threshold, vessel oxygen, hypoxia and anoxia levels (Martínez-González 2012, that model's own
-choices); the wall shear rate of 77 /s and the vessel diameters (Fisher 2016, human melanoma); the
-measured tumour oxygen set, 26 mmHg and 10.7 mmHg/s (Dewhirst 1992, 1994); the share of thrombosed
+choices); the wall shear rate of 77 /s (Fisher 2016, human melanoma); the range of vessel spacings,
+140-300 µm (Martínez-González 2012); the measured tumour oxygen set, 26 mmHg and 10.7 mmHg/s
+(Dewhirst 1992, 1994); the share of thrombosed
 vessels in resected glioblastoma (Prayson 2009); the rate constants of the coagulation network
 (Hockin 2002, checked against the published BioModels file).
 
-**Assumed, and therefore swept**: the cell density behind the consumption rate; the vessel radius; the
-spread of shear rates (a log-normal with coefficient of variation 0.7); vessel spacing; the length of
-exposed tissue factor, which is the main axis of every study; the blood inflow oxygen; blood density
-and viscosity in the pulsatile solver, which carry no stated source.
+**Assumed, and swept**: the cell density behind the consumption rate; the vessel radius (10 µm, which
+matches neither of the two values Fisher measured); the spread of shear rates (a log-normal with
+coefficient of variation 0.7); the length of exposed tissue factor, which is the main axis of every
+study; the blood inflow oxygen; and the switch's shape, `J_amp`, `K` and `n`, which the source calls
+phenomenological.
+
+**Assumed and not yet swept**: blood density and viscosity in the pulsatile solver. They carry no
+stated source, and because no study script uses that solver yet, nothing has tested what they change.
+They need a citation before the FEDSM paper.
 
 **A note on what that means.** A result that depends on an assumed parameter is not a prediction. It
 is a statement of the form "if this quantity has that value, then …", and the honest way to report it

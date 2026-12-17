@@ -1,7 +1,8 @@
 # Applications
 
-Two parts, deliberately kept apart. **Part 1 is work that exists**: it has been run, checked and
-submitted. **Part 2 is where the project is aimed**: none of it is built, and nothing in it should be
+Two parts, deliberately kept apart. **Part 1 is work that has been submitted**: the first two studies
+were run and checked before submission; the third is an abstract describing planned work, whose
+results do not exist yet, and its own section says so. **Part 2 is where the project is aimed**: none of it is built, and nothing in it should be
 quoted as a capability.
 
 ---
@@ -39,8 +40,8 @@ treated as blocked, and the tissue oxygen computed.
 
 **The honest part.** The necrosis numbers in the abstract rest on 16 random draws; with 160 draws the
 4% at the closest spacing becomes 1.4%. With oxygen values measured in a rat tumour instead of the
-model's defaults, the same numbers become 35% and 76%, and a third of the tissue is necrotic with no
-clot at all. The model also fails the no-flow experiments outright. All of this is written down in
+model's defaults, the same numbers become 35% at the closest spacing and 76% at the widest — and at
+the two widest spacings, 37% and 50% of the tissue is necrotic with no clot at all. The model also fails the no-flow experiments outright. All of this is written down in
 the methods document and in `refs/cmbe_record.md`.
 
 ## 1.2 Clots spread, and counting vessels one at a time misses it (APS 2027)
@@ -58,7 +59,8 @@ fast rules intended for use at scale.
 **What came out.**
 - With 100 micrometres of tissue factor, 600 networks lost **22.6% of their vessels at a fixed flow and
   44.4% at a fixed pressure, against 12.3% counted one at a time.** The paired excess was 10.4 and 32.2
-  percentage points. Most of the extra loss is vessels left with no flow rather than extra clots.
+  percentage points. At a fixed flow most of that excess is vessels left with no flow rather than
+  extra clots (7.4 points of the 10.4); at a fixed pressure the two causes are nearer even.
 - At the tissue-factor length that reproduces the share of thrombosed vessels reported in resected
   glioblastomas, the network loses **1.6 to 1.9 times** as many vessels as the one-at-a-time count.
 - Dimension made no detectable difference; the **number of vessels meeting at a junction did**, cutting
