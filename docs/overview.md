@@ -13,9 +13,9 @@ In both cases the quantities that matter — the shear rate inside a 20-micromet
 10 micrometres from its wall, the pressure pulse in a capillary — cannot be measured in a person.
 
 Models can compute them. The difficulty is that the honest ones are slow. Simulating the chemistry of
-clotting in a single vessel takes seconds; a tumour has millions of vessels. So models of growing
-tumours leave the clotting out, and models of the brain's circulation stop at the arteries, well short
-of the capillaries.
+clotting in a single vessel takes seconds; a tumour has millions of vessels. So tumour models that do
+represent vessel occlusion do it without coagulation chemistry, and models of the brain's circulation
+stop at the arteries, well short of the capillaries.
 
 ## What HemoOS does about it
 
@@ -27,7 +27,8 @@ That pattern has been applied three times so far.
 
 - **One vessel.** Solve the coagulation chemistry under flow, and extract a one-line rule: clotting
   starts when the wall shear rate falls below about 0.14 times the length of wall exposing tissue
-  factor. The chemistry takes seconds per vessel; the rule checks a million vessels in milliseconds.
+  factor — 0.18 in a 20 µm microvessel, which is the geometry the rest of the work uses. The
+  chemistry takes seconds per vessel; the rule checks a million vessels in milliseconds.
 - **A network.** Put that rule in a network where the blood reroutes when a vessel closes. Clots
   spread, because a clot lowers the shear rate in the vessels that shared its flow, which pushes them
   past the same threshold. Counting vessels one at a time, as a fast model would, underestimates the
@@ -51,17 +52,20 @@ That pattern has been applied three times so far.
 
 ## How it is built
 
-Julia 1.10 or newer, **standard library only** — LinearAlgebra, Statistics and Random. Nothing to
+Julia 1.10 or newer, **standard library only** — and in practice only LinearAlgebra. Nothing to
 install, no package that can break the build later, and every numerical method in the package is one
 that can be read and checked: the stiff solver, the conjugate-gradient solver, the Bessel functions,
-the statistics and even the figure drawing are written here.
+the statistics and even the figure drawing are written here. Even the random numbers come from a
+small generator written in the package, so that every confidence interval reproduces exactly on any
+machine and any version of Julia.
 
 About 6,500 lines across 25 source files, with 724 tests in one suite that runs in about two and a
 half minutes. The tests are not only "does it run": each solver is checked against an exact solution,
 a separately written solver, or a published value.
 
-Thirty-six study scripts produce the results, each with its output saved in `expected/`. A rerun that
-does not reproduce its saved output byte for byte is a problem to explain, not to accept.
+Thirty-six study scripts produce the results, and half of them have their output saved in
+`expected/` — every script behind a published number does. A rerun that does not reproduce its saved
+output byte for byte is a problem to explain, not to accept.
 
 ## What it is not
 
