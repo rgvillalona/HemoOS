@@ -1,0 +1,3 @@
+# The saved outputs are compared with what a fresh run writes, line for line (test/regress.jl).
+# Never translate their line endings on checkout: a Windows clone must get the same bytes as this one.
+expected/** -text

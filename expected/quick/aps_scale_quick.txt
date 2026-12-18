@@ -1,0 +1,37 @@
+HemoOS, APS part C: the twin's calculation at the scale of a tumour
+
+oxygen reach of one vessel (radius 10 um), from its axis to where the tissue falls below 0.7 mmHg: default parameters (60.0 mmHg, 7.0 mmHg/s) 144.6 um; measured in tumours (26 mmHg, 10.7 mmHg/s) 87.9 um
+
+    (clots together at both drives; 'after' columns: after the fixed-pressure cascade / after the fixed-flow cascade)
+    n x n x n   segments   draw   build s  flow s (iterations)  cascade s (rounds)  fixed-flow cascade s  January s   lost %: fixed pressure / fixed flow / January   way through   anoxic % default: all open / after (pressure / flow) / January   measured: all open / after (pressure / flow) / January   anoxic map s
+    12^3        1332       1      0.0      0.0 (200)             1.12 (9)            0.03 (5)              0.01        38.9 / 31.2 / 10.9                 yes           0.0 / 0.8 / 0.2 / 0.0                                      9.4 / 23.8 / 19.4 / 9.8                              0.05
+    12^3        1332       2      0.0      0.0 (180)             0.01 (6)            0.0 (5)               0.0         41.7 / 30.3 / 11.2                 yes           0.0 / 1.7 / 0.1 / 0.0                                      9.3 / 25.0 / 15.8 / 9.8                              0.01
+    12^3        1332       3      0.0      0.0 (186)             0.03 (11)           0.0 (5)               0.0         57.1 / 31.9 / 12.4                 yes           0.0 / 10.2 / 0.4 / 0.0                                     9.5 / 43.0 / 20.5 / 10.0                             0.01
+    20^3        6100       1      0.0      0.01 (282)            0.06 (11)           0.15 (8)              0.01        50.3 / 30.4 / 11.9                 yes           0.0 / 6.8 / 0.8 / 0.0                                      9.4 / 35.1 / 20.0 / 9.9                              0.01
+    20^3        6100       2      0.0      0.01 (269)            0.05 (10)           0.14 (8)              0.01        48.9 / 31.5 / 12.1                 yes           0.0 / 6.5 / 1.1 / 0.0                                      9.3 / 36.8 / 21.5 / 9.8                              0.01
+    20^3        6100       3      0.0      0.01 (289)            0.1 (19)            0.04 (8)              0.01        54.4 / 32.1 / 12.4                 yes           0.0 / 11.2 / 1.1 / 0.0                                     9.5 / 38.6 / 21.0 / 10.0                             0.01
+    30^3        20475      1      0.01     0.03 (403)            0.41 (13)           0.24 (7)              0.11        48.1 / 30.1 / 11.9                 yes           0.0 / 7.3 / 0.7 / 0.0                                      9.3 / 35.7 / 20.2 / 9.8                              0.02
+    30^3        20475      2      0.01     0.02 (381)            0.7 (34)            0.27 (8)              0.06        61.9 / 30.5 / 11.7                 yes           0.0 / 17.2 / 1.0 / 0.0                                     9.6 / 48.9 / 21.4 / 10.0                             0.02
+    40^3        48400      1      0.01     0.1 (496)             2.04 (19)           0.95 (9)              0.22        55.0 / 30.3 / 12.3                 yes           0.0 / 12.6 / 0.8 / 0.0                                     9.3 / 42.5 / 20.3 / 9.8                              0.03
+    (anoxic shares from 50000 random points in the scored box of each network; standard error at most 0.22 points; the January column lets every segment below its threshold at first clot and keeps all others supplying)
+
+largest imbalance at an inner node, as a share of the largest segment flow: 5.341159085616287e-10 (conjugate gradients to a relative residual of 1e-12)
+PASS  the flow solver conserves blood at every inner node in every network (imbalance below 1e-6 of the largest segment flow)
+PASS  with a fixed total flow the cascade still loses more segments than the January count in every network
+PASS  in every network the cascade loses more segments than the January count
+cost against size (segments N, sizes from 5,000 up): one flow solve ~ N^1.41, the cascade ~ N^1.65 (rounds ~ N^0.19), the anoxic share from 50000 points ~ N^0.45
+  extrapolated (not run): a cascade on 10 million segments ~ 222.7 min on one thread
+  extrapolated (not run): a cascade on 100 million segments ~ 9909.5 min on one thread
+
+the largest network: 48400 segments, a cube 4.0 mm on a side (75.6 mm of vessel per mm^3)
+  the twin's three stages (one flow solve, one cascade with clots together, one anoxic map by distance) on one thread: at fixed pressure 2.2 s (0.1 + 2.0 + 0.03), at fixed flow 1.1 s (0.1 + 0.9 + 0.03)
+
+The anoxic tissue by the coarse grid in three dimensions (cubic cells of 20.0 um, every perfused segment the line of cells it crosses, held at an effective pressure set on one straight vessel; the form that agreed with the full model in scripts/aps_necrosis.jl), first draw:
+  effective pressure: 61.47 mmHg (default), 26.82 mmHg (measured): the ring of cells nearest one straight vessel's oxygenated cross-section (161 cells against 164.32; 61 against 60.63); the same ring up to 64.32 and 29.91 mmHg (the smallest network is also run there)
+  12^3 (1332 segments, 252000 cells): default: all open 0.0%, after the cascade at fixed pressure 0.0% and at fixed flow 0.0%, January 0.0% (1.1 s per map); measured: all open 0.0%, after the cascade at fixed pressure 14.2% and at fixed flow 8.3%, January 0.0% (1.0 s per map); default at the top of its ring (64.32 mmHg): all open 0.0%, after the cascade at fixed pressure 0.0% and at fixed flow 0.0%, January 0.0%; measured at the top of its ring (29.91 mmHg): all open 0.0%, after the cascade at fixed pressure 11.6% and at fixed flow 6.3%, January 0.0%
+      (the distance rule on the same draw, all open / after at fixed pressure / after at fixed flow / January: default 0.0 / 0.8 / 0.2 / 0.0%, measured 9.4 / 23.8 / 19.4 / 9.8%)
+  20^3 (6100 segments, 1122110 cells): default: all open 0.0%, after the cascade at fixed pressure 2.9% and at fixed flow 0.0%, January 0.0% (8.3 s per map); measured: all open 0.0%, after the cascade at fixed pressure 27.8% and at fixed flow 9.3%, January 0.0% (7.7 s per map)
+      (the distance rule on the same draw, all open / after at fixed pressure / after at fixed flow / January: default 0.0 / 6.8 / 0.8 / 0.0%, measured 9.4 / 35.1 / 20.0 / 9.9%)
+PASS  on the coarse grid too, the tissue left without oxygen after the cascade (either drive) is never less than the January count's, and with the measured oxygen parameters it is more in every network computed
+
+4 of 4 checks passed
