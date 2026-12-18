@@ -1,0 +1,18 @@
+HemoOS Step 1: Hockin-Mann clotting core (thrombin = IIa + 1.2 mIIa)
+Rate constants: checked against BIOMD0000000335 by scripts/check_sbml.jl (43 of 43 entries agree within 1%); re-run that check after any change to src/hockin_mann.jl.
+
+TF titration
+condition            |  t(2nM) s |  t(10nM) s |  peak nM | t_peak s | IIa peak nM | mIIa peak nM | II consumed nM |  steps
+TF 1 pM              |    1143.0 |          - |      2.4 |     1200 |         0.0 |          2.0 |           17.4 |   1205
+TF 5 pM              |     199.0 |      372.0 |    395.2 |      699 |       120.7 |        277.2 |         1400.0 |   1205
+TF 10 pM             |     114.0 |      204.0 |    467.7 |      474 |       167.5 |        319.9 |         1400.0 |   1206
+TF 25 pM             |      70.0 |      105.0 |    574.0 |      295 |       247.4 |        379.4 |         1400.0 |   1207
+
+Inhibitor removal at TF 5 pM
+condition            |  t(2nM) s |  t(10nM) s |  peak nM | t_peak s | IIa peak nM | mIIa peak nM | II consumed nM |  steps
+plasma               |     199.0 |      372.0 |    395.2 |      699 |       120.7 |        277.2 |         1400.0 |   1205
+no TFPI              |      89.0 |      121.0 |    634.0 |      282 |       301.7 |        410.5 |         1400.0 |   1205
+no ATIII             |     119.0 |      180.0 |   1461.9 |      554 |      1400.0 |        764.5 |         1400.0 |   1205
+no TFPI, no ATIII    |      78.0 |      102.0 |   1461.8 |      279 |      1400.0 |        764.4 |         1400.0 |   1205
+
+conserved-moiety drift (should be ~1e-15): worst = 3.84e-15

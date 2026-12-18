@@ -1,0 +1,16 @@
+HemoOS Step 2: tissue-factor patch under flow (model: src/surface.jl)
+parameters: J_tf = 5.434e-7, J_amp = 0.0001 nM*m/s, K = 2.0 nM, n = 2.0, antithrombin rate = 0.02414 1/s (k41*[ATIII] from Step 1), D = 6.47e-11 m^2/s
+a patch is ON (initiated) when the thrombin at the wall reaches K = 2.0 nM, starting from clean plasma
+
+Shen et al. 2008, 200 um patch (grade A; inside the calibration bracket, so built in):
+PASS  on at 5 s^-1           (wall thrombin 30.82 nM)
+PASS  off at 40 s^-1         (wall thrombin 0.145 nM)
+Shen et al. 2008, at 40 s^-1 a patch of about 400 um is at threshold (grade B; built in by the calibration):
+PASS  400 um patch on at 40 s^-1 (wall thrombin 19.92 nM)
+Within the model (cooperativity n = 2 assumed), the threshold is a switch, not a gradual decline:
+PASS  on at 25 s^-1, off at 32 s^-1, wall thrombin drops x92
+PASS  hysteresis: a patch already on stays on at 40 s^-1 (15.67 nM)
+Shear rate sets the threshold, not flow rate (Shen 2008's main finding; this check is partly built in):
+PASS  same flow rate, two vessels: 200 um tall at 10 s^-1 on, 100 um tall at 40 s^-1 off
+
+6 of 6 checks passed

@@ -1,0 +1,40 @@
+HemoOS Step 5: cells on the oxygen map (model: src/cells.jl)
+cell model of Martinez-Gonzalez et al. (2012): cells switch to a low-oxygen state below 7.0 mmHg in about 1.0 h and back in 96.0 h;
+  in that state they use 0.2 of the oxygen, move 10.0 times faster and grow in 48.0 h instead of 24.0 h; below 0.7 mmHg they die with a mean time of 48.0 h
+
+Part 1. The solver on its own
+PASS  with every cell present the oxygen field is the Step 3 field, digit for digit (largest difference 0.0 mmHg)
+  living cells out to 70.0 um around a vessel, dead beyond: the formula gives 45.77 mmHg at the edge of the living cells;
+    the dead shell holds 45.92 to 45.92 mmHg; largest difference from the formula among the living cells 0.32% of the vessel pressure
+PASS  dead tissue uses no oxygen: flat pressure in the dead shell, Krogh's formula inside it (within 2%)
+  movement alone for 20.0 h: share of the cells lost or gained below 1e-12; growth of the variance over 2 D t = 1.0
+PASS  movement keeps every cell (to 1e-10) and spreads at the stated rate (within 1%)
+  tissue with no oxygen at all: dead after 3 days 0.77212, exact 0.77212; half of the cells are dead after 34.3 h (exact 34.3 h)
+PASS  death without oxygen follows the exact curve (within 2e-4), and half the cells are dead at the exact time (within 0.1 h)
+  a front of well-supplied cells moves at 13.66 um/day between days 6 and 14 and at 14.56 um/day between days 14 and 30;
+    Fisher's speed 2 sqrt(D/tau) is 15.1 um/day and is reached slowly from below: the long-time law for such a front gives 13.9 and 14.56 um/day for those days
+    on a grid twice as fine (1 um instead of 2 um) the front moves at 13.64 and 14.53 um/day (Fisher's speed for cells in the low-oxygen state is 33.77 um/day)
+PASS  the front stays below Fisher's speed, within 3% of the long-time law, and a finer grid changes it by less than 1%
+
+Part 2. The line between two vessels of Martinez-Gonzalez et al. (2012)
+  cells fill the half of the line next to one vessel; that vessel is blocked at time 0, or stays open
+  vessels 300.0 um apart: the far vessel is reached (cell density 0.45 next to it) after 8.92 days with the block and 11.92 days without;
+    mostly-dead core after 16 days 0.0 um (62.0 um if low-oxygen cells keep the full oxygen use); at time 0, 11.3% of the line is below 0.7 mmHg
+  vessels 400.0 um apart: the far vessel is reached (cell density 0.45 next to it) after 9.88 days with the block and 15.38 days without;
+    mostly-dead core after 16 days 22.0 um (164.0 um if low-oxygen cells keep the full oxygen use); at time 0, 26.0% of the line is below 0.7 mmHg
+  the paper reports 8 days with the block and 13.5 days without (300 um), and dead cores of about 30 um (300 um) and 60 um (400 um);
+    its 400 um case starts with a few cells already at the far vessel, which is not done here
+PASS  with a blocked vessel the far vessel is reached sooner than without, at both distances
+PASS  300 um apart: within 2 days of the paper's 8 and 13.5 days
+  the same blocked line (300 um) with the tissue's oxygen use scaled (the paper's own oxygen supply cannot be recovered from its text):
+    oxygen use x 1.0: mostly-dead core 0.0 um, far vessel reached after 8.92 days
+    oxygen use x 2.0: mostly-dead core 30.0 um, far vessel reached after 7.46 days
+    oxygen use x 4.0: mostly-dead core 102.0 um, far vessel reached after 6.62 days
+    oxygen use x 8.0: mostly-dead core 154.0 um, far vessel reached after 6.21 days
+PASS  more oxygen use never shrinks the dead core
+  with twice the oxygen use: dead cores 30.0 um (300 um apart) and 128.0 um (400 um apart), against the paper's about 30 and 60 um;
+    300 um apart the far vessel is reached after 7.46 days with the block and 11.67 days without (paper: 8 and 13.5)
+  on that line, halving the time step moves the arrival time from 7.46 to 7.46 days and the dead material from 37.715 to 37.711 um; an oxygen tolerance 100 times tighter gives 7.46 days and 37.703 um
+PASS  halving the time step or tightening the oxygen tolerance changes the arrival time by less than 2% and the dead material by less than 0.5%
+
+9 of 9 checks passed

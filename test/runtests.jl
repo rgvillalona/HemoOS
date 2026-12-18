@@ -2032,8 +2032,654 @@ let um = 1e-6
 end
 
 # ---------------------------------------------------------------------------------
+# Regression: do the published numbers still stand? test/regress.jl holds the comparison and the
+# runner, test/published.jl the numbers and where each one is printed, test/regress_table.jl what
+# to run. The sections below are the part of that check that takes seconds. The scripts
+# themselves are run again by  julia --project=. test/regress.jl run quick  (minutes) and
+# julia --project=. test/regress.jl run record  (hours).
+const UNIT_TESTS = PASSED[] + FAILED[]            # everything above
+include(joinpath(@__DIR__, "regress.jl"))
+
+section("regression: reading the numbers in a line of text")
+let toks = s -> [m.match for m in eachmatch(Regress.NUMBER, s)]
+    @t toks("paired 10.4 points [9.8, 11.0]; higher in 551 of 600") == ["10.4", "9.8", "11.0", "551", "600"]
+    @t toks("CI 9.8-11.0 and 2-D and 8-by-14") == ["9.8", "11.0", "2", "8", "14"]            # a dash after a digit or in a word is text
+    @t toks("bias -2.46 against (-1.2, 0.6) x=-3 p < 1e-12 and 9.705e-13") == ["-2.46", "-1.2", "0.6", "-3", "1e-12", "9.705e-13"]
+    @t toks("1,001,275 segments, 167 more") == ["1,001,275", "167"]                         # thousands commas
+    @t toks("a list 1, 2, 3 and 12,34") == ["1", "2", "3", "12", "34"]                      # a comma is part of a number only before three digits
+    @t toks("no numbers here") == String[]
+    @t Regress.number_value("1,001,275") == 1001275.0
+    @t Regress.number_value("-2.46") == -2.46 && Regress.number_value("9.705e-13") == 9.705e-13
+    @t Regress.last_place("12.3") == 0.1 && Regress.last_place("600") == 1.0 && Regress.last_place("1,001,275") == 1.0
+    @t isapprox(Regress.last_place("9.7e-13"), 1e-14; rtol = 1e-12) && Regress.last_place("-0.05") == 0.01
+    @t Regress.skeleton("x = 12.3 after 5 rounds") == ("x = # after # rounds", ["12.3", "5"])
+end
+
+section("regression: a number in a file against the number as published")
+@t Regress.rounds_to("3.7", "4") && Regress.rounds_to("39.7", "40") && Regress.rounds_to("99.363871", "99.4")
+@t Regress.rounds_to("14.6", "15") && Regress.rounds_to("-2.46", "-2.5") && Regress.rounds_to("1001275", "1,001,275")
+@t Regress.rounds_to("6.55", "6.5") && Regress.rounds_to("6.55", "6.6")                  # a half counts either way
+@t !Regress.rounds_to("3.4", "4") && !Regress.rounds_to("22.7", "22.6") && !Regress.rounds_to("22.66", "22.6")
+@t !Regress.rounds_to("12.3", "-12.3") && !Regress.rounds_to("about", "4")
+@t Regress.states_number("lost 22.6 +/- 9.1% of scored segments", "22.6") && Regress.states_number("(n = 4)", "4")
+@t !Regress.states_number("lost 44.4%", "4") && !Regress.states_number("lost 4.5%", "4") && !Regress.states_number("1,004 cases", "4")
+@t Regress.states_number("to 99.4%.", "99.4") && Regress.states_number("1,001,275 segments", "1,001,275")
+let lines = ["Part A", "  mean 22.6 (SD 9.1)", "Part B", "  mean 44.4 (SD 20.7)"]
+    e = (anchor = r"^\s+mean ([\d.]+) ", context = "Part B")
+    @t Regress.find_published(lines, e) == (4, "44.4")                                   # the first match after the context line
+    @t Regress.find_published(lines, (anchor = r"^\s+mean ([\d.]+) ", context = "")) isa String        # two lines match: refused
+    @t Regress.find_published(lines, (anchor = r"SD ([\d.]+)\)", context = "Part A")) == (2, "9.1")
+    @t Regress.find_published(lines, (anchor = r"median ([\d.]+)", context = "")) isa String           # no line matches
+    @t Regress.find_published(lines, (anchor = r"mean ([\d.]+)", context = "Part C")) isa String       # no such context line
+    @t Regress.find_published(lines, (anchor = r"mean [\d.]+", context = "Part B")) isa String         # nothing captured
+    @t Regress.find_published(lines, (anchor = r"(mean) [\d.]+", context = "Part B")) == (4, "mean")    # a word is captured: the row decides whether that is allowed
+end
+# a number the record states as a word ("half", "seven"): the saved output must still state the same word
+let dir = mktempdir()
+    write(joinpath(dir, "record.md"), "lost half of them, seven times over\n")
+    write(joinpath(dir, "out.txt"), "a segment closes below half its threshold\nseven of the means are reproduced\nand 12.3% were lost\n")
+    old = (Regress.NUMBERS[], Regress.EXPECTED[])
+    Regress.EXPECTED[] = dir
+    row(published, anchor; range = nothing) =
+        Any[Regress.pub("word", published, "", "a number the record states as a word"; record = joinpath(dir, "record.md"),
+                        says = "lost half of them, seven times over", file = "out.txt", anchor = anchor, range = range)]
+    verdict() = (r = Regress.check_published(); (r[1][2], r[1][3]))
+    Regress.NUMBERS[] = row("half", r"closes below (\S+) its threshold")
+    ok, msg = verdict(); @t ok && occursin("still says \"half\"", msg)                  # the word is there
+    Regress.NUMBERS[] = row("seven", r"^(\S+) of the means are reproduced")
+    @t verdict()[1]
+    Regress.NUMBERS[] = row("half", r"^(\S+) of the means are reproduced")
+    ok, msg = verdict(); @t !ok && occursin("says \"seven\" where the record says \"half\"", msg)   # another word: not the same claim
+    Regress.NUMBERS[] = row("half", r"closes below (\S+) its threshold"; range = (40.0, 60.0))
+    ok, msg = verdict(); @t !ok && occursin("which is not a number, and the row gives a range", msg)
+    Regress.NUMBERS[] = row("12.3", r"closes below (\S+) its threshold")
+    ok, msg = verdict(); @t !ok && occursin("captured \"half\", not the published number 12.3", msg)
+    Regress.NUMBERS[] = row("half", r"and ([\d.]+)% were lost"; range = (12.0, 13.0))     # a word with a number behind it
+    @t verdict()[1]
+    Regress.NUMBERS[] = row("half", r"and ([\d.]+)% were lost")                          # the same row without the range
+    ok, msg = verdict()                                                                   # the number would be held against nothing: say so
+    @t !ok && occursin("give a `range`", msg) && occursin("prints 12.3", msg)
+    Regress.NUMBERS[], Regress.EXPECTED[] = old
+    rm(dir; recursive = true, force = true)
+end
+
+# a run time differs on every machine, so it is held against the record and the saved copy but left out of
+# the fresh check -- and left out means not compared, not passed. What the model computed on the same line stays.
+let dir = mktempdir()
+    write(joinpath(dir, "record.md"), "the cascade reached 442.4 s and closed 22.6% of segments\n")
+    write(joinpath(dir, "out.txt"), "cascade 442.39 s: segments lost 22.6%\n")
+    old = (Regress.NUMBERS[], Regress.EXPECTED[], Regress.TABLE[])
+    Regress.EXPECTED[] = dir
+    Regress.TABLE[] = Any[Regress.entry("out"; tier = :record, script = "out.jl", minutes = 0.01,
+                                        masks = [r"(?<=cascade )[\d.]+(?= s:)"])]
+    one = (id, published, anchor) ->
+        Regress.pub(id, published, "s", "a number on a line that also holds a run time"; record = joinpath(dir, "record.md"),
+                    says = "the cascade reached 442.4 s and closed 22.6% of segments", file = "out.txt", anchor = anchor)
+    Regress.NUMBERS[] = Any[one("time", "442.4", r"^cascade ([\d.]+) s"), one("lost", "22.6", r"segments lost ([\d.]+)%")]
+    @t all(r -> r[2] && r[4], Regress.check_published())                     # against the record and the saved copy, both stand
+    fresh = Regress.check_published(; locate = f -> joinpath(dir, f), records = false)
+    @t length(fresh) == 2
+    @t fresh[1][2] && !fresh[1][4] && occursin("run time", fresh[1][3])      # the run time: left out, and not counted among those that stand
+    @t fresh[2][2] && fresh[2][4] && occursin("prints 22.6", fresh[2][3])    # the share printed on the same line is still compared
+    Regress.NUMBERS[], Regress.EXPECTED[], Regress.TABLE[] = old
+    rm(dir; recursive = true, force = true)
+end
+
+section("regression: comparing an output with its saved copy")
+let a = "x = 12.3 after 5 rounds\n  (192 cases in 990 s)\nbias -2.46 points\n", mask = [r"(?<=cases in )\d+(?= s\))"]
+    c = Regress.compare_text(a, a)
+    @t c.verdict == :same && c.identical && c.lines == 3
+    c = Regress.compare_text(replace(a, "\n" => "\r\n"), a)                               # Windows line endings
+    @t c.verdict == :same && c.identical
+    b = replace(a, "990 s" => "1203 s")
+    c = Regress.compare_text(b, a)                                                        # a run time, not masked: a number that moved
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "990" && c.moved[1].new == "1203"
+    c = Regress.compare_text(b, a; masks = mask)
+    @t c.verdict == :same && !c.identical && c.machine_lines == 1
+    c = Regress.compare_text(replace(b, "192 cases" => "193 cases"), a; masks = mask)     # the mask hides the seconds, not the count beside them
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "192"
+    c = Regress.compare_text(b, a; skip = [r"cases in"])                                  # a whole line left out
+    @t c.verdict == :same && c.machine_lines == 1
+    c = Regress.compare_text(replace(a, "12.3" => "12.4"), a)
+    @t c.verdict == :moved && c.moved[1].line == 1 && isapprox(c.moved[1].steps, 1; rtol = 1e-9) && isapprox(c.moved[1].rel, 0.1 / 12.4; rtol = 1e-9)
+    c = Regress.compare_text(replace(a, "-2.46" => "2.46"), a)                            # a lost sign
+    @t c.verdict == :moved && c.moved[1].rel == 2.0
+    @t Regress.compare_text(replace(a, "rounds" => "sweeps"), a).verdict == :broken       # a changed word
+    @t Regress.compare_text(a * "one more line\n", a).verdict == :broken                  # an added line
+    @t Regress.compare_text("x = 12.3 after 5 rounds\n", a).verdict == :broken            # lines missing
+    @t Regress.compare_text(replace(a, "12.3 after" => "12.3 and 7 after"), a).verdict == :broken      # an added number
+    @t Regress.compare_text(replace(a, "x = 12.3" => "x = NaN"), a).verdict == :broken    # a number that is no longer one
+    @t Regress.compare_text(a * "FAIL  a check\n", a * "PASS  a check\n").verdict == :broken                  # a check that now fails
+    c = Regress.compare_text(replace(a, "12.3" => "12.30"), a)                            # the same value printed differently: flagged, not hidden
+    @t c.verdict == :moved && isempty(c.moved) && c.format_lines == 1
+    @t Regress.compare_text("", a).verdict == :broken && Regress.compare_text("", "").verdict == :same
+    @t occursin("1 number on 1 line moved", Regress.describe(Regress.compare_text(replace(a, "12.3" => "12.4"), a)))
+end
+
+section("regression: the run times left out of a comparison")
+# Five saved outputs print how long their own computation took. The patterns in test/regress_table.jl
+# hide those numbers and nothing else: the counts below were worked out by hand from the saved outputs
+# at stage 0, and whatever the model computed on the same line as a run time is still compared.
+let saved = name -> read(joinpath(Regress.ROOT, "expected", name * ".txt"), String)
+    hid = name -> (e = Regress.entry_named(name); h = Regress.hidden(saved(name), e.masks, e.skip); (length(h), sum(x -> length(x[2]), h)))
+    pick = (name, pat) -> only(filter(l -> occursin(pat, l), Regress.text_lines(saved(name))))
+    hidden_on = (name, line) -> (e = Regress.entry_named(name); Regress.hidden_numbers(line, e.masks, e.skip))
+    once = (text, change) -> (@assert count(first(change), text) == 1 "not exactly once: $(first(change))"; replace(text, change))
+    @t hid("aps_scale") == (22, 109)                 # 15 rows of 6 run times, 3 cost slopes, 2 extrapolations, 2 sums of 4, 6 times per map
+    @t hid("aps_summary") == (13, 55)                # 7 lines of 7 run times, 6 times per map
+    @t hid("aps_flowo2") == (2, 2) && hid("aps_flowo2_budget") == (3, 3)
+    @t hid("aps_slab3d") == (97, 97)                 # 96 cases and their total
+    # which numbers, not only how many: taken from the saved outputs themselves, not retyped, so the
+    # test cannot drift from the file. The widest row of the scale table holds six run times among
+    # eleven results, and the summary's timing line of the same network seven times among two counts.
+    @t hidden_on("aps_scale", pick("aps_scale", r"^ {4}110\^3")) ==
+       ["0.55", "6.71", "442.39", "101.16", "15.75", "0.55"]        # not 110, 1001275, 1, the 1141 iterations, the rounds, or any share
+    @t hidden_on("aps_scale", pick("aps_scale", r"^ {4}12\^3 +1332 +1 ")) ==
+       ["0.0", "0.0", "2.16", "0.01", "0.01", "0.12"]               # the smallest network: its own times, not its 200 iterations or 9 rounds
+    @t hidden_on("aps_summary", pick("aps_summary", r"flow solve 6\.71")) ==
+       ["6.71", "442.4", "101.2", "15.75", "0.55", "449.6", "108.4"]  # not the 1141 iterations or the 130 rounds
+    @t hidden_on("aps_slab3d", pick("aps_slab3d", r"cases in")) == ["4274"] &&
+       hidden_on("aps_slab3d", pick("aps_slab3d", r"^  default, draw 1, fixed flow")) == ["64"]   # the sweeps stay, the seconds go
+    timed = ("aps_scale.jl", "aps_summary.jl", "aps_flowo2.jl", "aps_flowo2_budget.jl", "aps_slab3d.jl")
+    @t all(e -> (isempty(e.masks) && isempty(e.skip)) == !(e.script in timed || e.name == "check_sbml" || e.script == "validate_step2.jl"), Regress.ENTRIES)   # no other output has anything left out ...
+    let e = Regress.entry_named("validate_step2_d")                                                   # ... but for the run time of each grid in one part of the validation battery
+        @t Regress.mask_line("D grid dx=5.0 um dy=2.0 um: switch shear 27.98 s^-1  (63.0 s)", e.masks, e.skip) == "D grid dx=5.0 um dy=2.0 um: switch shear 27.98 s^-1  ({machine} s)"
+        @t Regress.mask_line("  40.0 s^-1 from clean plasma: 0.21 nM  (steady at 412.0 s)", e.masks, e.skip) == "  40.0 s^-1 from clean plasma: 0.21 nM  (steady at 412.0 s)"   # a time the model computed stays
+    end
+    let e = Regress.entry_named("check_sbml"), line = "HemoOS: comparison of src/hockin_mann.jl against C:\\Users\\some one\\HemoOS\\scripts\\..\\refs\\BIOMD0000000335_url.xml"
+        @t Regress.mask_line(line, e.masks, e.skip) == "HemoOS: comparison of src/hockin_mann.jl against {machine}BIOMD0000000335_url.xml"    # ... and for one path
+        @t Regress.mask_line("species in file: 34, reactions: 43", e.masks, e.skip) == "species in file: 34, reactions: 43"
+    end
+    @t all(e -> all(x -> x.script != e.script || (x.masks == e.masks && x.skip == e.skip), Regress.ENTRIES), Regress.ENTRIES)   # one script, one set of patterns
+    e = Regress.entry_named("aps_scale"); a = saved("aps_scale")
+    cmp = b -> Regress.compare_text(b, a; masks = e.masks, skip = e.skip)
+    b = a
+    for change in ("2.16 (9) " => "13.07 (9)", "0.55 (693)" => "0.6 (693) ", "449.6 s (6.71 + 442.4 + 0.55)" => "512.0 s (7.5 + 503.9 + 0.6)",
+                   "(9.6 s per map)" => "(11.25 s per map)", "N^1.34" => "N^1.29", "~ 363.1 min" => "~ 401.7 min")
+        b = once(b, change)
+    end
+    c = cmp(b)                                       # every kind of run time changed, columns padded again: the same
+    @t c.verdict == :same && !c.identical && c.machine_lines == 6
+    @t Regress.compare_text(b, a).verdict != :same   # and without the patterns it is not
+    c = cmp(once(a, "2.16 (9) " => "2.16 (10)"))     # the number of rounds beside a run time
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "9" && c.moved[1].new == "10" && c.moved[1].line == 7
+    c = cmp(once(a, "0.55 (693)" => "0.55 (694)"))   # the iterations of the flow solver
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "693"
+    c = cmp(once(a, "99.4 / 30.7 / 12.2 " => "99.35 / 30.7 / 12.2"))        # a share on the row of the largest network, printed wider
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "99.4" && c.moved[1].new == "99.35"
+    c = cmp(once(a, "(rounds ~ N^0.49)" => "(rounds ~ N^0.52)"))             # how the rounds grow is a result, not a run time
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "0.49"
+    c = cmp(once(a, "1.4861095984861532e-9" => "1.4861095984861534e-9"))     # the last digit of the largest imbalance
+    @t c.verdict == :moved && length(c.moved) == 1
+    c = cmp(once(a, "January 0.0% (9.6 s per map)" => "January 0.1% (9.6 s per map)"))
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].new == "0.1"
+    e = Regress.entry_named("aps_summary"); a = saved("aps_summary")
+    cmp = b -> Regress.compare_text(b, a; masks = e.masks, skip = e.skip)
+    b = once(once(a, "flow solve 6.71 (1141 iterations), cascade at fixed pressure 442.4 (130 rounds), at fixed flow 101.2, January count 15.75, one anoxic map 0.55" =>
+                     "flow solve 7.9 (1141 iterations), cascade at fixed pressure 501.25 (130 rounds), at fixed flow 99.0, January count 17.1, one anoxic map 0.6"),
+             "fixed pressure 449.6 s, fixed flow 108.4 s" => "fixed pressure 509.7 s, fixed flow 107.5 s")
+    @t cmp(b).verdict == :same && cmp(b).machine_lines == 1
+    c = cmp(once(a, "cascade at fixed pressure 442.4 (130 rounds)" => "cascade at fixed pressure 442.4 (131 rounds)"))
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "130"
+    c = cmp(once(a, "after the cascade at fixed pressure 36.1 (42.4), after the cascade at fixed flow 9.5 (20.4), January 0.0 (10.0); 127.1 s per map" =>
+                    "after the cascade at fixed pressure 36.2 (42.4), after the cascade at fixed flow 9.5 (20.4), January 0.0 (10.0); 140.0 s per map"))
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "36.1"
+    e = Regress.entry_named("aps_slab3d"); a = saved("aps_slab3d")
+    cmp = b -> Regress.compare_text(b, a; masks = e.masks, skip = e.skip)
+    @t cmp(once(once(a, "(536 sweeps, 64 s)" => "(536 sweeps, 81 s)"), "(96 cases in 4274 s)" => "(96 cases in 5120 s)")).verdict == :same
+    c = cmp(once(a, "(536 sweeps, 64 s)" => "(537 sweeps, 64 s)"))           # the sweeps of the oxygen solver beside a run time
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "536"
+    c = cmp(once(a, "(96 cases in 4274 s)" => "(95 cases in 4274 s)"))
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "96"
+    e = Regress.entry_named("aps_flowo2_budget"); a = saved("aps_flowo2_budget")
+    c = Regress.compare_text(once(a, "(192 cases in 383 s; flows raised 9.3 to 14.4 times)" => "(192 cases in 520 s; flows raised 9.3 to 14.5 times)"), a; masks = e.masks)
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "14.4"
+    c = Regress.compare_text("a    9.8   yes\n", "a    10.1  yes\n")          # a padded column: the blanks follow the digits
+    @t c.verdict == :moved && length(c.moved) == 1 && c.moved[1].old == "10.1"
+    c = Regress.compare_text("a  9.8\n", "a 9.8\n")                           # only the blanks differ: flagged, not hidden
+    @t c.verdict == :moved && isempty(c.moved) && c.format_lines == 1
+end
+
+# `compare` is the command for comparing two files by hand. It leaves out what the rest of the suite
+# leaves out, so a copy that differs only in how long the run took reads as the same output.
+let dir = mktempdir(), say = f -> (r = nothing; text = mktemp() do path, io
+                                      redirect_stdout(() -> (r = try f() catch err; err end), io); flush(io); read(path, String)
+                                  end; (r, text))
+    a = read(joinpath(Regress.ROOT, "expected", "aps_slab3d.txt"), String)
+    write(joinpath(dir, "aps_slab3d.txt"), a)
+    write(joinpath(dir, "fresh.txt"), replace(a, "(96 cases in 4274 s)" => "(96 cases in 4999 s)"))
+    code, text = say(() -> Regress.main(["compare", joinpath(dir, "fresh.txt"), joinpath(dir, "aps_slab3d.txt")]))
+    @t code == 0 && occursin("same", text) && occursin("aps_slab3d", text)       # only the run time differs
+    write(joinpath(dir, "moved.txt"), replace(a, "segments lost 27.8%" => "segments lost 28.4%"))
+    code, text = say(() -> Regress.main(["compare", joinpath(dir, "moved.txt"), joinpath(dir, "aps_slab3d.txt")]))
+    @t code == 1 && occursin("MOVED", text)                                      # a result does not
+    cp(joinpath(dir, "aps_slab3d.txt"), joinpath(dir, "nameless.txt"))
+    code, text = say(() -> Regress.main(["compare", joinpath(dir, "fresh.txt"), joinpath(dir, "nameless.txt")]))
+    @t code == 1 && occursin("no row of the table", text)                        # under another name: nothing is left out, and it shows
+    rm(dir; recursive = true, force = true)
+end
+
+section("regression: the bracket a saved threshold came from")
+let (lo, hi) = Regress.bisection_bracket(62.97946121786677; lo = 2.0, hi = 2000.0, tol = 0.002)
+    @t sqrt(lo * hi) == 62.97946121786677                    # the saved threshold is the bracket's geometric mean, to the last digit
+    @t hi / lo <= 1.002 && hi / lo > 1.001
+    @t_throws Regress.bisection_bracket(1.0; lo = 2.0, hi = 2000.0, tol = 0.002)
+end
+
+section("regression: the table of what is run")
+let E = Regress.ENTRIES, at = Dict(e.name => i for (i, e) in enumerate(Regress.ENTRIES))
+    named = Regress.entry_named
+    tier_of(e, n) = Regress.producer(e, n).tier
+    @t allunique(e.name for e in E)
+    @t allunique(Regress.reference_path(e) for e in E)                                         # no two rows are judged by one saved copy
+    @t all(e -> isfile(joinpath(Regress.SCRIPTS[], e.script)), E)
+    @t all(e -> all(f -> isfile(joinpath(Regress.ROOT, f)), e.inputs), E)
+    @t all(e -> all(n -> Regress.producer(e, n) !== nothing, e.needs), E)                      # every need has a row that makes it
+    @t all(e -> all(n -> at[Regress.producer(e, n).name] < at[e.name], e.needs), E)            # running order: nothing needs a row below it
+    @t all(e -> e.tier != :record || all(n -> tier_of(e, n) == :record, e.needs), E)           # the record is made from the record alone
+    @t all(e -> e.tier != :quick || all(n -> tier_of(e, n) == :quick, e.needs), E)             # the fast alarm never waits for a slow run
+    @t all(e -> e.tier != :pin || all(n -> tier_of(e, n) in (:pin, :quick), e.needs), E)       # nor does a pinned output wait for the record
+    @t all(e -> isfile(Regress.reference_path(e)), E)                                          # every row has its saved copy
+    # the saved copies are compared byte for byte, so git must not translate their line endings elsewhere
+    @t occursin(r"^expected/\*\* -text$"m, read(joinpath(Regress.ROOT, ".gitattributes"), String))
+    # every saved output of the record has its row, and there are 23 of them
+    @t sort([Regress.output_name(e) for e in E if e.tier == :record]) == sort(filter(endswith(".txt"), readdir(joinpath(Regress.ROOT, "expected"))))
+    @t count(e -> e.tier == :record, E) == 23
+    @t sum(e.minutes for e in E if e.tier == :quick) <= 20                                     # the fast alarm stays fast (minutes, one after another)
+    @t Regress.need_from("a.csv" => "b.csv") == "a.csv" && Regress.need_as("a.csv" => "b.csv") == "b.csv"
+    @t Regress.need_from("a.csv") == "a.csv" && Regress.need_as("a.csv") == "a.csv"
+    @t Regress.producer(named("aps_cascade"), "step7_rule.csv").name == "step7"                # the rule: each tier from its own run of step 7 ...
+    @t Regress.producer(named("aps_cascade_quick"), "step7_rule.csv").name == "step7_quick"
+    @t Regress.producer(named("aps_slab3d_quick"), "step7_rule.csv").name == "step7_quick"     # ... and a pinned row from the quick one
+    @t Regress.producer(named("aps_slab3d_quick"), "aps_necrosis_quick.csv" => "aps_necrosis.csv").name == "aps_necrosis_quick"
+    @t_throws Regress.producer(named("step7"), "no_such_file.csv")
+    # what a run consists of, in words; it is kept with the run
+    @t Regress.recipe(named("step7")) == "scripts/step7.jl (threads); judged by step7.txt"
+    @t Regress.recipe(named("strip_vs_disc")) == "scripts/strip_vs_disc.jl; judged by what it prints"
+    @t Regress.recipe(named("aps_slab3d_quick")) == "scripts/aps_slab3d.jl quick (threads); needs step7_rule.csv, aps_necrosis_quick.csv as aps_necrosis.csv; judged by aps_slab3d_quick.txt"
+    @t allunique(Regress.recipe(e) for e in E)
+    # choosing what to run
+    names(es) = [e.name for e in es]
+    @t length(Regress.select(["quick"])) == 10 && all(e -> e.tier == :quick, Regress.select(["quick"]))
+    @t names(Regress.select(["aps_summary", "step7", "step7"])) == ["step7", "aps_summary"]     # in the table's order, each once
+    @t length(Regress.select(["all"])) == length(E) == length(Regress.select(["quick", "record", "pin"]))
+    @t_throws Regress.select(["no_such_entry"])
+    @t all(e -> e.tier == :record, Regress.select(["cmbe"])) && !isempty(Regress.select(["cmbe"]))
+end
+
+section("regression: the plan of what must run before what")
+let old = Regress.WORK[]
+    Regress.WORK[] = mktempdir()
+    names(es) = [e.name for e in es]
+    e7 = Regress.entry_named("step7"); ec = Regress.entry_named("aps_cascade"); es = Regress.entry_named("aps_summary")
+    pretend(e) = (mkpath(dirname(Regress.fresh_path(e))); write(Regress.fresh_path(e), "x\n");
+                  foreach(f -> write(joinpath(Regress.box(e), "results", f), "x\n"), e.makes); sleep(0.05);
+                  write(Regress.done_path(e), "seconds=0.0 threads=1\nrecipe=", Regress.recipe(e), "\n"); sleep(0.05))
+    @t names(Regress.plan([ec])) == ["step7", "aps_cascade"]                 # nothing has been run: what it needs comes first
+    @t !Regress.up_to_date(e7)
+    pretend(e7)
+    @t Regress.up_to_date(e7)
+    @t names(Regress.plan([ec])) == ["aps_cascade"]                          # step7 is there and newer than the code
+    @t names(Regress.plan([e7])) == ["step7"]                                # what is asked for is run again all the same
+    write(Regress.done_path(e7), "seconds=0.0 threads=1\n")                  # a run that does not say what it ran
+    @t !Regress.up_to_date(e7) && Regress.ran_as(e7) === nothing
+    write(Regress.done_path(e7), "seconds=0.0 threads=1\nrecipe=scripts/step7.jl quick (threads); judged by step7.txt\n")
+    @t !Regress.up_to_date(e7)                                               # run as another row of the table said: not this row's run
+    @t names(Regress.plan([ec])) == ["step7", "aps_cascade"]
+    pretend(e7)
+    pretend(ec)
+    @t Regress.up_to_date(ec)
+    rm(joinpath(Regress.box(e7), "results", "step7_rule.csv"))               # what it needs is gone from where it was made
+    @t !Regress.up_to_date(ec)
+    pretend(e7); pretend(ec)
+    @t Regress.up_to_date(ec)
+    pretend(e7)                                                              # step7 run again: what was made from the old one is out of date
+    @t !Regress.up_to_date(ec)
+    @t names(Regress.plan([e7, es]))[1] == "step7" && "aps_cascade" in names(Regress.plan([e7, es]))   # running step7 again reruns what summary needs
+    p = names(Regress.plan([es]))
+    @t p[end] == "aps_summary" && findfirst(==("aps_cascade"), p) < findfirst(==("aps_summary"), p)
+    # a pinned row that takes what it needs from quick rows: the quick rows are run for it, and no row of the record
+    @t names(Regress.plan([Regress.entry_named("aps_flowo2_budget_quick")])) ==
+       ["step7_quick", "aps_necrosis_quick", "aps_necrosis_measured_quick", "aps_flowo2_quick", "aps_flowo2_budget_quick"]
+    @t all(e -> e.tier != :record, Regress.plan(Regress.select(["quick", "pin"])))
+    @t all(e -> e.tier == :record, Regress.plan(Regress.select(["record"])))
+    @t length(Regress.plan(Regress.select(["all"]))) == length(Regress.ENTRIES)
+    let q = Regress.plan(Regress.select(["all"])), at = Dict(e.name => i for (i, e) in enumerate(q))
+        @t all(e -> all(n -> at[Regress.producer(e, n).name] < at[e.name], e.needs), q)      # in the plan too, everything needed comes first
+    end
+    rm(Regress.WORK[]; recursive = true, force = true)
+    Regress.WORK[] = old
+end
+
+section("regression: which runs may share the machine")
+let w = (; threads = true), s = (; threads = false), room = Regress.has_room
+    @t room(w, [], false, 1) && room(s, [], false, 1) && !room(s, [s], false, 1) && !room(w, [s], false, 1)        # --jobs 1: one at a time
+    @t room(w, [], false, 4) && room(w, [s], false, 4) && !room(w, [s, s], false, 4) && !room(w, [w], false, 4)    # never two that use every core
+    @t room(s, [w], false, 4) && !room(s, [w, s], false, 4)                                                        # one single-threaded run beside it
+    @t room(s, [s, s, s], false, 4) && !room(s, [s, s, s, s], false, 4)                                            # none of those left: `jobs` at a time
+    @t room(s, [], true, 4) && !room(s, [s], true, 4)                                                              # one is waiting its turn: its room is kept
+end
+
+section("regression: a run in a folder of its own, from the script to the saved copy")
+let old = (Regress.WORK[], Regress.SCRIPTS[], Regress.EXPECTED[], Regress.TABLE[], Regress.NUMBERS[])
+    # A small world of its own: five scripts that stand for the model's (they need nothing but Julia), a table
+    # of rows for them, a record that quotes one number, and empty folders for the runs and the saved copies.
+    world = mktempdir()
+    scripts = joinpath(world, "scripts"); mkpath(scripts)
+    Regress.WORK[] = joinpath(world, "work"); Regress.SCRIPTS[] = scripts; Regress.EXPECTED[] = joinpath(world, "expected")
+    make_script(value) = write(joinpath(scripts, "make.jl"), replace(raw"""
+        out = joinpath(@__DIR__, "..", "results"); mkpath(out)
+        open(joinpath(out, ARGS[1] * ".txt"), "w") do io
+            println(io, "share lost: VALUE %")
+            println(io, "PASS  a check of its own")
+            println(io, "1 of 1 checks passed")
+        end
+        write(joinpath(out, "made.csv"), "VALUE\n")
+        """, "VALUE" => value))
+    make_script("12.34")
+    write(joinpath(scripts, "use.jl"), raw"""
+        out = joinpath(@__DIR__, "..", "results")
+        println("in my results folder: ", join(sort(readdir(out)), " "))
+        println("given: ", strip(read(joinpath(out, "given.csv"), String)))
+        println("(took ", round(time() % 1000, digits = 4), " s)")
+        """)
+    write(joinpath(scripts, "fails.jl"), raw"""
+        out = joinpath(@__DIR__, "..", "results"); mkpath(out)
+        write(joinpath(out, "fails.txt"), "PASS  one check\nFAIL  another check\n1 of 2 checks passed\n")
+        """)
+    write(joinpath(scripts, "stops.jl"), "error(\"it stops here\")\n")
+    write(joinpath(scripts, "silent.jl"), "println(\"nothing written\")\n")
+    write(joinpath(scripts, "slow.jl"), raw"""
+        out = joinpath(@__DIR__, "..", "results"); mkpath(out)
+        t0 = time(); sleep(0.4)
+        write(joinpath(out, ARGS[1] * ".txt"), string(t0, " ", time(), "\n"))
+        """)
+    row = Regress.entry
+    make = row("make"; tier = :quick, script = "make.jl", args = ["make"], minutes = 0.01, makes = ["made.csv"])
+    use = row("use"; tier = :quick, script = "use.jl", minutes = 0.01, output = :stdout, needs = ["made.csv" => "given.csv"], masks = [r"(?<=took )\S+(?= s\))"])
+    fails = row("fails"; tier = :pin, script = "fails.jl", minutes = 0.01)
+    stops = row("stops"; tier = :pin, script = "stops.jl", minutes = 0.01)
+    silent = row("silent"; tier = :pin, script = "silent.jl", minutes = 0.01)
+    rec = row("rec"; tier = :record, script = "make.jl", args = ["rec"], minutes = 0.01)
+    Regress.TABLE[] = Any[make, use, fails, stops, silent, rec]
+    write(joinpath(world, "record.md"), "In the small world 12.3% of the vessels\nwere lost.\n")
+    Regress.NUMBERS[] = Any[Regress.pub("world.lost", "12.3", "%", "share of vessels lost in the small world"; record = joinpath(world, "record.md"),
+                                        says = "12.3% of the vessels were lost", file = "rec.txt", anchor = r"^share lost: (\S+) %")]
+    quiet(f) = (r = nothing; text = mktemp() do path, io
+                    redirect_stdout(() -> (r = try f() catch err; err end), io); flush(io); read(path, String)
+                end; (r, text))
+    in_box(e, parts...) = joinpath(Regress.box(e), parts...)
+
+    # one run: a folder holding a copy of the script, what it was given and what it wrote, and nothing else
+    ok, secs, msg = Regress.run_entry(make)
+    @t ok && msg == "" && secs > 0
+    @t sort(readdir(Regress.box(make))) == ["done", "figures", "results", "scripts", "stderr.txt", "stdout.txt"]
+    @t sort(readdir(in_box(make, "results"))) == ["made.csv", "make.txt"] && readdir(in_box(make, "scripts")) == ["make.jl"]
+    @t read(in_box(make, "results", "make.txt"), String) == "share lost: 12.34 %\nPASS  a check of its own\n1 of 1 checks passed\n"
+    @t Regress.ran_as(make) == Regress.recipe(make) && Regress.up_to_date(make)
+    # what it needs is copied from the run that made it, here under another name; it sees that file and no other
+    ok, secs, msg = Regress.run_entry(use)
+    @t ok
+    @t startswith(read(in_box(use, "stdout.txt"), String), "in my results folder: given.csv\ngiven: 12.34\n(took ")
+    @t Regress.up_to_date(use)
+    # a script whose own check fails is a failed run, though it ends without an error; so is one that stops, and one that writes nothing
+    ok, secs, msg = Regress.run_entry(fails)
+    @t !ok && occursin("1 of the script's own checks failed: FAIL  another check", msg) && !isfile(Regress.done_path(fails)) && !Regress.up_to_date(fails)
+    ok, secs, msg = Regress.run_entry(stops)
+    @t !ok && occursin("stopped with status 1", msg) && occursin("it stops here", msg) && !isfile(Regress.done_path(stops))
+    ok, secs, msg = Regress.run_entry(silent)
+    @t !ok && occursin("did not write silent.txt", msg) && !isfile(Regress.done_path(silent))
+    @t Regress.failed_checks("PASS  a\nFAIL  b is wrong\n  FAIL  indented: not a check line\n2 of 3 checks passed\n") == ["FAIL  b is wrong"]
+    @t isempty(Regress.failed_checks(read(joinpath(Regress.ROOT, "expected", "step7.txt"), String)))
+    # a run whose need was never made does not start
+    rm(Regress.box(make); recursive = true)
+    ok, secs, msg = Regress.run_entry(use)
+    @t !ok && msg == "needs made.csv, which make did not write"
+
+    # the commands, in the order they are used. Nothing saved yet: the run is made (with what it needs first) and has no copy to be judged by.
+    code, text = quiet(() -> Regress.main(["run", "use", "rec"]))
+    @t code == 1 && occursin("with make, needed first", text) && occursin(r"use +no copy", text) && occursin(r"rec +no copy", text)
+    # saving the copies: the tool saves a quick or pinned output, and never one of the record
+    code, text = quiet(() -> Regress.main(["pin", "quick"]))
+    @t code == 0 && isfile(joinpath(world, "expected", "quick", "make.txt")) && isfile(joinpath(world, "expected", "quick", "use.txt"))
+    @t quiet(() -> Regress.main(["pin", "rec"]))[1] isa ErrorException          # the record is changed by hand, with a reason
+    @t !isfile(joinpath(world, "expected", "rec.txt"))
+    @t quiet(() -> Regress.main(["pin", "fails"]))[1] isa ErrorException        # nor is a failing output saved
+    cp(in_box(rec, "results", "rec.txt"), joinpath(world, "expected", "rec.txt"))                         # by hand, as the record was saved
+    # a second run: the same, though the run time it prints differs; the published number stands in the record, the saved copy and the fresh output
+    first_time = read(in_box(use, "stdout.txt"), String)
+    code, text = quiet(() -> Regress.main(["run", "quick", "rec"]))
+    @t code == 0 && occursin(r"make +same +identical", text) && occursin(r"rec +same +identical", text)
+    @t occursin(r"use +same +the same but for what is left out of the comparison \(1 line\)", text)
+    @t read(in_box(use, "stdout.txt"), String) != first_time
+    @t occursin("published numbers, in the records and the saved outputs: 1 of 1 stand", text) && occursin("published numbers, in the fresh outputs: 1 of 1 stand", text)
+    @t occursin("3 same", text)
+    @t quiet(() -> Regress.main(["status", "quick", "rec"]))[1] == 0
+    # the script changes in the last digit: everything made from it is out of date, and a new run says what moved; the published 12.3 still stands
+    sleep(0.05); make_script("12.33")
+    @t !Regress.up_to_date(make) && !Regress.up_to_date(use) && !Regress.up_to_date(rec)
+    code, text = quiet(() -> Regress.main(["status"]))
+    @t code == 1 && occursin(r"make +STALE", text) && occursin(r"use +STALE", text) && occursin(r"rec +STALE", text)
+    @t quiet(() -> Regress.main(["pin", "make"]))[1] isa ErrorException                                   # not run since the change: nothing to save
+    code, text = quiet(() -> Regress.main(["run", "use", "rec"]))
+    @t code == 1 && occursin("with make, needed first", text) && occursin(r"use +MOVED", text) && occursin("12.34 -> 12.33", text) && occursin(r"rec +MOVED", text)
+    @t occursin("published numbers, in the fresh outputs: 1 of 1 stand", text)
+    # it changes in a digit that was published: the fresh output no longer prints the published number
+    sleep(0.05); make_script("12.36")
+    code, text = quiet(() -> Regress.main(["run", "rec"]))
+    @t code == 1 && occursin(r"rec +MOVED", text) && occursin("CHANGED  world.lost", text) && occursin("prints 12.36, not the published 12.3", text)
+    # the output loses a line: broken, not moved
+    sleep(0.05); write(joinpath(scripts, "make.jl"), replace(read(joinpath(scripts, "make.jl"), String), "    println(io, \"PASS  a check of its own\")\n" => ""))
+    code, text = quiet(() -> Regress.main(["run", "rec"]))
+    @t code == 1 && occursin(r"rec +BROKEN", text)
+    # a failing script is reported as failed, and what needs a failed run is not run
+    sleep(0.05); write(joinpath(scripts, "make.jl"), "error(\"it stops here\")\n")
+    code, text = quiet(() -> Regress.main(["run", "use"]))
+    @t code == 1 && occursin("FAILED make", text) && occursin("skip   use", text) && occursin(r"use +FAILED +not run: something it needs failed", text)
+    # the saved copy of the record was never touched by any of this
+    @t read(joinpath(world, "expected", "rec.txt"), String) == "share lost: 12.34 %\nPASS  a check of its own\n1 of 1 checks passed\n"
+    # and the record itself: change its words, and the number no longer stands
+    write(joinpath(world, "record.md"), "In the small world 12.4% of the vessels\nwere lost.\n")
+    @t Regress.check_published()[1][2] == false && occursin("no longer contains the quote", Regress.check_published()[1][3])
+
+    # several at once: two runs that use every core never overlap, and at most one other run is beside one of them
+    slow(name, wide) = row(name; tier = :pin, script = "slow.jl", args = [name], threads = wide, minutes = 0.01)
+    many = Any[slow("w1", true), slow("w2", true), slow("s1", false), slow("s2", false), slow("s3", false)]
+    Regress.TABLE[] = many
+    ran = Dict{String,Any}()
+    quiet(() -> Regress.run_all(many, ran, 4, "2"))
+    @t length(ran) == 5 && all(r -> r[1], values(ran))
+    span(e) = Tuple(parse.(Float64, split(read(in_box(e, "results", e.name * ".txt"), String))))
+    overlap(a, b) = span(a)[1] < span(b)[2] && span(b)[1] < span(a)[2]
+    @t !overlap(many[1], many[2])
+    @t !any(w -> any(i -> any(j -> i < j && overlap(w, many[i]) && overlap(w, many[j]) && overlap(many[i], many[j]), 3:5), 3:5), many[1:2])
+    @t all(e -> occursin("threads=" * (e.threads ? "2" : "1"), read(Regress.done_path(e), String)), many)   # the thread count asked for, and one for the rest
+
+    Regress.WORK[], Regress.SCRIPTS[], Regress.EXPECTED[], Regress.TABLE[], Regress.NUMBERS[] = old
+    rm(world; recursive = true, force = true)
+end
+
+section("regression: the published numbers, in the records and in the saved outputs")
+# One check per number in test/published.jl: the record still quotes it, and where a saved output
+# prints it, the output still prints a number that agrees with it at the digits published.
+for (id, ok, msg) in Regress.check_published()
+    record(ok, id * ": " * msg)
+end
+@t allunique(e.id for e in Regress.PUBLISHED)
+
+section("regression: the thresholds of Step 2, live")
+# A saved threshold is the middle of the bracket its bisection ended in. Coagulation must still
+# start at the lower end of that bracket and not at the upper end; then switch_shear returns the
+# same threshold again, digit for digit. Two evaluations of the model stand in for the whole
+# bisection, which is what makes this fast enough for every test run.
+function threshold_stands(what, g, printed, in_output, on; lo, hi, tol)
+    a, b = Regress.bisection_bracket(g; lo = lo, hi = hi, tol = tol)
+    agrees = Regress.rounds_to(string(g), printed)
+    below = on(a); above = on(b)
+    record(agrees && in_output && below && !above,
+           what * ": " * printed * " 1/s" * (agrees ? "" : "; the saved threshold $g does not round to it") *
+           (in_output ? "" : "; the saved output no longer prints it") *
+           (below ? "" : "; coagulation no longer starts at $(round(a, sigdigits = 6)) 1/s") *
+           (above ? "; coagulation now starts at $(round(b, sigdigits = 6)) 1/s" : ""))
+end
+# The rule every network result is built on: twelve thresholds in a narrow vessel (TF length um, vessel
+# width um, threshold 1/s, as expected/step7.txt prints it), as scripts/step7.jl computed them at stage 0
+# of the restructure in the run whose step7.txt is identical to expected/step7.txt. They are that run's
+# step7_rule.csv, the file the network scripts read.
+const RULE_AT_STAGE0 = [(25, 20, 5.323544565890718, "5.3"), (50, 20, 10.241901189817522, "10.2"), (100, 20, 19.37474745751947, "19.4"),
+                        (200, 20, 36.96184389330775, "37.0"), (400, 20, 71.71259287594269, "71.7"), (800, 20, 140.07702507618788, "140.1"),
+                        (350, 8, 151.12137419190012, "151.1"), (350, 10, 113.64402244334825, "113.6"), (350, 14, 79.21516223197654, "79.2"),
+                        (350, 20, 62.97946121786677, "63.0"), (350, 28, 57.01459587543422, "57.0"), (350, 40, 53.56565760854967, "53.6")]
+let um = 1e-6, clot = SurfaceClotting()
+    saved = read(joinpath(Regress.ROOT, "expected", "step7.txt"), String)
+    for (L, w, g, printed) in RULE_AT_STAGE0
+        where_printed = L == 350 ? "$printed 1/s in a vessel $w um wide" : "$printed 1/s at $L um"
+        threshold_stands("the rule: TF $L um in a vessel $w um wide", g, printed, occursin(where_printed, saved),
+                         shear -> switches_on(clot, L * um, shear; H = w * um, dy = 1e-6); lo = 2.0, hi = 2000.0, tol = 0.002)
+    end
+    # The thresholds in the 200 um channel of the experiment, as scripts/cross_check.jl computed them
+    # at stage 0 (in the run whose text is identical to expected/step2_cross_check.txt). The CMBE
+    # abstract reports these three: 28 1/s (the fitted point), and 15 and 41 1/s.
+    channel = [(100, 14.563733307816404, "14.6"), (200, 27.975483362868587, "28.0"), (300, 41.38858014424698, "41.4")]
+    saved = read(joinpath(Regress.ROOT, "expected", "step2_cross_check.txt"), String)
+    for (L, g, printed) in channel
+        threshold_stands("the 200 um channel: patch $L um", g, printed, occursin("patch $L um: $printed 1/s", saved),
+                         shear -> switches_on(clot, L * um, shear); lo = 0.5, hi = 400.0, tol = 0.01)
+    end
+end
+
+section("regression: the smallest network of the scale table, live")
+# Part C of the APS abstract in small. The first three rows of the table in expected/aps_scale.txt (a lattice of
+# 12 x 12 x 12 junctions, 1332 segments, three draws of the widths) are computed again here the way
+# scripts/aps_scale.jl computes them, starting from the twelve thresholds checked above: the iterations of the
+# flow solver, the rounds of each cascade, the vessels lost under each drive and counted one by one, whether a
+# way through remains, and the tissue left anoxic by the distance rule for both sets of oxygen values. Line 3 of
+# the same output, the oxygen reach of one vessel, is computed too. The random widths come from the script's own
+# generator, copied here; when the restructure moves it into the package this copy goes.
+mutable struct ScaleLcg; state::UInt64; end
+function scale_uniform!(g::ScaleLcg)
+    g.state = g.state * 0x5851f42d4c957f2d + 0x14057b7ef767814f
+    ((g.state >> 11) + 0.5) / 9007199254740992.0
+end
+scale_normal!(g::ScaleLcg) = sqrt(-2 * log(scale_uniform!(g))) * cos(2pi * scale_uniform!(g))
+function scale_width_draw(net0, cv, seed)
+    sigma = sqrt(log(1 + cv^2)); mu = -sigma^2 / 2
+    g = ScaleLcg(UInt64(seed))
+    for _ in 1:20
+        scale_uniform!(g)
+    end
+    with_diameters(net0, net0.diam .* [exp(mu + sigma * scale_normal!(g)) for _ in 1:nsegments(net0)])
+end
+let um = 1e-6, n = 12, side = 100e-6, r1 = x -> string(round(x, digits = 1))
+    saved = Regress.text_lines(read(joinpath(Regress.ROOT, "expected", "aps_scale.txt"), String))
+    at = Dict((L, w) => g for (L, w, g, _) in RULE_AT_STAGE0)
+    rule20 = rule_from_table([25, 50, 100, 200, 400, 800] .* um, [at[(L, 20)] for L in [25, 50, 100, 200, 400, 800]])
+    threshold = rule_with_width(rule20, [8, 10, 14, 20, 28, 40] .* um, [at[(350, w)] / at[(350, 20)] for w in [8, 10, 14, 20, 28, 40]])
+    reach = p -> ((r, P) = radial_profile(p; Rc = 10um, Rt = 600um, n = 6000); r[findfirst(<(p.P_necrosis), P)])
+    reach_default = reach(OxygenTissue()); reach_measured = reach(OxygenTissue(P_blood = 26.0, M0 = 10.7 * 1.06e-3))
+    m = match(r"default parameters \(60\.0 mmHg, 7\.0 mmHg/s\) (\S+) um; measured in tumours \(26 mmHg, 10\.7 mmHg/s\) (\S+) um$", saved[3])
+    record(m !== nothing && [r1(reach_default / um), r1(reach_measured / um)] == m.captures,
+           "the oxygen reach of one vessel: " * r1(reach_default / um) * " um with the default values, " * r1(reach_measured / um) *
+           " um with those measured in tumours" * (m === nothing ? "; line 3 of the saved output no longer states them" : "; the saved output prints " * join(m.captures, " and ")))
+    cl = chain_lattice_network(n, n, n; side = side)
+    inner = cl.inner
+    box = ((2.5side, (n - 1.5) * side), (side, (n - 2) * side), (side, (n - 2) * side))
+    row = r"^ {4}12\^3 +1332 +(\d) +\S+ +\S+ \((\d+)\) +\S+ \((\d+)\) +\S+ \((\d+)\) +\S+ +(\S+) / (\S+) / (\S+) +(yes|no) +(\S+) / (\S+) / (\S+) / (\S+) +(\S+) / (\S+) / (\S+) / (\S+) +\S+$"
+    for d in 1:3
+        net = scale_width_draw(cl.net, 0.3, 20261116 + 1000n + d)
+        f = network_flow_cg(net)
+        dp = 77.0 / (sum(f.shear[inner]) / count(inner))
+        c = clot_cascade(net, threshold; L = 100um, dp = dp, solver = :cg)
+        c0 = clot_cascade(net, threshold; L = 100um, dp = dp, redistribute = false, solver = :cg)
+        cf = clot_cascade(net, threshold; L = 100um, dp = dp, upstream_share = 1.0, solver = :cg)
+        lost = x -> r1(100 * count(x.blocked[inner]) / count(inner))
+        an = (perfused, reach) -> r1(100 * anoxic_share_3d(net, cl.z, perfused; reach = reach, box = box, npoints = 200_000, seed = n + d, longest = 1.5side).share)
+        now = [string(d), string(f.iterations), string(c.rounds), string(cf.rounds), lost(c), lost(cf), lost(c0), c.connected ? "yes" : "no",
+               an(trues(nsegments(net)), reach_default), an(.!c.blocked, reach_default), an(.!cf.blocked, reach_default), an(.!c0.blocked, reach_default),
+               an(trues(nsegments(net)), reach_measured), an(.!c.blocked, reach_measured), an(.!cf.blocked, reach_measured), an(.!c0.blocked, reach_measured)]
+        m = match(row, saved[6 + d])
+        was = m === nothing ? String[] : String.(m.captures)
+        differ = [i for i in eachindex(now) if i > length(was) || now[i] != was[i]]
+        names = ["draw", "flow iterations", "rounds at fixed pressure", "rounds at fixed flow", "lost at fixed pressure", "lost at fixed flow", "lost one by one",
+                 "a way through", "anoxic, all open", "anoxic after fixed pressure", "anoxic after fixed flow", "anoxic, one by one",
+                 "anoxic (measured values), all open", "after fixed pressure", "after fixed flow", "one by one"]
+        record(isempty(differ), "12^3 lattice, draw $d: lost " * join(now[5:7], " / ") * "%, " * now[2] * " iterations, " * now[3] * " and " * now[4] * " rounds" *
+               (m === nothing ? "; line $(6 + d) of the saved output is no longer that row" :
+                isempty(differ) ? "" : "; differs from the saved output in: " * join((names[i] * " " * (i <= length(was) ? was[i] : "?") * " -> " * now[i] for i in differ), ", ")))
+    end
+end
+
+
+section("regression: the accuracy the pulsatile solver was verified to")
+# refs/fedsm_notes.md (build 1) quotes the errors the pulsatile solver achieved; the unit tests above assert
+# looser bounds (1e-10, 1e-9), so a change that cost the solver four or five digits would still pass them.
+# The quoted figures are held here at the digits quoted, or, for the ones at the level of rounding (a few
+# units of the last place, which another machine may round differently), below a bound that is still
+# rounding: on the machine where this suite was written they came out as noted on each line.
+let rho = 1050.0, mu = 3.5e-3, R = 1e-3, s1 = x -> string(round(x, sigdigits = 1)), s2 = x -> string(round(x, sigdigits = 2))
+    # "converges to Womersley at second order (error ratio 4.0 when the grid is halved; 9e-6 and 2e-5 at 400
+    # intervals)": the radial finite-difference solution of the unit tests above, written apart from the library
+    function zfd(alpha, n)
+        om = alpha^2 * mu / (rho * R^2); h = R / n; G = -1.0
+        d = zeros(ComplexF64, n); dl = zeros(ComplexF64, n - 1); du = zeros(ComplexF64, n - 1)
+        d[1] = -4mu / h^2 - im * om * rho; du[1] = 4mu / h^2
+        for j in 1:n - 1
+            rj = j * h
+            dl[j] = mu * (1 / h^2 - 1 / (2h * rj))
+            d[j + 1] = -2mu / h^2 - im * om * rho
+            j + 1 <= n - 1 && (du[j + 1] = mu * (1 / h^2 + 1 / (2h * rj)))
+        end
+        u = vcat(Tridiagonal(dl, d, du) \ fill(complex(G), n), 0.0)
+        f = 2pi .* u .* ((0:n) .* h)
+        -G / (h * (sum(f) - (f[1] + f[end]) / 2))
+    end
+    for (alpha, quoted) in ((3.0, "9.0e-6"), (12.0, "2.0e-5"))            # 9.008e-6 and 2.110e-5 here; ratios 4.00008 and 4.00020
+        Z = womersley_impedance(R, alpha^2 * mu / (rho * R^2); rho = rho, viscosity = mu)
+        e200 = abs(zfd(alpha, 200) - Z) / abs(Z); e400 = abs(zfd(alpha, 400) - Z) / abs(Z)
+        record(s1(e400) == quoted && round(e200 / e400, digits = 1) == 4.0,
+               "alpha $alpha: error " * s2(e400) * " at 400 intervals (quoted " * quoted * "), ratio " * string(round(e200 / e400, digits = 5)) * " when the grid is halved (quoted 4.0)")
+    end
+    # "3e-16 at |gamma L| = 5.1 (0.8 wavelength)": a uniform tube against its exact input impedance, 1.2 and 12 Hz,
+    # 0.05 and 0.4 m, three loads. Here 2.6e-16, 2.6e-16 and 5.3e-16 at |gamma L| = 5.1018 (0.8119 wavelength);
+    # the largest error of all twelve cases is 1.6e-14, in the shortest tube (|gamma L| = 0.066).
+    function line(d, om, C)
+        Zs = womersley_impedance(d / 2, om; rho = rho, viscosity = mu); g = sqrt(Zs * im * om * C)
+        (Zs / g, g)
+    end
+    zin(Zc, g, L, ZT) = Zc * (ZT + Zc * tanh(g * L)) / (Zc + ZT * tanh(g * L))
+    tube(d, L, n) = VesselNetwork(collect(range(0.0, L; length = n + 1)), zeros(n + 1), 1:n, 2:n + 1, fill(d, n); inlets = [1], outlets = [n + 1])
+    d = 0.02; C = compliance_from_wave_speed(d, 6.0; rho = rho)
+    worst = 0.0
+    for f in (1.2, 12.0), L in (0.05, 0.4)
+        om = 2pi * f; Zc, g = line(d, om, C)
+        here = maximum(abs(harmonic_flow(tube(d, L, 1), om; compliance = C, viscosity = mu, rho = rho, inflow = 1.0, outlet_impedance = ZT).pressure[1] /
+                           zin(Zc, g, L, ZT) - 1) for ZT in (Zc, 3Zc, 1e8 + 1e7im))
+        worst = max(worst, here)
+        if f == 12.0 && L == 0.4
+            record(round(abs(g * L), digits = 1) == 5.1 && round(L * imag(g) / (2pi), digits = 1) == 0.8 && here < 2e-15,
+                   "the long tube at 12 Hz: |gamma L| " * string(round(abs(g * L), digits = 4)) * " (quoted 5.1), " * string(round(L * imag(g) / (2pi), digits = 4)) *
+                   " wavelength (quoted 0.8), largest error of the three loads " * s2(here) * " (quoted 3e-16; held below 2e-15)")
+        end
+    end
+    record(worst < 1e-13, "a tube against its exact input impedance, all twelve cases: largest error " * s2(worst) * " (held below 1e-13)")
+    # "power in = power lost + power out to 2e-16; every segment dissipates; flow residual 2e-16": a honeycomb at
+    # 1.2 and 30 Hz with a viscoelastic wall. Here the balance is 0.0 and 1.8e-16, the residual 7.3e-16 and 2.5e-16.
+    um = 1e-6
+    hc = honeycomb_network(5, 6; side = 150um).net
+    Cw = compliance_from_wave_speed(20um, 0.5); nin = length(hc.inlets); nout = length(hc.outlets)
+    for hz in (1.2, 30.0)
+        h = harmonic_flow(hc, 2pi * hz; compliance = Cw, wall_time = 0.01, inflow = fill(1e-12 + 0.3e-12im, nin), outlet_impedance = fill(1e12 - 2e11im, nout))
+        balance = abs(h.power_in - (sum(h.power) + h.power_out)) / abs(h.power_in)
+        record(balance < 1e-15 && h.imbalance < 2e-15 && minimum(h.power) > -1e-15 * maximum(h.power),
+               "the honeycomb at $hz Hz: power balance " * s2(balance) * " (quoted 2e-16; held below 1e-15), flow residual " * s2(h.imbalance) *
+               " (quoted 2e-16; held below 2e-15), the least power of a segment " * s2(minimum(h.power) / maximum(h.power)) * " of the largest (no segment may create energy)")
+    end
+end
+
+# ---------------------------------------------------------------------------------
 println()
-println("passed: ", PASSED[], "   failed: ", FAILED[], "   total: ", PASSED[] + FAILED[])
+println("passed: ", PASSED[], "   failed: ", FAILED[], "   total: ", PASSED[] + FAILED[],
+        "   (", UNIT_TESTS, " unit tests, ", PASSED[] + FAILED[] - UNIT_TESTS, " regression checks)")
 if FAILED[] > 0
     println("\nfailures:")
     for f in FAILURES

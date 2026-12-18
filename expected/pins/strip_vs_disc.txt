@@ -1,0 +1,6 @@
+inhibition length sqrt(D/kinh) = 51.8 um
+strip 5 um wide ~ disc 14.1 um across  (x2.82)
+strip 6 um wide ~ disc 16.4 um across  (x2.73)
+strip 7 um wide ~ disc 18.6 um across  (x2.65)
+strip 8 um wide ~ disc 20.7 um across  (x2.58)
+strip 10 um wide ~ disc 24.7 um across  (x2.47)

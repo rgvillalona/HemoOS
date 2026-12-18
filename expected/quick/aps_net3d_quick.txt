@@ -1,0 +1,46 @@
+HemoOS, APS part B: the clot cascade in networks of two and three dimensions (50 draws per network)
+
+the networks (widths log-normal; mean wall shear rate of the scored segments 77.0 1/s):
+    network                                          segments  scored  width CV  shear CV  random cut takes the way through at, % (200 orders)
+    2-D honeycomb of step 7 (sides open)             167       79      0.3       0.68      34.7 +/- 6.0
+    2-D, degree 3: honeycomb periodic across         592       368     0.3       0.67      38.6 +/- 4.5
+    3-D, degree 3                                    592       368     0.3       0.67      40.6 +/- 4.0
+    3-D, degree 4: diamond                           612       324     0.3       0.58      58.8 +/- 4.0
+    3-D, degree 4: diamond, matched shear spread     612       324     0.38      0.67      58.5 +/- 3.9
+  random cuts on diamonds of growing size (200 orders each; the bond-percolation point of an endless diamond lattice is 61.2% cut, recalled):
+       612 segments: 58.6 +/- 3.9 (standard error 0.28)
+      4896 segments: 59.8 +/- 2.0 (standard error 0.14)
+  the design's criterion (within 2 points of the bond-percolation point at the largest size): met (59.8% against 61.2%; these finite blocks, fed on one face and drained on the other, lose their way through sooner, by less as they grow)
+PASS  in every draw of every network what flows into every inner node flows out of it (to 9 digits)
+PASS  the widths found for the diamond give a shear spread within 0.03 of the periodic honeycomb's
+
+Segments lost in the end, % of the scored segments: mean +/- SD [95% bootstrap CI of the mean]; (draws that keep a way through, %)
+  2-D honeycomb of step 7 (sides open) (width CV 0.3):
+    TF 100  um: vessels alone 12.5 +/- 3.0 [11.7, 13.4] (100.0); fixed pressure, together 42.1 +/- 19.7 [36.7, 47.7] (98.0); fixed flow, one by one 22.9 +/- 9.6 [20.4, 25.6] (100.0)
+    TF 150  um: vessels alone 20.2 +/- 3.8 [19.2, 21.3] (96.0); fixed pressure, together 88.6 +/- 14.5 [84.6, 92.4] (50.0); fixed flow, one by one 37.9 +/- 12.4 [34.7, 41.3] (100.0)
+    TF 250  um: vessels alone 37.8 +/- 3.9 [36.8, 38.9] (22.0); fixed pressure, together 100.0 +/- 0.0 [100.0, 100.0] (0.0); fixed flow, one by one 58.6 +/- 10.7 [55.7, 61.6] (100.0)
+  2-D, degree 3: honeycomb periodic across (width CV 0.3):
+    TF 100  um: vessels alone 12.0 +/- 1.2 [11.7, 12.4] (100.0); fixed pressure, together 43.4 +/- 11.0 [40.4, 46.5] (100.0); fixed flow, one by one 22.2 +/- 4.6 [21.0, 23.5] (100.0)
+    TF 150  um: vessels alone 20.0 +/- 1.5 [19.6, 20.4] (100.0); fixed pressure, together 95.6 +/- 4.8 [94.2, 96.9] (60.0); fixed flow, one by one 40.4 +/- 4.7 [39.1, 41.6] (100.0)
+    TF 250  um: vessels alone 38.6 +/- 1.7 [38.1, 39.0] (62.0); fixed pressure, together 100.0 +/- 0.0 [100.0, 100.0] (0.0); fixed flow, one by one 61.9 +/- 4.9 [60.5, 63.2] (100.0)
+  3-D, degree 3 (width CV 0.3):
+    TF 100  um: vessels alone 12.0 +/- 1.6 [11.6, 12.4] (100.0); fixed pressure, together 42.5 +/- 11.2 [39.5, 45.7] (100.0); fixed flow, one by one 22.7 +/- 4.3 [21.6, 23.9] (100.0)
+    TF 150  um: vessels alone 19.9 +/- 1.5 [19.5, 20.3] (100.0); fixed pressure, together 97.6 +/- 4.7 [96.2, 98.8] (26.0); fixed flow, one by one 41.8 +/- 5.4 [40.3, 43.2] (100.0)
+    TF 250  um: vessels alone 38.7 +/- 1.9 [38.2, 39.2] (72.0); fixed pressure, together 100.0 +/- 0.0 [100.0, 100.0] (0.0); fixed flow, one by one 63.0 +/- 4.4 [61.8, 64.2] (100.0)
+  3-D, degree 4: diamond (width CV 0.3):
+    TF 100  um: vessels alone 9.1 +/- 1.5 [8.7, 9.5] (100.0); fixed pressure, together 13.6 +/- 2.9 [12.8, 14.5] (100.0); fixed flow, one by one 10.9 +/- 2.3 [10.2, 11.5] (100.0)
+    TF 150  um: vessels alone 14.8 +/- 1.6 [14.3, 15.2] (100.0); fixed pressure, together 32.5 +/- 6.0 [30.9, 34.1] (100.0); fixed flow, one by one 19.4 +/- 2.5 [18.7, 20.1] (100.0)
+    TF 250  um: vessels alone 29.7 +/- 1.8 [29.2, 30.1] (100.0); fixed pressure, together 98.3 +/- 3.3 [97.4, 99.2] (26.0); fixed flow, one by one 40.5 +/- 4.1 [39.3, 41.6] (100.0)
+  3-D, degree 4: diamond, matched shear spread (width CV 0.38):
+    TF 100  um: vessels alone 13.6 +/- 1.7 [13.2, 14.1] (100.0); fixed pressure, together 26.5 +/- 5.0 [25.1, 27.9] (100.0); fixed flow, one by one 18.5 +/- 3.0 [17.7, 19.3] (100.0)
+    TF 150  um: vessels alone 21.0 +/- 1.9 [20.5, 21.5] (100.0); fixed pressure, together 63.2 +/- 11.7 [60.0, 66.5] (100.0); fixed flow, one by one 31.2 +/- 3.9 [30.1, 32.3] (100.0)
+    TF 250  um: vessels alone 36.6 +/- 1.9 [36.1, 37.1] (100.0); fixed pressure, together 99.3 +/- 1.8 [98.7, 99.7] (16.0); fixed flow, one by one 53.2 +/- 4.8 [51.9, 54.5] (100.0)
+
+Network minus vessels alone, fixed pressure, together, on the same draws: mean difference [95% CI], and the ratio of the means
+  2-D honeycomb of step 7 (sides open)            100 um: 29.5 [24.5, 34.7], x3.36; 150 um: 68.4 [64.1, 72.3], x4.38; 250 um: 62.2 [61.1, 63.3], x2.64
+  2-D, degree 3: honeycomb periodic across        100 um: 31.4 [28.5, 34.3], x3.61; 150 um: 75.6 [74.3, 76.9], x4.78; 250 um: 61.4 [61.0, 61.9], x2.59
+  3-D, degree 3                                   100 um: 30.6 [27.7, 33.5], x3.55; 150 um: 77.7 [76.2, 78.9], x4.9; 250 um: 61.3 [60.8, 61.8], x2.59
+  3-D, degree 4: diamond                          100 um: 4.5 [3.9, 5.1], x1.49; 150 um: 17.7 [16.4, 19.1], x2.2; 250 um: 68.7 [67.7, 69.6], x3.32
+  3-D, degree 4: diamond, matched shear spread    100 um: 12.9 [11.7, 14.0], x1.94; 150 um: 42.2 [39.2, 45.3], x3.0; 250 um: 62.6 [61.9, 63.3], x2.71
+
+2 of 2 checks passed

@@ -1,0 +1,29 @@
+Part 1. Stage 1 rate table against the BioModels file
+  entries in the table: 43; matched to a reaction in the file: 43; in the table only: 0; in the file only: 0
+  largest relative difference between a constant here and in the file: 0.0
+    k1: here 0.0031, file 0.0031, relative difference 0.0
+    k2: here 3.2e6, file 3.2e6, relative difference 0.0
+    k3: here 0.0031, file 0.0031, relative difference 0.0
+  constants identical to 12 digits: 43 of 43
+
+Part 2. Stage 1 thrombin curves against an independent implementation (Python, SciPy)
+  TF pM   peak nM (here / reference)      rel. difference   t(2 nM) s (here / ref.)   t(10 nM) s (here / ref.)
+  5      395.183416 / 395.183416         8.3e-10           198.7116 / 198.7116       371.955 / 371.955
+  10     467.653923 / 467.653923         2.4e-10           113.4471 / 113.4471       203.1186 / 203.1186
+  25     574.015506 / 574.015506         6.3e-10           69.7732 / 69.7732         104.3434 / 104.3434
+  largest relative difference in peak thrombin: 8.3e-10
+  largest difference in the times to 2 and 10 nM: 4.5e-05 s
+
+Part 3. Stage 1 conservation
+  largest drift of a conserved group over the three runs above: 3.8e-15 (relative)
+
+Part 4. Stage 2 transport against Leveque's analytical solution (constant wall flux, no reaction)
+  patch um  shear 1/s  dx um  dy um  solver nM   Leveque nM  difference
+  200       28.0       5.0    2.0    0.09912     0.09975     -0.6%
+  200       5.0        5.0    2.0    0.17542     0.17713     -1.0%
+  200       40.0       5.0    2.0    0.08799     0.08857     -0.6%
+  100       28.0       5.0    2.0    0.07741     0.07917     -2.2%
+  400       28.0       5.0    2.0    0.12615     0.12567     0.4%
+  200       28.0       2.5    1.0    0.09936     0.09975     -0.4%
+  largest difference on the default grid (dx 5 um, dy 2 um): 2.2%
+  (the last row repeats the first on a grid twice as fine)
