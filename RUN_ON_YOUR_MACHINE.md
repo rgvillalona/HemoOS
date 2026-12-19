@@ -213,6 +213,92 @@ Expected: `agree (within 1%): 43 of 43` and `RESULT: the table matches the publi
 
 ---
 
+## The regression suite: one command instead of every `Compare-Object`
+
+Added December 2026 (stage 0). Every `Compare-Object` step further down is now done for you.
+The suite knows which saved output belongs to which script, which files that script needs, and
+which numbers in an output are run times that differ on every machine and must be left out of
+the comparison.
+
+Run these four, in this order, the first time:
+
+```
+PS D:\Projects\Simulators\HemoOS> julia --project=. test\runtests.jl
+```
+
+About three minutes. 1,289 checks: 724 unit tests and 565 of the suite itself. Three of them
+recompute a published result from scratch rather than reading it from a file -- the fifteen
+Step 2 thresholds, the smallest network of the APS scale table, and the accuracy the pulsatile
+solver was verified to. The last line reads `passed: ... failed: ... total: ...`.
+
+```
+PS ...> julia --project=. test\regress.jl published
+```
+
+Seconds. Takes all 355 numbers of the three submissions' records and of `docs\verification.md`,
+finds each one in the file its row names, and compares it at the digits published. It should say
+`355 of 355 stand`, then the breakdown of what holds each number.
+
+```
+PS ...> julia --project=. test\regress.jl run quick --jobs 4
+```
+
+About fifteen minutes of computation. `--jobs 4` runs four entries at once -- set it to your core
+count. Each entry runs in a folder of its own under `results\regress\NAME\`, holding a copy of
+its script and only the files its row says it needs, so nothing left in `results\` by an earlier
+run can change an answer or hide a change. When it finishes it prints one line per entry.
+
+```
+PS ...> julia --project=. test\regress.jl status
+```
+
+Seconds. Says where every entry stands without running anything.
+
+### What the words in the right-hand column mean
+
+| | |
+| --- | --- |
+| `same` | every line identical, after the run times are left out |
+| `MOVED` | the same lines, but a number changed -- it prints which, and by how much |
+| `BROKEN` | lines appeared or disappeared, or the shape of the output changed |
+| `FAILED` | the script stopped; `stderr.txt` in its folder says why |
+| `STALE` | it ran, but the code or its row has changed since |
+| `not run` | no run of this code to compare |
+| `no copy` | it ran, but nothing is saved to compare it with yet |
+
+A `MOVED` line gives the size of the move as a percentage. A change in the last digit is what a
+different machine's arithmetic does and is expected; a move of a per cent is not.
+
+### Other commands
+
+```
+julia --project=. test\regress.jl check                 compare what a script you ran by hand left in results\
+julia --project=. test\regress.jl list                  every row of the table and what it needs
+julia --project=. test\regress.jl hidden NAME           which numbers are left out of that comparison and why
+julia --project=. test\regress.jl compare NEW OLD       two files by hand, with the same numbers left out
+julia --project=. test\regress.jl run NAME1 NAME2       named entries, and whatever they need, in order
+julia --project=. test\regress.jl run pin --jobs 4      the slow tier: hours. Before a merge, not every day.
+```
+
+`check` is the bridge to the old way of working: run a script by hand as the sections below
+describe, then `check` compares whatever it wrote into `results\` with the saved copy, with the
+same run times left out. It replaces the `Compare-Object` line in every section.
+
+`pin` saves a new reference for an entry, and refuses to touch `expected\*.txt`: those are the
+record of what was submitted and are only ever changed by hand.
+
+### Windows
+
+Nothing special to do about line endings -- the comparer normalises them before comparing, so a
+clone that checked out CRLF still compares equal. `.gitattributes` also tells git to leave
+`expected\**` alone on future clones.
+
+### What to paste back
+
+Only the last lines: the `passed:/failed:` line of `runtests.jl`, the counts line of `published`,
+and the one-line-per-entry block at the end of a `run`. If something says `MOVED` or `BROKEN`,
+paste its indented lines too -- they name the numbers.
+
 ## Research step 2: a tissue-factor patch under flow
 
 Research step 2 (the flow step of the HemoOS plan, not setup step 2) puts a clotting switch
