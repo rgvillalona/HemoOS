@@ -49,10 +49,12 @@ been read out of an output computed in this run rather than out of the saved cop
 
 ## 3. The suite's own tests
 
-The suite is checked by its own tests, which run inside `test/runtests.jl` in seconds: 540 checks of the
+The suite is checked by its own tests, which run inside `test/runtests.jl` in seconds: 565 checks of the
 comparer, the run-time patterns, the table, the plan, the scheduler, the per-entry folder, and every
-published number. They run against a small made-up world in a temporary folder, so they do not depend on
-the real outputs.
+published number. Most of them run against a small made-up world in a temporary folder, so they do not
+depend on the real outputs. A full test run is now 1,289 checks (724 unit tests and 565 of the suite),
+and on an unchanged copy of the repository 1,288 of them pass; the one failure is "every row has its
+saved copy", which stands until the long re-run has pinned the last of the pinned tier.
 
 Three of those checks recompute a published result live, in seconds, rather than trusting a file: the
 fifteen thresholds of Step 2 (by the bracket they were found in), the smallest network of the scale

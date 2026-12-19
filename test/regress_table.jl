@@ -55,6 +55,12 @@ const SUMMARY_TIMES = [r"(?<=seconds on one thread: flow solve )\S+(?= \(\d+ ite
 
 # part d of validate_step2.jl times each grid: "switch shear 27.5 s^-1  (63.0 s)". The stop times that other
 # parts print ("... at 800.0 s)") are results of the model and stay compared.
+# time_rule.jl compares the cost of one surface-model run with the cost of the comparison rule. Almost
+# every number it prints is a duration; what it computes are the four starts/no verdicts and the count of
+# vessels the rule clots, and those stay. The seconds are taken alone, never the verdict beside them.
+const T_RULE_COST = [r"\d+\.\d+(?= s$)", r"(?<=decided in )\d+\.\d+(?= ms)", r"(?<=about )\d+\.\d+(?= ns each$)",
+                     r"(?<=costs between )\d+\.\d+(?= and )", r"(?<= and )\d+\.\d+(?= s here)", r"(?<=the rule about )\d+\.\d+(?= ns)",
+                     r"(?<=a factor of about )\S+(?= or more$)"]   # the ratio of two measured times moves with them
 const T_GRID = r"(?<=s\^-1  \()[\d.]+(?= s\)$)"
 # check_sbml.jl prints where it found the file of the published model: a path, different in every folder
 const P_SBML = r"(?<=against ).*(?=BIOMD0000000335_url\.xml)"
@@ -135,6 +141,7 @@ const ENTRIES = [
     entry("check_sbml"; tier = :pin, script = "check_sbml.jl", minutes = 0.1, output = "sbml_check.txt", inputs = [SBML], masks = [P_SBML]),
     entry("verify_components"; tier = :pin, script = "verify_components.jl", minutes = 1.1, inputs = [SBML]),
     entry("strip_vs_disc"; tier = :pin, script = "strip_vs_disc.jl", minutes = 0.1, output = :stdout),
+    entry("time_rule"; tier = :pin, script = "time_rule.jl", minutes = 0.6, output = "time_rule.txt", masks = T_RULE_COST),
     entry("calibrate_step2"; tier = :pin, script = "calibrate_step2.jl", minutes = 5.0, output = :stdout),
     entry("compare_dissolved_switch"; tier = :pin, script = "compare_dissolved_switch.jl", minutes = 5.0, output = :stdout),
     entry("step2_checks"; tier = :pin, script = "step2.jl", minutes = 15.0),

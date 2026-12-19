@@ -1,0 +1,12 @@
+HemoOS: the cost of one clotting decision
+
+simulated with the Step 2 surface model (does coagulation start?):
+  200 um patch, 40 1/s, channel 200 um tall: no       7.81 s
+  400 um patch, 40 1/s, channel 200 um tall: starts   15.0 s
+  400 um patch, 77 1/s, vessel 20 um across : no       0.42 s
+  800 um patch, 77 1/s, vessel 20 um across : starts   1.13 s
+
+with the rule (shear rate below 0.18 1/s per um of TF, the value for a 20 um vessel):
+  1000000 vessels decided in 1.72 ms (477592 start); about 1.7 ns each
+
+one simulated decision costs between 0.42 and 15.0 s here, the rule about 1.7 ns: a factor of about 1e8 or more
