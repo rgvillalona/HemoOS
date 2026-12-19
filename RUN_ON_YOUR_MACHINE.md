@@ -254,6 +254,15 @@ PS ...> julia --project=. test\regress.jl status
 
 Seconds. Says where every entry stands without running anything.
 
+### What the first run on a new machine should say
+
+`runtests.jl` reports **one** failure today, and it is expected: "every row has its saved copy".
+The pinned tier was still being filled in when the work was paused, so some rows have no saved
+copy yet. Anything else that fails is news -- those numbers have only ever been checked on one
+four-core Linux machine, so your run is the first test of whether they hold on other hardware.
+
+`published` reads files only, so it should say `355 of 355 stand` anywhere.
+
 ### What the words in the right-hand column mean
 
 | | |
@@ -271,14 +280,17 @@ different machine's arithmetic does and is expected; a move of a per cent is not
 
 ### Other commands
 
-```
-julia --project=. test\regress.jl check                 compare what a script you ran by hand left in results\
-julia --project=. test\regress.jl list                  every row of the table and what it needs
-julia --project=. test\regress.jl hidden NAME           which numbers are left out of that comparison and why
-julia --project=. test\regress.jl compare NEW OLD       two files by hand, with the same numbers left out
-julia --project=. test\regress.jl run NAME1 NAME2       named entries, and whatever they need, in order
-julia --project=. test\regress.jl run pin --jobs 4      the slow tier: hours. Before a merge, not every day.
-```
+Type these one at a time. Nothing after the command is part of it -- what each one does is in
+the right-hand column, not on the line you type.
+
+| Command (all after `julia --project=.`) | What it does |
+| --- | --- |
+| `test\regress.jl check` | compares what a script you ran by hand left in `results\` |
+| `test\regress.jl list` | every row of the table and what it needs |
+| `test\regress.jl hidden NAME` | which numbers are left out of that comparison, and why |
+| `test\regress.jl compare NEW OLD` | two files by hand, with the same numbers left out |
+| `test\regress.jl run NAME1 NAME2` | named entries, and whatever they need, in order |
+| `test\regress.jl run pin --jobs 4` | the slow tier: hours. Before a merge, not every day |
 
 `check` is the bridge to the old way of working: run a script by hand as the sections below
 describe, then `check` compares whatever it wrote into `results\` with the saved copy, with the
