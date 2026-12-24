@@ -3,6 +3,11 @@
 #   julia --project=. scripts/rule_in_array.jl              (vessels 180 um apart)
 #   julia --project=. scripts/rule_in_array.jl 220          (another spacing, in um)
 #   julia --project=. scripts/rule_in_array.jl 180 1.0      (another spread of the shear rates)
+#   julia --project=. scripts/rule_in_array.jl 140 0.7 160  (more draws of the shear rates)
+#   julia --project=. scripts/rule_in_array.jl 240 0.7 16 measured   (oxygen values measured in a rat tumor)
+#
+# The draws come from a fixed seed, 61 values each, one draw after another, so asking for more draws
+# EXTENDS the sample: draws 1 to 16 of a 160-draw run are the same draws as a 16-draw run.
 #
 # For a given length of vessel wall exposing tissue factor (TF), the Step 2 rule decides vessel by
 # vessel whether coagulation starts: it starts where the vessel's wall shear rate is below the
@@ -37,12 +42,20 @@ avg(v) = sum(v) / length(v)
 
 spacing_um = length(ARGS) >= 1 ? parse(Float64, ARGS[1]) : 180.0
 cv_shear = length(ARGS) >= 2 ? parse(Float64, ARGS[2]) : 0.7     # spread between vessels (assumed)
-tag = (spacing_um == 180.0 && cv_shear == 0.7) ? "" : string("_", round(Int, spacing_um), "_cv", cv_shear)
+ndraws = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 16            # independent draws of the shear rates
+oxygen = length(ARGS) >= 4 ? ARGS[4] : "default"                 # which oxygen values: "default" or "measured"
+ndraws >= 1 || error("the third argument (draws) must be 1 or more, not ", ndraws)
+oxygen in ("default", "measured") ||
+    error("the fourth argument must be \"default\" or \"measured\", not \"", oxygen, "\"")
+tag = string((spacing_um == 180.0 && cv_shear == 0.7) ? "" : string("_", round(Int, spacing_um), "_cv", cv_shear),
+             ndraws == 16 ? "" : string("_n", ndraws),
+             oxygen == "default" ? "" : string("_", oxygen))
 clot = SurfaceClotting()
-tissue = OxygenTissue()
+# "measured": oxygen values measured in a rat carcinoma (Dewhirst 1992, 1994), as the APS scripts use
+# them (refs/aps_notes.md, section 4). The default is 60 mmHg at the wall and 7.0 mmHg/s.
+tissue = oxygen == "measured" ? OxygenTissue(P_blood = 26.0, M0 = 10.7 * 1.06e-3) : OxygenTissue()
 radius = 10um
 mean_shear = 77.0             # 1/s, mean wall shear rate in human tumor vessels (Fisher et al. 2016)
-ndraws = 16                   # independent draws of the shear rates
 tf_lengths = (100, 200, 250, 300, 350, 400, 500, 600)    # um of wall exposing TF
 rings = spacing_um < 160 ? 4 : 3          # close vessels reach farther than one ring: use two buffer rings
 nv = 1 + 3 * rings * (rings + 1)          # 37 vessels with three rings, 61 with four
@@ -50,6 +63,9 @@ nv = 1 + 3 * rings * (rings + 1)          # 37 vessels with three rings, 61 with
 say("HemoOS: the clotting rule applied to every vessel of an array")
 say("array: ", nv, " vessels of radius ", r1(radius / um), " um, ", r1(spacing_um), " um apart; the inner 19 are scored")
 say("wall shear rates: log-normal, mean ", mean_shear, " 1/s, coefficient of variation ", cv_shear, "; ", ndraws, " independent draws")
+oxygen == "measured" &&
+    say("oxygen: values measured in a rat carcinoma, ", tissue.P_blood, " mmHg at the wall of an open vessel, ",
+        round(tissue.M0 / tissue.alpha, digits = 1), " mmHg/s consumed (Dewhirst 1992, 1994)")
 say("")
 
 # --- 1. the rule: threshold shear rate against TF length, from the Step 2 model in a channel as tall as the vessel is wide
@@ -232,8 +248,12 @@ for q in 0:6
     isempty(v) && (say("  ", rpad(q, 20), " none"); continue)
     say("  ", rpad(q, 20), " ", rpad(length(v), 7), " ", rpad(string(r1(avg(v)), " (", r1(minimum(v)), "-", r1(maximum(v)), ")"), 40), " ", count(>(0), v))
 end
-# expected only where vessels are close: from about 220 um apart, blocked vessels farther away matter too
-if spacing_um <= 200 && !isempty(by_k[1])
+# Expected only where vessels are close: from about 220 um apart, blocked vessels farther away matter
+# too. The 200 um limit assumes the DEFAULT oxygen values, under which an open vessel reaches across
+# the gap to its blocked neighbour. The measured values (26 mmHg, 10.7 mmHg/s) shorten that reach to
+# less than any spacing used here, so the claim does not hold and is not checked; the line below
+# reports what happened either way.
+if oxygen == "default" && spacing_um <= 200 && !isempty(by_k[1])
     check("a blocked vessel whose six neighbours are all open never causes necrosis at this spacing", maximum(by_k[1]) == 0)
 end
 let q = 0
