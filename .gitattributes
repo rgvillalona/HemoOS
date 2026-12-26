@@ -1,3 +1,7 @@
+# Check every text file out with the line endings it was written and tested with (LF), on Windows
+# too. Git for Windows otherwise rewrites them on checkout, and a test that reads this very file
+# line by line then fails for a reason that has nothing to do with the model.
+* text=auto eol=lf
 # The saved outputs are compared with what a fresh run writes, line for line (test/regress.jl).
 # Never translate their line endings on checkout: a Windows clone must get the same bytes as this one.
 expected/** -text

@@ -2180,7 +2180,7 @@ let saved = name -> read(joinpath(Regress.ROOT, "expected", name * ".txt"), Stri
        ["6.71", "442.4", "101.2", "15.75", "0.55", "449.6", "108.4"]  # not the 1141 iterations or the 130 rounds
     @t hidden_on("aps_slab3d", pick("aps_slab3d", r"cases in")) == ["4274"] &&
        hidden_on("aps_slab3d", pick("aps_slab3d", r"^  default, draw 1, fixed flow")) == ["64"]   # the sweeps stay, the seconds go
-    timed = ("aps_scale.jl", "aps_summary.jl", "aps_flowo2.jl", "aps_flowo2_budget.jl", "aps_slab3d.jl")
+    timed = ("aps_scale.jl", "aps_summary.jl", "aps_flowo2.jl", "aps_flowo2_budget.jl", "aps_slab3d.jl", "time_rule.jl")
     @t all(e -> (isempty(e.masks) && isempty(e.skip)) == !(e.script in timed || e.name == "check_sbml" || e.script == "validate_step2.jl"), Regress.ENTRIES)   # no other output has anything left out ...
     let e = Regress.entry_named("validate_step2_d")                                                   # ... but for the run time of each grid in one part of the validation battery
         @t Regress.mask_line("D grid dx=5.0 um dy=2.0 um: switch shear 27.98 s^-1  (63.0 s)", e.masks, e.skip) == "D grid dx=5.0 um dy=2.0 um: switch shear 27.98 s^-1  ({machine} s)"

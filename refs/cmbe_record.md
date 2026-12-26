@@ -56,8 +56,8 @@ Necrotic share of the scored tissue with 350 um of TF (%):
 
 Until now the second and third rows had no command in the repository: `rule_in_array.jl` fixed the
 draw count at 16 and always used the default oxygen values. It now takes both, so every number in
-the table above comes from one line (times are for four cores; 16 draws at 140 um is about 11 min,
-and the cost scales with the draws):
+the table above comes from one line (the script uses one core; where it was written, 16 draws at
+140 um took about 11 min, and the cost grows with the draws):
 
 | Row | Command |
 | --- | --- |
@@ -69,10 +69,18 @@ The draws come from a fixed seed, 61 values per draw taken one draw after anothe
 more draws EXTENDS the sample: draws 1 to 16 of the 160-draw run are the same draws as the 16-draw
 run. The two unusually clotted draws are still in the 160, they are simply outweighed.
 
-One check inside the script, that a blocked vessel whose six neighbours are all open loses no
-tissue, is made only with the default oxygen values: it assumes an open vessel reaches across the
-gap, which the measured values (26 mmHg, 10.7 mmHg/s) break at every spacing used here. The script
-reports what happened either way.
+Three statements inside the script are checked only with the default oxygen values, because they
+are claims about that case: that there is no necrosis while every vessel is open, that necrosis
+appears only in the territory of a blocked vessel, and that a blocked vessel whose six neighbours
+are all open loses no tissue. The measured values (26 mmHg, 10.7 mmHg/s) break each of them at some
+spacing used here, so with them the script reports what happened instead of passing or failing
+(the first two since 26 December 2026; before that the 220 and 240 um runs would have printed FAIL).
+
+With the measured values and every vessel open, the share of the scored tissue that is necrotic is
+0.0% at 140 and 180 um, 37.2% at 220 um and 50.4% at 240 um (one oxygen solve each, 26 December
+2026; the script prints this share at the top of a measured run). The third row of the table is a
+total that contains it: set against the 70% and 76% of that row, more than half is there before
+any vessel clots.
 
 The 4% at 140 um rests on 16 draws, two of them unusually clotted; 160 draws give 1.4%. The 40% at
 240 um does not move. With oxygen values measured in a rat tumor (26 mmHg next to flowing vessels,

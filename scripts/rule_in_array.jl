@@ -171,7 +171,16 @@ function oxygen_for(blocked::BitVector)
 end
 
 open_case = oxygen_for(falses(nv))
-check("with no vessel blocked there is no necrosis", open_case.necrotic == 0)
+# With the DEFAULT oxygen values all of the tissue is supplied while every vessel is open, so any
+# necrosis is the work of a blocked vessel: that is claimed, and checked. The measured values
+# (26 mmHg, 10.7 mmHg/s) do not reach across the wider spacings even with every vessel open, so there
+# the claim does not hold and is not checked. The share that is necrotic before anything clots is
+# reported instead; the table below gives the total, which contains it.
+if oxygen == "default"
+    check("with no vessel blocked there is no necrosis", open_case.necrotic == 0)
+else
+    say("with no vessel blocked, ", r1(100 * open_case.necrotic), "% of the scored tissue is necrotic already (below ", tissue.P_necrosis, " mmHg)")
+end
 say("with every vessel open, ", r1(100 * open_case.hypoxic), "% of the tissue is hypoxic (below ", tissue.P_hypoxia, " mmHg)")
 
 # --- 5. the scan over TF length
@@ -204,7 +213,13 @@ say("distinct sets of blocked vessels produced by the rule: ", length(used))
 check("every oxygen solve converged", all(r.converged for r in solved))
 check("blocking more vessels never reduces necrosis",
       all(necrotic_pct[p, c] >= necrotic_pct[p, c - 1] - 1e-9 for p in 1:ndraws, c in 2:length(tf_lengths)))
-check("necrosis appears only in the territory of a blocked vessel, never in that of an open one", all(solved[k].stray == 0 for k in used))
+# Claimed, and checked, for the default oxygen values only (see the open case above). With the measured
+# values an open vessel may not reach the whole of its own territory; the line says how often.
+if oxygen == "default"
+    check("necrosis appears only in the territory of a blocked vessel, never in that of an open one", all(solved[k].stray == 0 for k in used))
+else
+    say("necrosis in the territory of an open vessel: in ", count(solved[k].stray > 0 for k in used), " of the ", length(used), " distinct sets")
+end
 # the share of the scored vessels that clotted against the exact share of the distribution: within three
 # standard errors of a sample of 19 * ndraws independent vessels, at every TF length
 check("the clotted share of the scored vessels agrees with the distribution at every TF length",
