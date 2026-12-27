@@ -21,8 +21,8 @@ Nothing is merged unless all four hold:
    that tests it, and the first run is reported whatever it says.
 
 And one standing rule: **`expected/*.txt` is never rewritten by a tool.** Those files are the record of
-what was computed for the submissions. If one of them must change, it is changed by hand and the commit
-says why. `test/regress.jl pin` refuses them.
+what was computed for the submissions and of the runs that correct it. If one of them must change, it is
+changed by hand and the commit says why. `test/regress.jl pin` refuses them.
 
 ## Stage 0 -- the safety net (done; this file is part of it)
 
@@ -61,7 +61,10 @@ machine (run times are left out of comparisons on purpose, and listed by `regres
 that exist only in the notes, and numbers nothing in the repository computes -- both are listed as such
 in `test/published.jl` rather than quietly left out. Identity has been shown on one four-core Linux
 machine only: the saved outputs contain numbers at the level of rounding noise (a power imbalance of
-5.3e-10, a drift of 3.8e-15) that another machine's BLAS may round differently.
+5.3e-10, a drift of 3.8e-15) that another machine's BLAS may round differently. (One exception since:
+on 26 and 27 December 2026 three outputs of `scripts/rule_in_array.jl` came out the same on a Windows
+machine, and eight more were written there and nowhere else; see the last section of
+`refs/cmbe_record.md`.)
 
 ## Stage 1 -- one geometry
 
@@ -104,6 +107,9 @@ and cells in one run). Predictions before runs, as in the rule above.
   neither can be reproduced from the committed scripts. One argument added to
   `scripts/rule_in_array.jl` would fix both, and is the smallest change that makes the poster's
   numbers reproducible.
+  Decided and done: the script has taken the draw count and the oxygen values since 24 December
+  2026, and the eight outputs have been saved in `expected/` since 27 December 2026 (last section
+  of `refs/cmbe_record.md`).
 - Whether the thresholds that differ by search settings (14.6 against 14.53, 28.0 against 28.06,
   63.0 against 62.93) should be made one number, or stay as they are with the settings written beside
   each.

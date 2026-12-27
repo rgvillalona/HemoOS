@@ -12,6 +12,9 @@ re-run so far come back identical. Two published numbers are right but cannot be
 committed scripts, eleven sentences in the records point at the wrong file or state a number the
 repository does not hold, and the suite itself had to be fixed twice before it could be trusted.
 
+Note, 27 December 2026: the two numbers without a command now have one, and a saved output each
+(section 6). One of the proposed corrections was wrong and is withdrawn (section 7, item 4).
+
 ## 1. The published numbers
 
 `test/regress.jl published` reads every number of the three records and of `docs/verification.md`,
@@ -24,6 +27,10 @@ finds it in the file the row names, and compares it at the digits published.
        13  printed by a script with no saved output
        42  in the notes only
         8  nothing in the repository holds it
+
+(Since 27 December 2026 the first and fourth lines read 261 and 25: seventeen numbers of the CMBE
+record's necrosis table and of the paragraph under it moved from the notes to a saved output. See
+section 6.)
 
 The last line is the honest part of the count, so here are all eight: three are publication years in
 citations (Fisher 2016, Bouchnita 2023, Kastrup 2006); two are the platelet-rich-plasma range "60 to 70
@@ -43,6 +50,9 @@ differ on every machine are taken out.
 | the quick tier (10 outputs, 15 min) | 10 of 10 identical |
 | the record tier (23 outputs) | 10 of 23 identical so far |
 | the pinned tier (22 outputs) | 6 of 22 run so far, all identical |
+
+(The record tier has had 31 outputs since 27 December 2026. The eight added ones were written on a
+second machine and are not part of this re-run.)
 
 Nothing has moved or broken in any entry that has finished. Of the published numbers, 45 have so far
 been read out of an output computed in this run rather than out of the saved copy, and all 45 stand.
@@ -109,6 +119,13 @@ One argument added to that script would make both reproducible, and is the small
 the poster's numbers follow from the committed code. The prediction for each was written down before
 the run that tested it.
 
+Note, 27 December 2026: done. `scripts/rule_in_array.jl` has taken the draw count and the oxygen
+values since 24 December 2026, and the author ran all eight commands on a second machine on 26 and
+27 December. On that machine the three means that were still running here came out as published
+(12.3, 32.0, 39.9); this machine has no output of those three, so each rests on that one run. The
+160-draw output is byte-identical to the one made at stage 0. The outputs are saved in `expected/`;
+the last section of `refs/cmbe_record.md` says what each was compared with.
+
 ## 7. Proposed corrections to the records
 
 Found by one reader and confirmed by a second, independently, against the files. Nothing has been
@@ -120,8 +137,14 @@ edited: these are for the author to decide.
 2. CMBE record line 34: Figure 1's axis is given as "2 to 70 1/s"; the script scans to 80 and sets no
    limit, so the figure as drawn runs 2 to 80.
 3. CMBE record lines 52-58: the "more draws" row and the "no clot at all" row have no command (see 6).
+   (The "more draws" row has had one since 24 December 2026; the "no clot at all" numbers have been
+   printed by a run with the measured values since 26 December 2026. See the note under 6.)
 4. CMBE record line 53: the rat-tumour row (35 / 52 / 70 / 76) is a mean over three TF lengths
    (34.5 / 50.7 / 69.3 / 75.1), a different statistic from the rows around it.
+   (Withdrawn, 27 December 2026: this was wrong. The row is the 350 um row alone, the same statistic
+   as the rows around it: `expected/step3_array*_measured.txt` print 34.5 / 52.2 / 70.2 / 75.8. The
+   means over three TF lengths are what `scripts/aps_necrosis.jl measured` prints; at 140 um the two
+   agree to one decimal, which is how they came to be taken for each other.)
 5. CMBE record line 64: "about 60 to 70 1/s" for platelet-rich plasma is from the literature; the notes
    give the same experiment as "on at 20, off at 80".
 6. CMBE record line 57: the one-vessel reach with the measured values, 88 um, is printed as 87.9, 88.2
@@ -144,4 +167,6 @@ Figures: no SVG is compared. Numbers that exist only in the notes, and the eight
 above) -- both are marked as such rather than quietly left out. Run times are left out of every
 comparison on purpose; `regress.jl hidden` lists exactly which numbers that is. And identity has been
 shown on one four-core Linux machine: the saved outputs contain numbers at the level of rounding noise
-that another machine's arithmetic may round differently.
+that another machine's arithmetic may round differently. (Note, 27 December 2026: three outputs of
+`scripts/rule_in_array.jl` have since come out the same on a second machine, and eight more were
+written there and nowhere else; see the note under 6.)

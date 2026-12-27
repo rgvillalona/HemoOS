@@ -75,6 +75,12 @@ whatever was changed after the review.
   `rule_in_array.jl 140` and `rule_in_array.jl 240` reproduced their saved outputs **byte for byte**.
 - The same day, allowing one viscosity per segment was checked not to disturb anything: flows,
   pressures and clot cascades on nine networks were **bit-for-bit identical** to the previous version.
+- **Checked on 26 and 27 December 2026 on a second machine** (Windows, Julia 1.13.5 in place of Linux,
+  Julia 1.10.4): `rule_in_array.jl 140` and `rule_in_array.jl 240` reproduced their saved outputs
+  character for character, and the 160-draw run at 140 µm came out **byte for byte** as it had on
+  Linux. The eight outputs behind the corrected necrosis numbers (more draws; the oxygen values
+  measured in a rat tumour) were written there and are saved in `expected/`; seven of them rest on
+  that one run each. See the last section of `refs/cmbe_record.md`.
 - `scripts/aps_summary.jl` rebuilds every number of the APS abstract from the result files, so the whole
   set can be re-derived in seconds.
 

@@ -2,12 +2,13 @@
 #
 #   name      the row's name; also its folder under results/regress/ and, unless `output` says
 #             otherwise, the name of the text file its script writes into results/
-#   tier      :record  the saved outputs behind the submissions (expected/*.txt); hours
+#   tier      :record  the saved outputs behind the submissions and the corrections to them (expected/*.txt); hours
 #             :quick   the fast alarm (expected/quick/); about a quarter of an hour
 #             :pin     pinned at stage 0, too slow for the alarm (expected/pins/); to be run before a merge
 #   script    the file in scripts/; args are passed to it
 #   threads   true for the scripts that use every processor core (run with -t auto)
-#   minutes   about how long it takes, measured at stage 0 on a 4-core machine
+#   minutes   about how long it takes on a 4-core machine: timed at stage 0 for the rows whose figure has a
+#             decimal, an estimate for the round ones (`regress.jl status` prints what a run really took)
 #   output    the text file the row is judged by, or :stdout for a script that only prints
 #   needs     files in results/ that it reads and other rows write; the row sees these and no others.
 #             "a.csv" => "b.csv" gives it the other row's a.csv under the name b.csv
@@ -88,13 +89,28 @@ const ENTRIES = [
           needs = ["aps_cascade_quick.csv", "aps_cascade_fine_quick.csv", "aps_net3d_quick.csv", "aps_scale_quick.csv", "aps_scale_coarse_quick.csv",
                    "aps_necrosis_quick.csv", "aps_necrosis_measured_quick.csv"], masks = SUMMARY_TIMES),
 
-    # ---- the record: the 23 saved outputs behind the abstracts and the step notes (expected/*.txt)
+    # ---- the record: the 31 saved outputs behind the abstracts, the step notes and the corrected necrosis
+    #      numbers of the CMBE record (expected/*.txt)
     entry("step7"; tier = :record, script = "step7.jl", threads = true, minutes = 8.6, makes = [RULE]),
     entry("grid_check"; tier = :record, script = "grid_check.jl", minutes = 47.3),
     entry("step3_array"; tier = :record, script = "rule_in_array.jl", minutes = 9.6),
     entry("step3_array_140_cv0.7"; tier = :record, script = "rule_in_array.jl", args = ["140"], minutes = 11.3),
     entry("step3_array_220_cv0.7"; tier = :record, script = "rule_in_array.jl", args = ["220"], minutes = 25.8),
     entry("step3_array_240_cv0.7"; tier = :record, script = "rule_in_array.jl", args = ["240"], minutes = 16.7),
+    # The corrected rows of the CMBE record's necrosis table: more draws, and the oxygen values measured in a rat
+    # tumor. These eight copies were written on a second machine (Windows, Julia 1.13.5) on 26 and 27 December
+    # 2026, each by one run made by hand; the first is byte-identical to a run made on the Linux machine that
+    # wrote the other 23 record copies. Minutes: 58.7 is that Linux run. The other seven of these eight were
+    # not timed and are estimates: with 88 draws, the 16-draw row above by the number of distinct sets at the
+    # rate found at 140 um; measured, the 16-draw row.
+    entry("step3_array_140_cv0.7_n160"; tier = :record, script = "rule_in_array.jl", args = ["140", "0.7", "160"], minutes = 58.7),
+    entry("step3_array_n88"; tier = :record, script = "rule_in_array.jl", args = ["180", "0.7", "88"], minutes = 27.0),
+    entry("step3_array_220_cv0.7_n88"; tier = :record, script = "rule_in_array.jl", args = ["220", "0.7", "88"], minutes = 73.0),
+    entry("step3_array_240_cv0.7_n88"; tier = :record, script = "rule_in_array.jl", args = ["240", "0.7", "88"], minutes = 47.0),
+    entry("step3_array_140_cv0.7_measured"; tier = :record, script = "rule_in_array.jl", args = ["140", "0.7", "16", "measured"], minutes = 11.0),
+    entry("step3_array_measured"; tier = :record, script = "rule_in_array.jl", args = ["180", "0.7", "16", "measured"], minutes = 10.0),
+    entry("step3_array_220_cv0.7_measured"; tier = :record, script = "rule_in_array.jl", args = ["220", "0.7", "16", "measured"], minutes = 26.0),
+    entry("step3_array_240_cv0.7_measured"; tier = :record, script = "rule_in_array.jl", args = ["240", "0.7", "16", "measured"], minutes = 17.0),
     entry("step4"; tier = :record, script = "step4.jl", minutes = 30.0),
     entry("step2_cross_check"; tier = :record, script = "cross_check.jl", minutes = 10.0),
     entry("step2_lumen_reach"; tier = :record, script = "lumen_reach.jl", minutes = 10.0),

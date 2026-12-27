@@ -42,7 +42,7 @@ blockage and low oxygen with necrosis; platelets are absent; the model fails no-
    (b) "Necrosis after clotting depends on vessel spacing": necrotic share against the share of vessels
    clotted, for 140, 180, 220 and 240 um apart, under the upper limit.
 
-## What the methods say about the necrosis numbers (read before reusing them)
+## What the methods say about the necrosis numbers (read before reusing them; re-run in the last section)
 
 Necrotic share of the scored tissue with 350 um of TF (%):
 
@@ -51,36 +51,6 @@ Necrotic share of the scored tissue with 350 um of TF (%):
 | Mean of 16 draws (the abstract) | 3.7 | 15.1 | 32.5 | 39.7 |
 | Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |
 | Oxygen values measured in a rat tumor, 16 draws | 35 | 52 | 70 | 76 |
-
-### The command for each row (added 24 December 2026)
-
-Until now the second and third rows had no command in the repository: `rule_in_array.jl` fixed the
-draw count at 16 and always used the default oxygen values. It now takes both, so every number in
-the table above comes from one line (the script uses one core; where it was written, 16 draws at
-140 um took about 11 min, and the cost grows with the draws):
-
-| Row | Command |
-| --- | --- |
-| Mean of 16 draws (the abstract) | `julia --project=. scripts/rule_in_array.jl 140` (and 180, 220, 240) |
-| Mean of more draws | `julia --project=. scripts/rule_in_array.jl 140 0.7 160` ; `... 180 0.7 88`, `... 220 0.7 88`, `... 240 0.7 88` |
-| Oxygen values measured in a rat tumor | `julia --project=. scripts/rule_in_array.jl 140 0.7 16 measured` (and 180, 220, 240) |
-
-The draws come from a fixed seed, 61 values per draw taken one draw after another, so asking for
-more draws EXTENDS the sample: draws 1 to 16 of the 160-draw run are the same draws as the 16-draw
-run. The two unusually clotted draws are still in the 160, they are simply outweighed.
-
-Three statements inside the script are checked only with the default oxygen values, because they
-are claims about that case: that there is no necrosis while every vessel is open, that necrosis
-appears only in the territory of a blocked vessel, and that a blocked vessel whose six neighbours
-are all open loses no tissue. The measured values (26 mmHg, 10.7 mmHg/s) break each of them at some
-spacing used here, so with them the script reports what happened instead of passing or failing
-(the first two since 26 December 2026; before that the 220 and 240 um runs would have printed FAIL).
-
-With the measured values and every vessel open, the share of the scored tissue that is necrotic is
-0.0% at 140 and 180 um, 37.2% at 220 um and 50.4% at 240 um (one oxygen solve each, 26 December
-2026; the script prints this share at the top of a measured run). The third row of the table is a
-total that contains it: set against the 70% and 76% of that row, more than half is there before
-any vessel clots.
 
 The 4% at 140 um rests on 16 draws, two of them unusually clotted; 160 draws give 1.4%. The 40% at
 240 um does not move. With oxygen values measured in a rat tumor (26 mmHg next to flowing vessels,
@@ -130,3 +100,101 @@ APS version's.
 - Leveque A. Annales des Mines 1928;13:201-299, 305-362, 381-415.
 - Martinez-Gonzalez A et al. Bull Math Biol 2012;74:2875-2896. doi:10.1007/s11538-012-9786-1
 - Rong Y et al. J Neuropathol Exp Neurol 2006;65:529-539. doi:10.1097/00005072-200606000-00001
+
+## Added after the submission: the commands for the necrosis table, and its rows run again
+
+Nothing in this section was in the abstract or in the methods of 1 December 2026. It is kept apart so
+that the sections above read as they did when they were written; the only change made to them is the
+pointer to this section in the heading over the necrosis table. The numbers of this section have no
+rows in `test/published.jl`.
+
+### The command for each row (added 24 December 2026)
+
+Until now the second and third rows had no command in the repository: `rule_in_array.jl` fixed the
+draw count at 16 and always used the default oxygen values. It now takes both, so every number in
+the necrosis table comes from one line (the script uses one core; where it was written, 16 draws at
+140 um took about 11 min, and the cost grows with the draws):
+
+| Row | Command |
+| --- | --- |
+| Mean of 16 draws (the abstract) | `julia --project=. scripts/rule_in_array.jl 140` (and 180, 220, 240) |
+| Mean of more draws | `julia --project=. scripts/rule_in_array.jl 140 0.7 160` ; `... 180 0.7 88`, `... 220 0.7 88`, `... 240 0.7 88` |
+| Oxygen values measured in a rat tumor | `julia --project=. scripts/rule_in_array.jl 140 0.7 16 measured` (and 180, 220, 240) |
+
+The draws come from a fixed seed, 61 values per draw taken one draw after another, so asking for
+more draws EXTENDS the sample: draws 1 to 16 of the 160-draw run are the same draws as the 16-draw
+run. The two unusually clotted draws are still in the 160, they are simply outweighed.
+
+Three statements inside the script are checked only with the default oxygen values, because they
+are claims about that case: that there is no necrosis while every vessel is open, that necrosis
+appears only in the territory of a blocked vessel, and that a blocked vessel whose six neighbours
+are all open loses no tissue. The measured values (26 mmHg, 10.7 mmHg/s) break each of them at some
+spacing used here, so with them the script reports what happened instead of passing or failing
+(the first two since 26 December 2026; before that the 180, 220 and 240 um runs would have printed
+FAIL).
+
+With the measured values and every vessel open, the share of the scored tissue that is necrotic is
+0.0% at 140 and 180 um, 37.2% at 220 um and 50.4% at 240 um (one oxygen solve each, 26 December
+2026; the script prints this share at the top of a measured run). The third row of the table is a
+total that contains it: set against the 70% and 76% of that row, more than half is there before
+any vessel clots.
+
+### The rows run on a second machine (26 and 27 December 2026)
+
+The author ran the commands above, all but those of the first row at 180 and 220 um, on a second
+machine (Windows, Julia 1.13.5; the reproduction of 13 December 2026 reported above was made with
+Julia 1.10.4 on Linux). Each run was made once, by hand; the script uses one core, and up to four
+ran at the same time. Necrotic share of the scored
+tissue with 350 um of TF: the mean over the draws and, in brackets, the smallest and largest draw (%):
+
+| Spacing of the vessels (um) | 140 | 180 | 220 | 240 |
+| --- | --- | --- | --- | --- |
+| 16 draws | 3.7 (0.0-22.0) | not run again | not run again | 39.7 (14.3-75.0) |
+| More draws (160 at 140 um, 88 otherwise) | 1.4 (0.0-24.1) | 12.3 (0.0-48.2) | 32.0 (7.4-68.6) | 39.9 (14.3-75.0) |
+| Draws with any necrosis, of the more draws | 46 of 160 | 87 of 88 | 88 of 88 | 88 of 88 |
+| Measured oxygen values, 16 draws | 34.5 (8.2-71.2) | 52.2 (27.2-85.6) | 70.2 (55.2-90.7) | 75.8 (63.8-92.3) |
+| Measured oxygen values, every vessel open | 0.0 | 0.0 | 37.2 | 50.4 |
+
+What was written down before the runs: the second and third rows of the methods' table, which have
+been in this file since its first version (13 December 2026), and the shares with every vessel open,
+which were put in the subsection above on 26 December 2026, before the runs with the measured values.
+
+What each run was compared with:
+
+- 16 draws at 140 and 240 um (26 December, commit bfee833): the same, character for character, as
+  `expected/step3_array_140_cv0.7.txt` and `expected/step3_array_240_cv0.7.txt` (`test/regress.jl
+  compare`). The runs at 180 and 220 um were not made again.
+- More draws (26 and 27 December, commit f6c55df): the four means are the second row of the methods'
+  table to the digit. The 160-draw output is byte-identical to one written on 17 December 2026 with
+  Julia 1.10.4 on Linux by the script as it was then, changed only to take the draw count and to name
+  its files after it (59 minutes, alone on a four-core machine). For the three 88-draw runs the
+  repository held no earlier output, so each of those rests on this one run.
+- Measured oxygen values (26 December, commit f6c55df): the four means round to the third row of the
+  methods' table. That row is in whole per cent and the 34.5 printed at 140 um is itself rounded to
+  one decimal, so the output does not say whether 34 or 35 is the nearer whole number. The shares
+  with every vessel open are the ones written down before the runs.
+
+What the outputs add to the methods:
+
+- With more draws the mean falls at the two closer spacings (3.7 to 1.4 at 140 um, 15.1 to 12.3 at
+  180 um) and moves by about half a point or less at the two wider ones (32.5 to 32.0, 39.7 to 39.9).
+  At every spacing the range of the 16 draws lies inside the range of the longer run. At 140 um
+  necrosis appears in 46 of the 160 draws; at 220 and 240 um it appears in every draw.
+- The measured values change the oxygen and not the clotting: the share of the inner vessels blocked
+  at 350 um is 50.7% in the four outputs with the measured values, as in the four 16-draw outputs
+  with the default values. The third row of the methods' table differs from the first by the oxygen
+  values alone.
+- With the measured values, tissue in the territory of an open vessel is necrotic in 0 of the 127
+  distinct sets of blocked vessels at 140 um, in 122 of the 123 at 180 um and in all 123 at 220 and
+  240 um. That is why the script reports this count with those values and does not check it.
+- Every output ends with its checks passed (`7 of 7` at 140 and 180 um and `6 of 6` at 220 and 240 um
+  with the default values, `4 of 4` with the measured values) and none prints FAIL.
+
+The eight outputs with more draws and with the measured values are saved as they were written on the
+second machine: `expected/step3_array_140_cv0.7_n160.txt`, `expected/step3_array_n88.txt`,
+`expected/step3_array_220_cv0.7_n88.txt`, `expected/step3_array_240_cv0.7_n88.txt`,
+`expected/step3_array_140_cv0.7_measured.txt`, `expected/step3_array_measured.txt`,
+`expected/step3_array_220_cv0.7_measured.txt` and `expected/step3_array_240_cv0.7_measured.txt`.
+Only the first has been written on two machines. A later run is compared with these copies by
+`julia --project=. test/regress.jl check` followed by those eight names without `expected/` and
+`.txt` (the whole line is in `RUN_ON_YOUR_MACHINE.md`).

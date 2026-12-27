@@ -6,6 +6,10 @@
 # row was read out of the text by one reader and then checked against the files by a second,
 # independent one (stage 0 of the restructure, December 2026; refs/restructure.md).
 #
+# Not in the list: the last section of refs/cmbe_record.md, added after the submission (the commands
+# for the necrosis table, and its rows run again on 26 and 27 December 2026). Nothing here checks
+# those numbers; the saved outputs they are read from are compared by test/regress.jl check.
+#
 #   id         a name for the number
 #   published  the number as the text prints it ("22.6", "1,001,275"; sometimes a word: "half")
 #   unit, meaning   what it is, with every qualifier that tells it from its neighbours
@@ -57,7 +61,7 @@ const PUBLISHED = [
     pub("cmbe.cite.fisher.year", "2016", "year", "Publication year in the citation of Fisher et al., the source of the human melanoma mean wall shear rate (77 1/s in the code) around which the array's shear rates are drawn; a citation year, not a quantity of the model";
         record = "refs/cmbe_record.md", says = "vessel array with shear rates around the human melanoma mean (Fisher et al., 2016), treated clotted",
         kind = :external, backing = :none,
-        note = "A citation year, not a computed value; no saved output and no unit test prints it (no file in expected/ contains 2016), so by the rule for external values that no output echoes the backing is none. The repository restates the citation without contradiction: the record's reference list (refs/cmbe_record.md:89, 'Fisher DT et al. Nat Commun 2016;7:10684. doi:10.1038/ncomms10684'), the research notes (refs/step3_notes.md:243, 'Drawn from a log-normal distribution with mean 77 s^-1 (Fisher et al. 2016,', and :692, 'Fisher DT et al., Nat Commun 2016 (PMC4757793)') and comments of the script that draws the array (scripts/rule_in_array.jl:16, :17 and :44; never printed). The saved outputs print the value taken from that paper without its source: 'wall shear rates: log-normal, mean 77.0 1/s' (expected/step3_array_140_cv0.7.txt:3) and 'at 77.0 1/s, the mean measured in human tumor vessels' (expected/step3_chain.txt:21); the abstract prints no number for that mean, so the 77 has no entry. One of the four citation years that the first reader left out on purpose and the checker listed as numbers of the scope without an entry; whether a citation year deserves a row in the suite is a design choice."),
+        note = "A citation year, not a computed value; no saved output and no unit test prints it (no file in expected/ contains 2016), so by the rule for external values that no output echoes the backing is none. The repository restates the citation without contradiction: the record's reference list (refs/cmbe_record.md:89, 'Fisher DT et al. Nat Commun 2016;7:10684. doi:10.1038/ncomms10684'), the research notes (refs/step3_notes.md:243, 'Drawn from a log-normal distribution with mean 77 s^-1 (Fisher et al. 2016,', and :692, 'Fisher DT et al., Nat Commun 2016 (PMC4757793)') and comments of the script that draws the array (scripts/rule_in_array.jl:21, :22 and :58; never printed). The saved outputs print the value taken from that paper without its source: 'wall shear rates: log-normal, mean 77.0 1/s' (expected/step3_array_140_cv0.7.txt:3) and 'at 77.0 1/s, the mean measured in human tumor vessels' (expected/step3_chain.txt:21); the abstract prints no number for that mean, so the 77 has no entry. One of the four citation years that the first reader left out on purpose and the checker listed as numbers of the scope without an entry; whether a citation year deserves a row in the suite is a design choice."),
     pub("cmbe.rule.coefficient.channel200um", "0.14", "1/s per um", "Coefficient of the rule in the 200 um channel of the flow experiment: threshold wall shear rate (1/s) divided by TF-exposing length (um), 'about 0.14'";
         record = "refs/cmbe_record.md", says = "Clotting starts when wall shear rate (1/s) is below about 0.14 times TF-exposing length (um)",
         kind = :derived, backing = :none,
@@ -66,7 +70,7 @@ const PUBLISHED = [
         record = "refs/cmbe_record.md", says = "wall shear rate (1/s) is below about 0.14 times TF-exposing length (um); 0.18 in", kind = :result,
         backing = :output, file = "step3_chain.txt", anchor = r"^\s*TF length 400\s+um: [\d.]+ 1/s\s+\(([\d.]+) 1/s per um\)",
         script = "scripts/necrosis_chain.jl",
-        note = "Exact match on the 400 um row only. The file prints threshold/TF length to three decimals for four lengths (bisection to 2%): 0.194 at 100 um (line 16), 0.186 at 200 um (line 17), 0.18 at 400 um (line 18), 0.174 at 800 um (line 19); refs/step3_notes.md:230 gives the range '0.17 to 0.19 s^-1 per um'. Consistent elsewhere: 63.0/350 = 0.180 (expected/step3_array_140_cv0.7.txt:24), 63.04/350 (expected/grid_check.txt:7), 71.7/400 = 0.179 with the tighter bisection of the array runs. The record's table wrongly sends it to scripts/step2.jl and refs/step2_notes.md (see discrepancies). The run guide repeats line 18 as the expected output (RUN_ON_YOUR_MACHINE.md:389). expected/step3_chain.txt is not among the three outputs that the record's reproduction of 13 December 2026 re-ran (refs/cmbe_record.md:79-80). Elsewhere 0.18 is typed in, not computed: scripts/time_rule.jl:41-47, scripts/clot_try.jl:54, scripts/grid_check.jl:81, docs/usage.md:61 and the made-up rules of two unit tests (test/runtests.jl:1171 and :1186)."),
+        note = "Exact match on the 400 um row only. The file prints threshold/TF length to three decimals for four lengths (bisection to 2%): 0.194 at 100 um (line 16), 0.186 at 200 um (line 17), 0.18 at 400 um (line 18), 0.174 at 800 um (line 19); refs/step3_notes.md:230 gives the range '0.17 to 0.19 s^-1 per um'. Consistent elsewhere: 63.0/350 = 0.180 (expected/step3_array_140_cv0.7.txt:24), 63.04/350 (expected/grid_check.txt:7), 71.7/400 = 0.179 with the tighter bisection of the array runs. The record's table wrongly sends it to scripts/step2.jl and refs/step2_notes.md (see discrepancies). The run guide repeats line 18 as the expected output (RUN_ON_YOUR_MACHINE.md:490). expected/step3_chain.txt is not among the three outputs that the record's reproduction of 13 December 2026 re-ran (refs/cmbe_record.md:79-80). Elsewhere 0.18 is typed in, not computed: scripts/time_rule.jl:41-47, scripts/clot_try.jl:54, scripts/grid_check.jl:81, docs/usage.md:61 and the made-up rules of two unit tests (test/runtests.jl:1171 and :1186)."),
     pub("cmbe.rule.vessel.width", "20", "um", "Vessel width for which the coefficient 0.18 holds (height of the plane channel that stands in for a tumor microvessel)";
         record = "refs/cmbe_record.md", says = "20 um vessels. At 100 and 300 um the model gives 15 and 41 1/s", kind = :setting, backing = :output,
         file = "step3_chain.txt", anchor = r"^does coagulation start\? \(Step 2 surface model, channel ([\d.]+) um tall\)",
@@ -98,7 +102,7 @@ const PUBLISHED = [
         note = "Exact match. Literature value, not computed: hard-coded in scripts/cross_check.jl:27 and echoed. Same caveats as the 100 um value: 'numbers seen in excerpts only' (line 8 of the file) and the unsettled attribution in the script's header (lines 14-15) against the abstract's 2023."),
     pub("cmbe.cite.bouchnita.year", "2023", "year", "Publication year in the citation of Bouchnita et al., the published model whose thresholds 12 and 42.5 1/s (100 and 300 um patches) are set beside the model's; a citation year, not a quantity of the model";
         record = "refs/cmbe_record.md", says = "(Bouchnita et al., 2023). The threshold patch at 40 1/s is 290 um", kind = :external, backing = :none,
-        note = "A citation year, not a computed value; no saved output and no unit test prints it (no file in expected/ contains 2023): the output that echoes 12.0 and 42.5 heads them 'beside an independent published model of the same experiment (numbers seen in excerpts only):' (expected/step2_cross_check.txt:8), with no author and no year, so the backing is none. The year agrees with the record's reference list (refs/cmbe_record.md:90, 'Bouchnita A et al. Axioms 2023;12:873. doi:10.3390/axioms12090873 (values in its Section 3.1)'), with refs/step2_targets.md:22 (T12, 'Bouchnita *Axioms* 2023;12:873', grade B) and with docs/verification.md:129 ('Bouchnita 2023'). Caveat, see discrepancies: the script that echoes the two thresholds and the step 3 notes say that the paper is not settled ('carries the three model thresholds (PLoS ONE 2020;15:e0235392 or Axioms 2023;12:873) is not settled.', scripts/cross_check.jl:14-15; refs/step3_notes.md:381-382), and the record's reference list has the 2020 paper as well (line 91). One of the four citation years that the first reader left out on purpose and the checker listed as numbers of the scope without an entry; whether a citation year deserves a row in the suite is a design choice."),
+        note = "A citation year, not a computed value; no saved output and no unit test prints it (no file in expected/ contains 2023): the output that echoes 12.0 and 42.5 heads them 'beside an independent published model of the same experiment (numbers seen in excerpts only):' (expected/step2_cross_check.txt:8), with no author and no year, so the backing is none. The year agrees with the record's reference list (refs/cmbe_record.md:90, 'Bouchnita A et al. Axioms 2023;12:873. doi:10.3390/axioms12090873 (values in its Section 3.1)'), with refs/step2_targets.md:22 (T12, 'Bouchnita *Axioms* 2023;12:873', grade B) and with docs/verification.md:135 ('Bouchnita 2023'). Caveat, see discrepancies: the script that echoes the two thresholds and the step 3 notes say that the paper is not settled ('carries the three model thresholds (PLoS ONE 2020;15:e0235392 or Axioms 2023;12:873) is not settled.', scripts/cross_check.jl:14-15; refs/step3_notes.md:381-382), and the record's reference list has the 2020 paper as well (line 91). One of the four citation years that the first reader left out on purpose and the checker listed as numbers of the scope without an entry; whether a citation year deserves a row in the suite is a design choice."),
     pub("cmbe.thresholdpatch.shear", "40", "1/s", "Wall shear rate at which the threshold patch length is given (the constant shear rate of Shen et al.'s patch-size experiment)";
         record = "refs/cmbe_record.md", says = "The threshold patch at 40 1/s is 290 um; Shen et al. measured about 400. In the", kind = :setting,
         backing = :output, file = "step2_cross_check.txt",
@@ -119,7 +123,7 @@ const PUBLISHED = [
         kind = :result, backing = :output, file = "step3_array_140_cv0.7.txt",
         anchor = r"^half of such a population is below [\d.]+ 1/s, the threshold for a TF length of (\d+) um",
         script = "scripts/rule_in_array.jl 140",
-        note = "Exact match. Computed: scripts/rule_in_array.jl:99-111 bisects for the TF length whose threshold equals the population median (63.1 1/s) and prints it rounded to a whole um. Between the computed lengths (100, 200, 400 and 800 um) the threshold is a straight line (script lines 64-68), so 350 follows from the 200 and 400 um thresholds (37.0 and 71.7 1/s, lines 7-8 of the file). 350 is also a fixed row of the scan (line 24, threshold 63.0 1/s at exactly 350 um), the row from which the 50.7%, 3.7% and 39.7% are read; line 13 calls the median, 63.1 1/s, the threshold for 350 um because the bisected length is printed rounded to a whole um. The identical line 13 is in expected/step3_array_240_cv0.7.txt, step3_array_220_cv0.7.txt and step3_array.txt (the 180 um run)."),
+        note = "Exact match. Computed: scripts/rule_in_array.jl:115-127 bisects for the TF length whose threshold equals the population median (63.1 1/s) and prints it rounded to a whole um. Between the computed lengths (100, 200, 400 and 800 um) the threshold is a straight line (script lines 80-84), so 350 follows from the 200 and 400 um thresholds (37.0 and 71.7 1/s, lines 7-8 of the file). 350 is also a fixed row of the scan (line 24, threshold 63.0 1/s at exactly 350 um), the row from which the 50.7%, 3.7% and 39.7% are read; line 13 calls the median, 63.1 1/s, the threshold for 350 um because the bisected length is printed rounded to a whole um. The identical line 13 is in expected/step3_array_240_cv0.7.txt, step3_array_220_cv0.7.txt and step3_array.txt (the 180 um run)."),
     pub("cmbe.array.tf350.clotted", "half", "share of vessels (file: % of the inner 19)", "Share of the array's scored vessels that the rule clots with 350 um of exposed TF (mean over the 16 draws of the shear rates); stated as a word";
         record = "refs/cmbe_record.md", says = "array, 350 um of exposed TF clots half the vessels; necrosis averages 4% of tissue at 140 um spacing",
         kind = :result, backing = :output, file = "step3_array_140_cv0.7.txt",
@@ -131,7 +135,7 @@ const PUBLISHED = [
         kind = :result, backing = :output, file = "step3_array_140_cv0.7.txt",
         anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \([\d.]+-[\d.]+\)\s+[\d.]+\s+\d+ of \d+",
         script = "scripts/rule_in_array.jl 140",
-        note = "3.7 rounds to the published 4 (range over the draws 0.0-22.0; necrosis in 6 of 16 draws). Caveats, see discrepancies: the record itself (refs/cmbe_record.md:52 and :55) says 160 draws give 1.4%, a value no script or saved output in the repository produces (ndraws = 16 is fixed, scripts/rule_in_array.jl:45); the same label recomputed on a 4 um grid is 3.9% (expected/step5_array_140_tf350_d10_h4.0.txt:8). Not line 44 of the same file ('with 9 or 10 of the 19 scored vessels blocked', 1.2%): that is the necrosis of the sets in which half of the scored vessels are blocked, each set counted once, not the mean over the 16 draws at 350 um, which the record names as the abstract's (refs/cmbe_record.md:51)."),
+        note = "3.7 rounds to the published 4 (range over the draws 0.0-22.0; necrosis in 6 of 16 draws). Caveats, see discrepancies: the record itself (refs/cmbe_record.md:52 and :55) says 160 draws give 1.4%, which expected/step3_array_140_cv0.7_n160.txt prints (scripts/rule_in_array.jl 140 0.7 160); the same label recomputed on a 4 um grid is 3.9% (expected/step5_array_140_tf350_d10_h4.0.txt:8). Not line 44 of the same file ('with 9 or 10 of the 19 scored vessels blocked', 1.2%): that is the necrosis of the sets in which half of the scored vessels are blocked, each set counted once, not the mean over the 16 draws at 350 um, which the record names as the abstract's (refs/cmbe_record.md:51)."),
     pub("cmbe.array.spacing.140um", "140", "um", "Vessel spacing (centre to centre) of the closer of the two arrays for which necrosis is given (4%)";
         record = "refs/cmbe_record.md", says = "array, 350 um of exposed TF clots half the vessels; necrosis averages 4% of tissue at 140 um spacing",
         kind = :setting, backing = :output, file = "step3_array_140_cv0.7.txt",
@@ -141,7 +145,7 @@ const PUBLISHED = [
         record = "refs/cmbe_record.md", says = "40% at 240 um.", kind = :result, backing = :output, file = "step3_array_240_cv0.7.txt",
         anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \([\d.]+-[\d.]+\)\s+[\d.]+\s+\d+ of \d+",
         script = "scripts/rule_in_array.jl 240",
-        note = "39.7 rounds to the published 40 (range over the draws 14.3-75.0; necrosis in 16 of 16 draws). Caveats, see discrepancies: the record (refs/cmbe_record.md:52) gives 39.9 for 88 draws, which no script or saved output in the repository produces; the same label recomputed on a 4 um grid is 40.6% (expected/step5_array.txt:8), which would round to 41. Not line 44 of the same file ('with 9 or 10 of the 19 scored vessels blocked', 39.1%), a different statistic (see the 140 um entry). Not the abstract's other 40 (40 1/s). The quote is short because line 25 of the record is only these four words; across the line break the sentence reads 'necrosis averages 4% of tissue at 140 um spacing,' then '40% at 240 um.'"),
+        note = "39.7 rounds to the published 40 (range over the draws 14.3-75.0; necrosis in 16 of 16 draws). Caveats, see discrepancies: the record (refs/cmbe_record.md:52) gives 39.9 for 88 draws, which expected/step3_array_240_cv0.7_n88.txt prints (scripts/rule_in_array.jl 240 0.7 88); the same label recomputed on a 4 um grid is 40.6% (expected/step5_array.txt:8), which would round to 41. Not line 44 of the same file ('with 9 or 10 of the 19 scored vessels blocked', 39.1%), a different statistic (see the 140 um entry). Not the abstract's other 40 (40 1/s). The quote is short because line 25 of the record is only these four words; across the line break the sentence reads 'necrosis averages 4% of tissue at 140 um spacing,' then '40% at 240 um.'"),
     pub("cmbe.array.spacing.240um", "240", "um", "Vessel spacing (centre to centre) of the wider of the two arrays for which necrosis is given (40%)";
         record = "refs/cmbe_record.md", says = "40% at 240 um.", kind = :setting, backing = :output, file = "step3_array_240_cv0.7.txt",
         anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart; the inner \d+ are scored", script = "scripts/rule_in_array.jl 240",
@@ -267,11 +271,11 @@ const PUBLISHED = [
         record = "refs/cmbe_record.md", says = "\"Clotted where shear rate is below 63 1/s\": oxygen in one drawn array", kind = :result,
         backing = :output, file = "step3_array.txt", anchor = r"^map: draw \d+ at a TF length of 350 um \(threshold ([\d.]+) 1/s\)",
         script = "scripts/rule_in_array.jl",
-        note = "The title is round(Int, threshold(350)) (scripts/rule_in_array.jl line 288). The record does not name the spacing of the drawn array; the 180 um run is used here, and the other three array files print the same 63.0."),
+        note = "The title is round(Int, threshold(350)) (scripts/rule_in_array.jl line 323). The record does not name the spacing of the drawn array; the 180 um run is used here, and every other array file prints the same 63.0."),
     pub("cmbe.fig3a.hypoxia_contour", "7", "mmHg", "Figure 3(a): oxygen level of the drawn contour (hypoxia level P_hypoxia)";
         record = "refs/cmbe_record.md", says = "open vessels as dots, the 7 mmHg contour and the necrotic area grey.", kind = :setting,
         backing = :output, file = "step3_array.txt", anchor = r"^with every vessel open, [\d.]+% of the tissue is hypoxic \(below ([\d.]+) mmHg\)",
-        script = "scripts/rule_in_array.jl", note = "Printed from tissue.P_hypoxia (scripts/rule_in_array.jl line 159); 7.0 is written 7."),
+        script = "scripts/rule_in_array.jl", note = "Printed from tissue.P_hypoxia (scripts/rule_in_array.jl line 184); 7.0 is written 7."),
     pub("cmbe.fig3b.spacing.140", "140", "um", "Figure 3(b): vessel spacing of the 140 um curve";
         record = "refs/cmbe_record.md", says = "clotted, for 140, 180, 220 and 240 um apart, under the upper limit.", kind = :setting,
         backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart",
@@ -295,7 +299,7 @@ const PUBLISHED = [
     pub("cmbe.methods.table.tf_length", "350", "um", "Methods table caption: TF length on every vessel for the table's necrotic shares";
         record = "refs/cmbe_record.md", says = "Necrotic share of the scored tissue with 350 um of TF (%):", kind = :setting, backing = :output,
         file = "step3_array.txt", anchor = r"^\s*(350)\s+[\d.]+\s+[\d.]+\s+[\d.]+ \(", script = "scripts/rule_in_array.jl",
-        note = "Row label: the capture group is a literal. Same row on line 24 of all four array files."),
+        note = "Row label: the capture group is a literal. Same row on line 24 of the eight files with the default oxygen values (line 25 in the four with the measured ones)."),
     pub("cmbe.methods.table.spacing.140", "140", "um", "Methods table header: vessel spacing of the 140 um column";
         record = "refs/cmbe_record.md", says = "| Vessel spacing (um) | 140 | 180 | 220 | 240 |", kind = :setting, backing = :output,
         file = "step3_array_140_cv0.7.txt", anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart",
@@ -315,7 +319,7 @@ const PUBLISHED = [
     pub("cmbe.methods.table.row16.ndraws", "16", "draws", "Methods table, 16-draw row: number of independent draws of the shear rates";
         record = "refs/cmbe_record.md", says = "| Mean of 16 draws (the abstract) | 3.7 | 15.1 | 32.5 | 39.7 |", kind = :setting, backing = :output,
         file = "step3_array.txt", anchor = r"; (\d+) independent draws$", script = "scripts/rule_in_array.jl",
-        note = "Fixed at 16 in scripts/rule_in_array.jl line 45; same line in all four array files."),
+        note = "The default of the script's third argument (scripts/rule_in_array.jl line 45); the same line in all eight files that use it."),
     pub("cmbe.methods.table.row16.necrotic.140", "3.7", "% of scored tissue", "Methods table, 16-draw row: necrotic share of the scored tissue, 350 um of TF, vessels 140 um apart, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| Mean of 16 draws (the abstract) | 3.7 | 15.1 | 32.5 | 39.7 |", kind = :result, backing = :output,
         file = "step3_array_140_cv0.7.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
@@ -334,47 +338,64 @@ const PUBLISHED = [
         script = "scripts/rule_in_array.jl 240", note = "Mean of the 350 um row (range in the bracket)."),
     pub("cmbe.methods.table.rowmore.ndraws_at_140", "160", "draws", "Methods table, more-draws row: number of draws at 140 um";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :setting,
-        backing = :notes,
-        note = "NOT REPRODUCED: only the record states it (line 52; the 160 draws and the 1.4% are repeated in docs/applications.md lines 41-42). No script, saved output, test or note has a run with 160 or 88 draws: scripts/rule_in_array.jl fixes ndraws = 16 (line 45) and its only arguments are the spacing and the cv; the record gives no command. See discrepancies."),
+        backing = :output, file = "step3_array_140_cv0.7_n160.txt", anchor = r"; (\d+) independent draws$",
+        script = "scripts/rule_in_array.jl 140 0.7 160",
+        note = "The script's third argument (scripts/rule_in_array.jl line 45); line 3 of the output echoes it. This output and the seven others of rows two and three were written on a second machine on 26 and 27 December 2026; the last section of the record says what each was checked against."),
     pub("cmbe.methods.table.rowmore.spacing_of_160", "140", "um", "Methods table, more-draws row: spacing at which 160 draws were used";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :setting,
-        backing = :notes, note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140). The 160-draw run has no saved output."),
+        backing = :output, file = "step3_array_140_cv0.7_n160.txt", anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart",
+        script = "scripts/rule_in_array.jl 140 0.7 160",
+        note = "Header line of the 160-draw run; 140.0 is written 140."),
     pub("cmbe.methods.table.rowmore.ndraws_other", "88", "draws", "Methods table, more-draws row: number of draws at 180, 220 and 240 um";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :setting,
-        backing = :notes, note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140)."),
+        backing = :output, file = "step3_array_n88.txt", anchor = r"; (\d+) independent draws$",
+        script = "scripts/rule_in_array.jl 180 0.7 88",
+        note = "Line 3 of the 180 um run; the 220 and 240 um runs print the same count (step3_array_220_cv0.7_n88.txt, step3_array_240_cv0.7_n88.txt)."),
     pub("cmbe.methods.table.rowmore.necrotic.140", "1.4", "% of scored tissue", "Methods table, more-draws row: necrotic share of the scored tissue, 350 um of TF, vessels 140 um apart, mean of 160 draws";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :result,
-        backing = :notes, note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140). Saved 16-draw value: 3.7."),
+        backing = :output, file = "step3_array_140_cv0.7_n160.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 140 0.7 160",
+        note = "Mean of the 350 um row over 160 draws (range in the bracket: 0.0-24.1; necrosis in 46 of the 160 draws). The 16-draw run prints 3.7."),
     pub("cmbe.methods.table.rowmore.necrotic.180", "12.3", "% of scored tissue", "Methods table, more-draws row: necrotic share of the scored tissue, 350 um of TF, vessels 180 um apart, mean of 88 draws";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :result,
-        backing = :notes, note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140). Saved 16-draw value: 15.1."),
+        backing = :output, file = "step3_array_n88.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 180 0.7 88",
+        note = "Mean of the 350 um row over 88 draws (range in the bracket: 0.0-48.2; necrosis in 87 of the 88 draws). The 16-draw run prints 15.1."),
     pub("cmbe.methods.table.rowmore.necrotic.220", "32.0", "% of scored tissue", "Methods table, more-draws row: necrotic share of the scored tissue, 350 um of TF, vessels 220 um apart, mean of 88 draws";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :result,
-        backing = :notes, note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140). Saved 16-draw value: 32.5."),
+        backing = :output, file = "step3_array_220_cv0.7_n88.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 220 0.7 88",
+        note = "Mean of the 350 um row over 88 draws (range in the bracket: 7.4-68.6; necrosis in all 88 draws). The 16-draw run prints 32.5."),
     pub("cmbe.methods.table.rowmore.necrotic.240", "39.9", "% of scored tissue", "Methods table, more-draws row: necrotic share of the scored tissue, 350 um of TF, vessels 240 um apart, mean of 88 draws";
         record = "refs/cmbe_record.md", says = "| Mean of more draws (160 at 140 um, 88 otherwise) | 1.4 | 12.3 | 32.0 | 39.9 |", kind = :result,
-        backing = :notes, note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140). Saved 16-draw value: 39.7."),
+        backing = :output, file = "step3_array_240_cv0.7_n88.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 240 0.7 88",
+        note = "Mean of the 350 um row over 88 draws (range in the bracket: 14.3-75.0; necrosis in all 88 draws). The 16-draw run prints 39.7."),
     pub("cmbe.methods.table.rowrat.ndraws", "16", "draws", "Methods table, rat-tumor oxygen row: number of draws of the shear rates";
         record = "refs/cmbe_record.md", says = "| Oxygen values measured in a rat tumor, 16 draws | 35 | 52 | 70 | 76 |", kind = :setting,
-        backing = :output, file = "aps_necrosis_measured.txt", anchor = r"^\s*vessels 140 um apart: full model .* TF lengths x (\d+) draws\)$",
-        script = "scripts/aps_necrosis.jl measured",
-        note = "Draw count of the only array run with these oxygen values (scripts/aps_necrosis.jl line 203); the row's four values are not in that output."),
+        backing = :output, file = "step3_array_140_cv0.7_measured.txt", anchor = r"; (\d+) independent draws$",
+        script = "scripts/rule_in_array.jl 140 0.7 16 measured",
+        note = "Line 3 of the 140 um run with the measured oxygen values; the runs at the other three spacings print the same count. scripts/aps_necrosis.jl measured uses the same 16 draws for the same arrays (expected/aps_necrosis_measured.txt lines 10-13)."),
     pub("cmbe.methods.table.rowrat.necrotic.140", "35", "% of scored tissue", "Methods table, rat-tumor oxygen row (26 mmHg, 10.7 mmHg/s): necrotic share of the scored tissue, 350 um of TF, vessels 140 um apart, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| Oxygen values measured in a rat tumor, 16 draws | 35 | 52 | 70 | 76 |", kind = :result,
-        backing = :notes,
-        note = "NOT PRINTED by any script and in no saved output; only the record states it (line 53), with no command. Closest: scripts/aps_necrosis.jl measured runs these arrays (TF 250, 350 and 500 um, 16 draws) but prints only the mean over the three TF lengths (34.5% here, expected/aps_necrosis_measured.txt line 10); the 350 um cases go per draw to results/aps_necrosis_measured.csv (not kept), from which the row could be averaged. See discrepancies."),
+        backing = :output, file = "step3_array_140_cv0.7_measured.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 140 0.7 16 measured",
+        note = "The 350 um row prints 34.5 (range 8.2-71.2), half way between 34 and 35: the check counts a half either way, and the output, itself rounded to one decimal, does not say which whole number is nearer. Not the 34.5 of expected/aps_necrosis_measured.txt line 10: that is the mean over three TF lengths (250, 350 and 500 um), which the rows of this output give too (12.5, 34.5 and 56.4)."),
     pub("cmbe.methods.table.rowrat.necrotic.180", "52", "% of scored tissue", "Methods table, rat-tumor oxygen row (26 mmHg, 10.7 mmHg/s): necrotic share of the scored tissue, 350 um of TF, vessels 180 um apart, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| Oxygen values measured in a rat tumor, 16 draws | 35 | 52 | 70 | 76 |", kind = :result,
-        backing = :notes,
-        note = "NOT PRINTED (see cmbe.methods.table.rowrat.necrotic.140). Nearest saved: 50.7%, the mean over three TF lengths (expected/aps_necrosis_measured.txt line 11)."),
+        backing = :output, file = "step3_array_measured.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 180 0.7 16 measured",
+        note = "52.2 rounds to 52 (range 27.2-85.6). The mean over three TF lengths is 50.7 (expected/aps_necrosis_measured.txt line 11)."),
     pub("cmbe.methods.table.rowrat.necrotic.220", "70", "% of scored tissue", "Methods table, rat-tumor oxygen row (26 mmHg, 10.7 mmHg/s): necrotic share of the scored tissue, 350 um of TF, vessels 220 um apart, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| Oxygen values measured in a rat tumor, 16 draws | 35 | 52 | 70 | 76 |", kind = :result,
-        backing = :notes,
-        note = "NOT PRINTED (see cmbe.methods.table.rowrat.necrotic.140). Nearest saved: 69.3%, the mean over three TF lengths (expected/aps_necrosis_measured.txt line 12)."),
+        backing = :output, file = "step3_array_220_cv0.7_measured.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 220 0.7 16 measured",
+        note = "70.2 rounds to 70 (range 55.2-90.7). A total: 37.2% is necrotic with every vessel open (line 15 of the output). The mean over three TF lengths is 69.3 (expected/aps_necrosis_measured.txt line 12)."),
     pub("cmbe.methods.table.rowrat.necrotic.240", "76", "% of scored tissue", "Methods table, rat-tumor oxygen row (26 mmHg, 10.7 mmHg/s): necrotic share of the scored tissue, 350 um of TF, vessels 240 um apart, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| Oxygen values measured in a rat tumor, 16 draws | 35 | 52 | 70 | 76 |", kind = :result,
-        backing = :notes,
-        note = "NOT PRINTED (see cmbe.methods.table.rowrat.necrotic.140). Nearest saved: 75.1%, the mean over three TF lengths (expected/aps_necrosis_measured.txt line 13)."),
+        backing = :output, file = "step3_array_240_cv0.7_measured.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 240 0.7 16 measured",
+        note = "75.8 rounds to 76 (range 63.8-92.3). A total: 50.4% is necrotic with every vessel open (line 15 of the output). The mean over three TF lengths is 75.1 (expected/aps_necrosis_measured.txt line 13)."),
     pub("cmbe.methods.para1.necrotic_140_rounded", "4", "% of scored tissue", "Methods, paragraph 1: the abstract's necrotic share at 140 um (350 um of TF, 16 draws), as a whole percent";
         record = "refs/cmbe_record.md", says = "The 4% at 140 um rests on 16 draws, two of them unusually clotted;", kind = :result,
         backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
@@ -388,15 +409,19 @@ const PUBLISHED = [
         backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"; (\d+) independent draws$", script = "scripts/rule_in_array.jl 140",
         note = "'two of them unusually clotted' (spelled out, no entry) cannot be checked: per-draw values are not in the saved output (they go to results/step3_array_patterns_140_cv0.7.csv, not kept)."),
     pub("cmbe.methods.para1.ndraws_160", "160", "draws", "Methods, paragraph 1: number of draws of the larger run at 140 um";
-        record = "refs/cmbe_record.md", says = "two of them unusually clotted; 160 draws give 1.4%. The 40% at", kind = :setting, backing = :notes,
-        note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140)."),
+        record = "refs/cmbe_record.md", says = "two of them unusually clotted; 160 draws give 1.4%. The 40% at", kind = :setting,
+        backing = :output, file = "step3_array_140_cv0.7_n160.txt", anchor = r"; (\d+) independent draws$",
+        script = "scripts/rule_in_array.jl 140 0.7 160",
+        note = "Line 3 of the 160-draw run; second mention of cmbe.methods.table.rowmore.ndraws_at_140."),
     pub("cmbe.methods.para1.necrotic_140_160draws", "1.4", "% of scored tissue", "Methods, paragraph 1: necrotic share at 140 um (350 um of TF), mean of 160 draws";
-        record = "refs/cmbe_record.md", says = "two of them unusually clotted; 160 draws give 1.4%. The 40% at", kind = :result, backing = :notes,
-        note = "NOT REPRODUCED (see cmbe.methods.table.rowmore.ndraws_at_140). Saved 16-draw value: 3.7."),
+        record = "refs/cmbe_record.md", says = "two of them unusually clotted; 160 draws give 1.4%. The 40% at", kind = :result,
+        backing = :output, file = "step3_array_140_cv0.7_n160.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
+        script = "scripts/rule_in_array.jl 140 0.7 160",
+        note = "Mean of the 350 um row of the 160-draw run; second mention of cmbe.methods.table.rowmore.necrotic.140. The 16-draw run prints 3.7."),
     pub("cmbe.methods.para1.necrotic_240_rounded", "40", "% of scored tissue", "Methods, paragraph 1: the abstract's necrotic share at 240 um (350 um of TF, 16 draws), as a whole percent";
         record = "refs/cmbe_record.md", says = "two of them unusually clotted; 160 draws give 1.4%. The 40% at", kind = :result, backing = :output,
         file = "step3_array_240_cv0.7.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
-        script = "scripts/rule_in_array.jl 240", note = "39.7 rounds to 40. That it 'does not move' with more draws has no saved backing."),
+        script = "scripts/rule_in_array.jl 240", note = "39.7 rounds to 40. With 88 draws the same row prints 39.9 (expected/step3_array_240_cv0.7_n88.txt), which rounds to 40 as well."),
     pub("cmbe.methods.para1.spacing_240", "240", "um", "Methods, paragraph 1: vessel spacing of the 40% value";
         record = "refs/cmbe_record.md", says = "240 um does not move. With oxygen values measured in a rat tumor", kind = :setting, backing = :output,
         file = "step3_array_240_cv0.7.txt", anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart",
@@ -415,17 +440,25 @@ const PUBLISHED = [
         file = "aps_scale.txt", anchor = r"measured in tumours \([^)]*\) ([\d.]+) um$", script = "scripts/aps_scale.jl",
         note = "87.9 (radial solver) rounds to 88. Grid values of the same reach: 88.2 and 88.8 um (expected/aps_necrosis_measured.txt line 5). See discrepancies."),
     pub("cmbe.methods.para1.rat_noclot_necrotic.220", "37", "% of tissue", "Methods, paragraph 1: necrotic share with the rat-tumor oxygen values and no vessel clotted, vessels 220 um apart";
-        record = "refs/cmbe_record.md", says = "one vessel supplies only 88 um, and 37% and 50% of the tissue is", kind = :result, backing = :notes,
-        note = "NOT REPRODUCED: only the record states it (lines 57-58; repeated in docs/applications.md line 44). No script computes an all-open array with these oxygen values: scripts/rule_in_array.jl uses the defaults (line 42) and scripts/aps_necrosis.jl measured has no all-open array case; the record gives no command. See discrepancies."),
+        record = "refs/cmbe_record.md", says = "one vessel supplies only 88 um, and 37% and 50% of the tissue is", kind = :result,
+        backing = :output, file = "step3_array_220_cv0.7_measured.txt", anchor = r"^with no vessel blocked, ([\d.]+)% of the scored tissue is necrotic already",
+        script = "scripts/rule_in_array.jl 220 0.7 16 measured",
+        note = "37.2 rounds to 37. Line 15 of the output: the share of the scored tissue below 0.7 mmHg in one oxygen solve with every vessel open (scripts/rule_in_array.jl lines 173-183). Repeated in docs/applications.md."),
     pub("cmbe.methods.para1.rat_noclot_necrotic.240", "50", "% of tissue", "Methods, paragraph 1: necrotic share with the rat-tumor oxygen values and no vessel clotted, vessels 240 um apart";
-        record = "refs/cmbe_record.md", says = "one vessel supplies only 88 um, and 37% and 50% of the tissue is", kind = :result, backing = :notes,
-        note = "NOT REPRODUCED (see cmbe.methods.para1.rat_noclot_necrotic.220)."),
+        record = "refs/cmbe_record.md", says = "one vessel supplies only 88 um, and 37% and 50% of the tissue is", kind = :result,
+        backing = :output, file = "step3_array_240_cv0.7_measured.txt", anchor = r"^with no vessel blocked, ([\d.]+)% of the scored tissue is necrotic already",
+        script = "scripts/rule_in_array.jl 240 0.7 16 measured",
+        note = "50.4 rounds to 50 (line 15 of the output; see cmbe.methods.para1.rat_noclot_necrotic.220)."),
     pub("cmbe.methods.para1.rat_noclot_spacing.220", "220", "um", "Methods, paragraph 1: vessel spacing of the 37% necrotic with no clot";
-        record = "refs/cmbe_record.md", says = "necrotic at 220 and 240 um with no clot at all.", kind = :setting, backing = :notes,
-        note = "NOT REPRODUCED (see cmbe.methods.para1.rat_noclot_necrotic.220)."),
+        record = "refs/cmbe_record.md", says = "necrotic at 220 and 240 um with no clot at all.", kind = :setting,
+        backing = :output, file = "step3_array_220_cv0.7_measured.txt", anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart",
+        script = "scripts/rule_in_array.jl 220 0.7 16 measured",
+        note = "Header line of the run; 220.0 is written 220."),
     pub("cmbe.methods.para1.rat_noclot_spacing.240", "240", "um", "Methods, paragraph 1: vessel spacing of the 50% necrotic with no clot";
-        record = "refs/cmbe_record.md", says = "necrotic at 220 and 240 um with no clot at all.", kind = :setting, backing = :notes,
-        note = "NOT REPRODUCED (see cmbe.methods.para1.rat_noclot_necrotic.220)."),
+        record = "refs/cmbe_record.md", says = "necrotic at 220 and 240 um with no clot at all.", kind = :setting,
+        backing = :output, file = "step3_array_240_cv0.7_measured.txt", anchor = r"^array: \d+ vessels of radius [\d.]+ um, ([\d.]+) um apart",
+        script = "scripts/rule_in_array.jl 240 0.7 16 measured",
+        note = "Header line of the run; 240.0 is written 240."),
     pub("cmbe.methods.para1.abstract_4pct", "4", "% of scored tissue", "Methods, paragraph 1, second mention ('The abstract's 4% and 40%'): necrotic share at 140 um, 350 um of TF, 16 draws";
         record = "refs/cmbe_record.md", says = "with no clot at all. The abstract's 4% and 40% illustrate one, probably", kind = :result,
         backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+[\d.]+ \([\d.]+-[\d.]+\)\s+([\d.]+) \(",
@@ -504,7 +537,7 @@ const PUBLISHED = [
         record = "refs/cmbe_record.md", says = "| 63.0 1/s at 350 um; 50.7% of vessels clotted; necrosis 3.7% (140 um) and 39.7% (240 um) |",
         kind = :result, backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"^\s*350\s+([\d.]+)\s+[\d.]+\s+[\d.]+ \(",
         script = "scripts/rule_in_array.jl 140",
-        note = "A straight line between the script's 200 and 400 um thresholds (37.0 and 71.7 1/s; scripts/rule_in_array.jl lines 65-68). Same on line 24 of all four array files; expected/grid_check.txt line 7 prints 63.04 and refs/step2_notes.md line 30 gives 62.93 (see discrepancies)."),
+        note = "A straight line between the script's 200 and 400 um thresholds (37.0 and 71.7 1/s; scripts/rule_in_array.jl lines 81-84). Same on line 24 of the eight files with the default oxygen values (line 25 in the four with the measured ones); expected/grid_check.txt line 7 prints 63.04 and refs/step2_notes.md line 30 gives 62.93 (see discrepancies)."),
     pub("cmbe.repro.array.tf_length", "350", "um", "Reproduction table: TF length at which the threshold is 63.0 1/s";
         record = "refs/cmbe_record.md", says = "| 63.0 1/s at 350 um; 50.7% of vessels clotted; necrosis 3.7% (140 um) and 39.7% (240 um) |",
         kind = :setting, backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"^\s*(350)\s+[\d.]+\s+[\d.]+\s+[\d.]+ \(",
@@ -513,7 +546,7 @@ const PUBLISHED = [
     pub("cmbe.repro.array.vessels_clotted_pct", "50.7", "% of the inner 19 vessels", "Reproduction table: share of the scored vessels that clot with 350 um of TF, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| 63.0 1/s at 350 um; 50.7% of vessels clotted; necrosis 3.7% (140 um) and 39.7% (240 um) |",
         kind = :result, backing = :output, file = "step3_array_140_cv0.7.txt", anchor = r"^\s*350\s+[\d.]+\s+[\d.]+\s+([\d.]+) \(",
-        script = "scripts/rule_in_array.jl 140", note = "Mean of the 350 um row (range in the bracket); identical in all four array files."),
+        script = "scripts/rule_in_array.jl 140", note = "Mean of the 350 um row (range in the bracket); identical in the four 16-draw files with the default values and the four with the measured ones (50.9 with 160 draws, 52.1 with 88)."),
     pub("cmbe.repro.array.necrotic_140", "3.7", "% of scored tissue", "Reproduction table: necrotic share of the scored tissue, 350 um of TF, vessels 140 um apart, mean of 16 draws";
         record = "refs/cmbe_record.md", says = "| 63.0 1/s at 350 um; 50.7% of vessels clotted; necrosis 3.7% (140 um) and 39.7% (240 um) |",
         kind = :result, backing = :output, file = "step3_array_140_cv0.7.txt",
@@ -657,7 +690,7 @@ const PUBLISHED = [
         record = "refs/aps_record.md",
         says = "distance rule; the same equations on a 20-um grid. Tolerances (bias +/-2, 95% limits of agreement +/-5", kind = :setting,
         backing = :notes,
-        note = "refs/aps_notes.md:184. Not in any saved output: the outputs print 'limits of agreement' without a level (no line of expected/*.txt has '95%' together with 'limits'), and no unit test asserts it. The code carries the level as the multiplier 1.96, typed in every script that computes the limits (scripts/aps_necrosis.jl:89, scripts/aps_summary.jl:62, scripts/aps_slab3d.jl:230, scripts/aps_flowo2.jl:286, scripts/aps_flowo2_budget.jl:49). Also stated at refs/aps_design.json:220 ('95% limits within +/-5 points'), docs/verification.md:84 and in the record's own Methods (refs/aps_record.md:88). To pin it, an output line or a test on the multiplier would have to be added. Not the '95%' of the bootstrap CI (entry aps.methods.ci.level)."),
+        note = "refs/aps_notes.md:184. Not in any saved output: the outputs print 'limits of agreement' without a level (no line of expected/*.txt has '95%' together with 'limits'), and no unit test asserts it. The code carries the level as the multiplier 1.96, typed in every script that computes the limits (scripts/aps_necrosis.jl:89, scripts/aps_summary.jl:62, scripts/aps_slab3d.jl:230, scripts/aps_flowo2.jl:286, scripts/aps_flowo2_budget.jl:49). Also stated at refs/aps_design.json:220 ('95% limits within +/-5 points'), docs/verification.md:90 and in the record's own Methods (refs/aps_record.md:88). To pin it, an output line or a test on the multiplier would have to be added. Not the '95%' of the bootstrap CI (entry aps.methods.ci.level)."),
     pub("aps.methods.tolerance.loa", "5", "percentage points", "Tolerance on the 95% limits of agreement (fast rule minus full model, in % of the scored tissue anoxic) for a fast oxygen rule to count as adequate: both limits within +/-5 points; set before the comparisons";
         record = "refs/aps_record.md",
         says = "distance rule; the same equations on a 20-um grid. Tolerances (bias +/-2, 95% limits of agreement +/-5", kind = :setting,

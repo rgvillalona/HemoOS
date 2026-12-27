@@ -24,8 +24,9 @@
 # as its saved copy (apart from run times) and every published number still stands. Otherwise 1.
 #
 # Three kinds of reference, kept apart on purpose:
-#   record  expected/*.txt        the outputs behind the abstracts and the step notes. They are
-#                                 the record of what was computed; this tool never rewrites them.
+#   record  expected/*.txt        the outputs behind the abstracts, the step notes and the corrected
+#                                 numbers of the records. They are the record of what was computed;
+#                                 this tool never rewrites them.
 #   quick   expected/quick/*.txt  quick modes of the same scripts, pinned at stage 0 of the
 #                                 restructure from code that had just reproduced the record.
 #                                 They are a fast alarm, not published numbers.

@@ -22,9 +22,9 @@ the first run whatever it says.
 
 ## Never
 
-- Rewrite `expected/*.txt` with a tool. Those files are the record of what was submitted;
-  `test/regress.jl pin` refuses them. If one must change, change it by hand and say why in
-  the commit.
+- Rewrite `expected/*.txt` with a tool. Those files are the record of what was submitted and
+  of the runs that correct it; `test/regress.jl pin` refuses them. If one must change, change
+  it by hand and say why in the commit.
 - Tune the Hockin-Mann rate constants. They come from BIOMD0000000335 and are checked
   against it.
 - Push to `main`. Work on a `claude/<topic>` branch; the author merges.

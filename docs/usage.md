@@ -126,7 +126,7 @@ that takes a few minutes, including all nine APS scripts.
 | --- | --- | --- | --- |
 | `step3.jl` | The oxygen solver and its checks (Krogh, conservation) | ~1 min | — |
 | `necrosis_chain.jl` | From a clot decision to an oxygen map | 3-5 min | `expected/step3_chain.txt` |
-| `rule_in_array.jl [spacing]` | **The rule applied to a vessel array; the CMBE necrosis numbers.** Run with 140, 180, 220, 240 | 10-25 min each | `expected/step3_array*.txt` |
+| `rule_in_array.jl [spacing] [spread] [draws] [oxygen]` | **The rule applied to a vessel array; the CMBE necrosis numbers.** Run with 140, 180, 220, 240. For the corrected rows add `0.7 160` (at 140) or `0.7 88` for more draws, and `0.7 16 measured` for the oxygen values measured in a rat tumour | 10-25 min each with 16 draws; about an hour with more | `expected/step3_array*.txt` |
 | `array_figure.jl` | The CMBE figure panel C | seconds | — |
 
 ### The fibrin gel (step 4)
