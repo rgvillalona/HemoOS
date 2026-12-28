@@ -1,0 +1,90 @@
+geometry 78 um, grid 2.0 um: half 362.0 um, 362 x 362 cells, 80398 in the domain, 61 vessels, 19 inner; scored tissue cells 23604 (0.4 s)
+DEFAULT oxygen set, 78.0 um spacing, grid 2.0 um
+  id    blocked(61/19)  centre-terr%  max-inner-terr%  scored-nec%  scored-hyp%   Pmin-scored  Pmin-all  stray  label
+  A0     0 /  0           0.000         0.000          0.000        0.000       56.889     56.813      0  every vessel open
+  A1     1 /  1           0.000         0.000          0.000        0.000       53.787     53.787      0  centre alone
+  A2     2 /  2           0.000         0.000          0.000        0.000       51.980     51.980      0  centre + 1 neighbour
+  A3     3 /  3           0.000         0.000          0.000        0.000       49.327     49.327      0  centre + 2 adjacent neighbours (triangle)
+  A4     4 /  4           0.000         0.000          0.000        0.000       47.374     47.374      0  centre + 3 adjacent neighbours
+  A5     5 /  5           0.000         0.000          0.000        0.000       45.689     45.689      0  centre + 4 adjacent neighbours
+  A6     6 /  6           0.000         0.000          0.000        0.000       44.030     44.030      0  centre + 5 neighbours
+  A7     7 /  7           0.000         0.000          0.000        0.000       41.282     41.282      0  centre + all 6 neighbours (7)
+  B8e    8 /  8           0.000         0.000          0.000        0.000       39.897     39.897      0  7 + 1 of ring 2 (edge type, 135 um)
+  B8c    8 /  8           0.000         0.000          0.000        0.000       40.727     40.727      0  7 + 1 of ring 2 (corner type, 156 um)
+  B9     9 /  9           0.000         0.000          0.000        0.000       38.780     38.780      0  7 + 2 adjacent of ring 2
+  B10   10 / 10           0.000         0.000          0.000        0.000       37.466     37.466      0  7 + 3 adjacent of ring 2
+  B11   11 / 11           0.000         0.000          0.000        0.000       34.762     34.762      0  7 + 4 adjacent of ring 2
+  B12   12 / 12           0.000         0.000          0.000        0.000       33.408     33.408      0  7 + 5 adjacent of ring 2
+  B13h  13 / 13           0.000         0.000          0.000        0.000       31.137     31.137      0  7 + 6 adjacent of ring 2 (half of it)
+  B13e  13 / 13           0.000         0.000          0.000        0.000       33.026     33.026      0  7 + the 6 edge-type of ring 2 (all within 135 um)
+  B13c  13 / 13           0.000         0.000          0.000        0.000       38.358     38.358      0  7 + the 6 corner-type of ring 2
+  B16   16 / 16           0.000         0.000          0.000        0.000       27.093     27.093      0  7 + 9 adjacent of ring 2
+  B18   18 / 18           0.000         0.000          0.000        0.000       24.094     24.094      0  7 + 11 of ring 2 (one open)
+  C19   19 / 19           0.000         0.000          0.000        0.000       20.763     20.763      0  centre + rings 1-2 (all 19 scored), rings 3-4 open
+  C25   25 / 19           0.000         0.000          0.000        0.000       19.155     19.155      0  19 + the 6 corners of ring 3
+  C28   28 / 19           0.000         0.000          0.000        0.000        9.119      9.119      0  19 + 9 adjacent of ring 3
+  C31   31 / 19           0.000         0.000          0.000        1.322        6.828      6.828      0  19 + the 12 edge-type of ring 3
+  C37   37 / 19           0.000         0.000          0.000       29.503        2.201      2.201      0  centre + rings 1-3 (37), ring 4 open
+  C43   43 / 19           0.000         0.000          0.000       50.178        0.883      0.883      0  37 + the 6 mid-edge of ring 4
+  C55   55 / 19         100.000       100.000         78.648       21.352        0.012      0.012      0  all but the 6 corners of ring 4
+  C36   36 / 18           0.000         0.000          0.000        0.000       20.886     20.886      0  rings 1-3 blocked, centre and ring 4 open
+  D60   60 / 18           0.000        64.019         30.876       48.348        0.103      0.000      0  only the centre open (60 blocked)
+  D6    55 / 13           0.000         0.000          0.000        5.558        4.457      0.033      0  centre blocked, its 6 neighbours open, all else blocked
+  D5    56 / 14           0.000         0.000          0.000       11.235        1.641      0.010      0  all blocked but 5 neighbours of the centre
+  D4    57 / 15           0.000         2.910          0.314       24.047        0.529      0.004      0  all blocked but 4 adjacent neighbours of the centre
+  D3    58 / 16           0.000        72.838          8.367       32.482        0.085      0.000      0  all blocked but 3 adjacent neighbours of the centre
+  D2    59 / 17           0.000        99.838         23.102       36.121        0.026      0.000      0  all blocked but 2 adjacent neighbours of the centre
+  D2o   59 / 17           0.000        14.309          3.728       45.941        0.355      0.002      0  all blocked but 2 opposite neighbours of the centre
+  D1    60 / 18           0.000       100.000         43.493       35.731        0.004      0.000      0  all blocked but 1 neighbour of the centre
+  E1    19 /  3           0.000         0.000          0.000        0.000        9.215      0.190      0  one side blocked: x > +1.25 spacings
+  E2    24 /  6           0.000         0.000          0.000        2.076        3.126      0.029      0  one side blocked: x > +0.75 spacings
+  E3    28 /  8           0.000         0.000          0.000        8.761        0.903      0.006      0  one side blocked: x > +0.25 spacings
+  E4    33 / 11           0.000        41.977          2.195       19.107        0.209      0.001      0  one side blocked: x > -0.25 spacings
+  E5    37 / 13           0.000        94.003          9.100       25.047        0.049      0.000      0  one side blocked: x > -0.75 spacings
+  E6    42 / 16           0.000       100.000         21.912       25.631        0.010      0.000      0  one side blocked: x > -1.25 spacings
+  41 solves, 33.2 s in the solver
+MEASURED oxygen set, 78.0 um spacing, grid 2.0 um
+  id    blocked(61/19)  centre-terr%  max-inner-terr%  scored-nec%  scored-hyp%   Pmin-scored  Pmin-all  stray  label
+  A0     0 /  0           0.000         0.000          0.000        0.000       21.530     21.422      0  every vessel open
+  A1     1 /  1           0.000         0.000          0.000        0.000       17.194     17.194      0  centre alone
+  A2     2 /  2           0.000         0.000          0.000        0.000       14.768     14.768      0  centre + 1 neighbour
+  A3     3 /  3           0.000         0.000          0.000        0.000       11.361     11.361      0  centre + 2 adjacent neighbours (triangle)
+  A4     4 /  4           0.000         0.000          0.000        0.000        9.056      9.056      0  centre + 3 adjacent neighbours
+  A5     5 /  5           0.000         0.000          0.000        0.000        7.252      7.252      0  centre + 4 adjacent neighbours
+  A6     6 /  6           0.000         0.000          0.000        4.385        5.673      5.673      0  centre + 5 neighbours
+  A7     7 /  7           0.000         0.000          0.000       12.879        3.604      3.604      0  centre + all 6 neighbours (7)
+  B8e    8 /  8           0.000         0.000          0.000       16.396        2.775      2.775      0  7 + 1 of ring 2 (edge type, 135 um)
+  B8c    8 /  8           0.000         0.000          0.000       14.277        3.240      3.240      0  7 + 1 of ring 2 (corner type, 156 um)
+  B9     9 /  9           0.000         0.000          0.000       20.124        2.258      2.258      0  7 + 2 adjacent of ring 2
+  B10   10 / 10           0.000         0.000          0.000       24.030        1.771      1.771      0  7 + 3 adjacent of ring 2
+  B11   11 / 11           0.000         0.000          0.000       30.211        1.039      1.039      0  7 + 4 adjacent of ring 2
+  B12   12 / 12           0.000         0.000          0.000       33.566        0.798      0.798      0  7 + 5 adjacent of ring 2
+  B13h  13 / 13          13.371        17.538          2.012       37.333        0.530      0.530      0  7 + 6 adjacent of ring 2 (half of it)
+  B13e  13 / 13           0.000         0.000          0.000       35.011        0.779      0.779      0  7 + the 6 edge-type of ring 2 (all within 135 um)
+  B13c  13 / 13           0.000         0.000          0.000       19.878        2.074      2.074      0  7 + the 6 corner-type of ring 2
+  B16   16 / 16          55.105        55.105          7.579       43.993        0.283      0.283      0  7 + 9 adjacent of ring 2
+  B18   18 / 18          93.274        93.274         12.460       47.958        0.176      0.176      0  7 + 11 of ring 2 (one open)
+  C19   19 / 19         100.000       100.000         18.082       50.178        0.108      0.108      0  centre + rings 1-2 (all 19 scored), rings 3-4 open
+  C25   25 / 19         100.000       100.000         20.759       52.872        0.082      0.082      0  19 + the 6 corners of ring 3
+  C28   28 / 19         100.000       100.000         42.578       42.976        0.017      0.017      0  19 + 9 adjacent of ring 3
+  C31   31 / 19         100.000       100.000         51.127       45.874        0.012      0.012      0  19 + the 12 edge-type of ring 3
+  C37   37 / 19         100.000       100.000         74.174       25.826        0.004      0.004      0  centre + rings 1-3 (37), ring 4 open
+  C43   43 / 19         100.000       100.000         89.875       10.125        0.002      0.002      0  37 + the 6 mid-edge of ring 4
+  C55   55 / 19         100.000       100.000        100.000        0.000        0.000      0.000      0  all but the 6 corners of ring 4
+  C36   36 / 18           0.000        69.590         46.365       48.788        0.330      0.330      0  rings 1-3 blocked, centre and ring 4 open
+  D60   60 / 18           0.000       100.000         75.157       20.014        0.003      0.000      0  only the centre open (60 blocked)
+  D6    55 / 13           0.000        22.716          7.558       47.822        0.269      0.000      0  centre blocked, its 6 neighbours open, all else blocked
+  D5    56 / 14           0.000        82.619         14.214       47.568        0.040      0.000      0  all blocked but 5 neighbours of the centre
+  D4    57 / 15           0.000       100.000         26.385       44.662        0.011      0.000      0  all blocked but 4 adjacent neighbours of the centre
+  D3    58 / 16           0.000       100.000         41.340       38.104        0.001      0.000      0  all blocked but 3 adjacent neighbours of the centre
+  D2    59 / 17           3.160       100.000         57.435       30.152        0.000      0.000      0  all blocked but 2 adjacent neighbours of the centre
+  D2o   59 / 17           0.000       100.000         49.026       40.942        0.008      0.000      0  all blocked but 2 opposite neighbours of the centre
+  D1    60 / 18          38.574       100.000         75.157       20.014        0.000      0.000      0  all blocked but 1 neighbour of the centre
+  E1    19 /  3           0.000        12.318          0.644        9.168        0.418      0.001      0  one side blocked: x > +1.25 spacings
+  E2    24 /  6           0.000        69.854          4.881       17.675        0.064      0.000      0  one side blocked: x > +0.75 spacings
+  E3    28 /  8           0.000       100.000         14.362       20.946        0.010      0.000      0  one side blocked: x > +0.25 spacings
+  E4    33 / 11           0.000       100.000         28.021       20.776        0.002      0.000      0  one side blocked: x > -0.25 spacings
+  E5    37 / 13          10.535       100.000         40.603       20.946        0.000      0.000      0  one side blocked: x > -0.75 spacings
+  E6    42 / 16          68.071       100.000         54.270       20.768        0.000      0.000      0  one side blocked: x > -1.25 spacings
+  41 solves, 33.2 s in the solver
+total 71.9 s

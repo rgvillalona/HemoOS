@@ -1,0 +1,158 @@
+{
+ "method": "Nothing in scripts/ was run and no array was solved. I used bookkeeping (distances from tissue cells to vessels) and the closed-form helpers krogh_supply_radius, krogh_profile and radial_profile only.\n\n1. Blocked sets. /home/user/hemoos/scripts/rule_in_array.jl line 60 gives 4 rings for any spacing below 160 um, line 61 gives 61 vessels, lines 81-84 make the thresholds independent of spacing, lines 109-113 draw 61 shear rates per draw from one seeded generator, and line 199 blocks a vessel where its shear rate is below the threshold. The blocked sets at 78 um are therefore those of the saved 140 um runs. I rebuilt them outside the repository. The rebuild reproduces every oxygen-independent number in /home/user/hemoos/expected/step3_array_140_cv0.7_n160.txt (lines 12, 20-28, 36-44, 48-54) and /home/user/hemoos/expected/step3_array_140_cv0.7.txt, and gives identical sets at 78 um. The 'vessels blocked', 'sets' and 'cases' columns carry over unchanged. The 16 draws of RUN 2 are the first 16 draws of RUN 1.\n\n2. Hard upper bounds. /home/user/hemoos/refs/step3_notes.md line 110 states that closing a vessel never raises P. P is therefore at least the field of the nearest open vessel alone, and 'tissue farther than one vessel's reach from every open vessel' can only over-count necrosis. Reach of one vessel from radial_profile (/home/user/hemoos/src/oxygen.jl line 287): 144.6 um default, 87.8 um measured; on 2-um cells 145.1 and 88.8 um (/home/user/hemoos/refs/aps_notes.md lines 331 and 714). I counted the scored cells beyond that reach for every draw and TF length. Where I write 'exact' or 'hard bound' it rests on this and on step 1, not on any fitted number.\n\n3. Central values. A weighted count: a cell is necrotic where the sum over open vessels of exp(-(d - R)/ell) is below 1, with R the one-vessel reach, so that one vessel alone is reproduced exactly. ell fitted to the saved tables: default 42-45 um at 140 and 180 um (all eight means of the 140 um n160 table within 0.4 points, and its line 'fewer than 4' reproduced), 38-41 um at 220-240 um; measured 25-29 um at 140 um. Checked at 78 um against limits I integrated by hand from the same equation: a straight front of open vessels (0.7 mmHg reached 204-207 um beyond the front row under default, 111-115 um under measured) needs ell 42-43 and 28-30 um; a single open row (202 and 109 um) needs 45-46 and 29.5 um; a round hole (critical radius 296 and 171 um) needs 42-44 and 29.5-30.5 um. Used: ell 44 um (40 to 47) for RUN 1, 28.5 um (26.5 to 31) for RUN 2, and a correction for the mirror edge (/home/user/hemoos/refs/step3_notes.md line 338) of -13% on RUN 1 necrosis and -2% on RUN 2. Two untracked single-draw files at 140 um present in /home/user/hemoos/results (step3_array_patterns_140_cv0.7_n1.csv and step3_array_patterns_140_cv0.7_n1_measured.csv) are fitted for draw 1 alone by ell 44 um (rms 0.75 points) and 26 um (rms 0.62 points).\n\n4. Hypoxic share. The same form with the 7 mmHg reach of one vessel (80.3 um default, /home/user/hemoos/refs/step3_notes.md lines 119-121; 38.8 um measured). Its fitted length differs between geometries (default: 41-46 um for a front or a row, 50-56 um for holes in the saved 140-240 um tables; measured: 27-28.5 against 31-34 um), so this column carries the widest band.\n\nThe weighted count is not the solver. Where its fitted length differs between geometries I widened the band; I did not choose.\n\nWorking files: /tmp/claude-0/s/818268061182/scratchpad/lens_formulas_r7k2/predict78_default_n160.out, /tmp/claude-0/s/818268061182/scratchpad/lens_formulas_r7k2/predict78_measured_n16.out, /tmp/claude-0/s/818268061182/scratchpad/lens_formulas_r7k2/dr78.out (hard bounds), /tmp/claude-0/s/818268061182/scratchpad/lens_formulas_r7k2/perdraw_default.out, /tmp/claude-0/s/818268061182/scratchpad/lens_formulas_r7k2/perdraw_measured.out, /tmp/claude-0/s/818268061182/scratchpad/lens_formulas_r7k2/draw1.out.",
+ "baseline": "RUN 1 (default oxygen; output name step3_array_78_cv0.7_n160 by /home/user/hemoos/scripts/rule_in_array.jl lines 50-52): 'PASS  with no vessel blocked there is no necrosis' (line 180) and 'with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)' (line 184). Necrotic 0.0%, hypoxic 0.0%, both exact. Reason: no tissue cell is farther than 45.0 um (hexagon corner) from an open vessel, where one vessel alone already holds 19.4 mmHg. The Krogh cell of equal area (radius 41.0 um) has 57.0 mmHg at its edge, about 56 mmHg at the corner. The saved arrays have a lowest pressure of 44.5 mmHg at 140 um and 30.6 mmHg at 180 um (/home/user/hemoos/refs/step3_notes.md lines 130-131).\n\nRUN 2 (measured oxygen; output name step3_array_78_cv0.7_measured): 'with no vessel blocked, 0.0% of the scored tissue is necrotic already (below 0.7 mmHg)' (line 182) and 'with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)'. Both exact. Reason: Krogh cell edge 21.7 mmHg, corner about 20.3 mmHg, three times the 7 mmHg limit. This is the first measured-oxygen spacing with no hypoxia at baseline: the saved values are 9.3% at 140 um and 82.7% at 180 um (/home/user/hemoos/expected/step3_array_140_cv0.7_measured.txt line 16, /home/user/hemoos/expected/step3_array_measured.txt line 16).\n\nLines that do not depend on oxygen, identical to the 140 um files. RUN 1: 'the 9760 shear rates drawn: mean 76.9 1/s, coefficient of variation 0.69, range 6.4 to 530.5 1/s'; 1233 distinct sets; vessels blocked 3.1 (0.0-15.8), 19.1 (0.0-42.1), 30.6 (10.5-57.9), 41.3 (15.8-73.7), 50.9 (21.1-84.2), 58.0 (26.3-84.2), 70.7 (36.8-100.0), 79.4 (57.9-100.0) (/home/user/hemoos/expected/step3_array_140_cv0.7_n160.txt lines 12, 20-28). RUN 2: 'the 976 shear rates drawn: mean 74.5 1/s, coefficient of variation 0.66, range 6.5 to 368.4 1/s'; 127 distinct sets; vessels blocked 3.3 (0.0-10.5), 18.4 (0.0-36.8), 28.6 (10.5-57.9), 40.5 (15.8-73.7), 50.7 (26.3-84.2), 57.9 (31.6-84.2), 68.8 (36.8-94.7), 79.3 (57.9-100.0) (/home/user/hemoos/expected/step3_array_140_cv0.7_measured.txt lines 13, 21-29).\n\nChecks. RUN 1: '7 of 7 checks passed'. RUN 2: '4 of 4 checks passed' and 'necrosis in the territory of an open vessel: in 0 of the 127 distinct sets' (exact: an open vessel's territory ends 45.0 um from it, where it alone holds 5.3 mmHg).\n\nMap line (script lines 314-330: the draw nearest the mean necrosis at TF 350). RUN 1: 'map: draw 1 at a TF length of 350 um (threshold 63.0 1/s): 13 of the inner 19 vessels blocked, 0.0% of the scored tissue necrotic', because every draw is at 0.0 and argmin returns the first. RUN 2: draw 1 again, 13 of 19 blocked, 0.0 to 2% necrotic (about 70% likely); otherwise draw 12 or draw 3.",
+ "run1_table": [
+  {
+   "tf_um": 100,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "necrotic_max_over_draws_pct": "0.0. Exact.",
+   "draws_with_any_necrosis": "0 of 160. Exact: in no draw is a scored cell farther than 73.2 um from an open vessel; one vessel alone reaches 145.1 um.",
+   "hypoxic_mean_pct": "0.0. Exact: 73.2 um is inside the 80.3 um at which one vessel alone falls to 7 mmHg. Vessels blocked 3.1 (0.0-15.8), carried over."
+  },
+  {
+   "tf_um": 200,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "necrotic_max_over_draws_pct": "0.0. Exact.",
+   "draws_with_any_necrosis": "0 of 160. Exact: largest distance to an open vessel 108.3 um.",
+   "hypoxic_mean_pct": "0.0. Vessels blocked 19.1 (0.0-42.1)."
+  },
+  {
+   "tf_um": 250,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "necrotic_max_over_draws_pct": "0.0. Exact.",
+   "draws_with_any_necrosis": "0 of 160. Exact: largest distance 135.4 um.",
+   "hypoxic_mean_pct": "0.0. Vessels blocked 30.6 (10.5-57.9)."
+  },
+  {
+   "tf_um": 300,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "necrotic_max_over_draws_pct": "0.0.",
+   "draws_with_any_necrosis": "0 of 160. Exact by the bound with under 1 um to spare (largest distance 144.3 um against 145.1 um). The weighted count at that cell is 6.3, six times the threshold, so the margin in oxygen is wide.",
+   "hypoxic_mean_pct": "0.0. Vessels blocked 41.3 (15.8-73.7)."
+  },
+  {
+   "tf_um": 350,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "necrotic_max_over_draws_pct": "0.0. Hard bound 0.1.",
+   "draws_with_any_necrosis": "0 of 160. Hard bound 3: three draws have a cell beyond 145.1 um, the farthest at 148.1 um. Smallest weighted count 3.6.",
+   "hypoxic_mean_pct": "0.0; at most 2 draws with any tissue below 7 mmHg. Vessels blocked 50.9 (21.1-84.2)."
+  },
+  {
+   "tf_um": 400,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0.05,
+   "necrotic_max_over_draws_pct": "0.0; up to 1.5 if draw 1 crosses. Hard bound 14.8.",
+   "draws_with_any_necrosis": "0 of 160; 1 is possible. Only draw 1 (16 of the 19 and 45 of the 61 blocked, worst cell 203.6 um from an open vessel) is near the threshold: weighted count 0.99 without the mirror edge, about 1.26 with it. Hard bound 14.",
+   "hypoxic_mean_pct": "0.1 (0.0 to 0.4). Vessels blocked 58.0 (26.3-84.2)."
+  },
+  {
+   "tf_um": 500,
+   "necrotic_mean_pct": 0.15,
+   "necrotic_mean_low": 0.1,
+   "necrotic_mean_high": 0.4,
+   "necrotic_max_over_draws_pct": "16.5 (14 to 21): draw 117, 51 of the 61 blocked, every open vessel but one on one side. Hard bound 35.1. Minimum 0.0.",
+   "draws_with_any_necrosis": "4 of 160 (3 to 8): draws 1, 72, 82 and 117; draw 33 is marginal. Hard bound 54. The mean prints as 0.1 or 0.2; hard bound on the mean 1.37.",
+   "hypoxic_mean_pct": "1.8 (0.9 to 3.8). Vessels blocked 70.7 (36.8-100.0)."
+  },
+  {
+   "tf_um": 600,
+   "necrotic_mean_pct": 0.9,
+   "necrotic_mean_low": 0.5,
+   "necrotic_mean_high": 1.6,
+   "necrotic_max_over_draws_pct": "23.5 (21 to 28): draw 47 (56 of the 61 blocked) or draw 16. Hard bound 47.4. Minimum 0.0.",
+   "draws_with_any_necrosis": "24 of 160 (18 to 37). Hard bound 109. About 20 further draws sit between 1.0 and 1.6 times the threshold count, which is why the range is wide. Hard bound on the mean 4.72.",
+   "hypoxic_mean_pct": "8 (5 to 13). Vessels blocked 79.4 (57.9-100.0)."
+  }
+ ],
+ "run2_table": [
+  {
+   "tf_um": 100,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "necrotic_max_over_draws_pct": "0.0. Exact.",
+   "draws_with_any_necrosis": "0 of 16. Exact: largest distance to an open vessel 69.2 um, reach of one vessel 88.8 um.",
+   "hypoxic_mean_pct": "0.0. Vessels blocked 3.3 (0.0-10.5), carried over."
+  },
+  {
+   "tf_um": 200,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0.03,
+   "necrotic_max_over_draws_pct": "0.0. Hard bound 0.5.",
+   "draws_with_any_necrosis": "0 of 16. Hard bound 2: two draws have a cell beyond 88.8 um, the farthest at 102.8 um. Smallest weighted count 3.9.",
+   "hypoxic_mean_pct": "0.1 (0.0 to 0.5). Vessels blocked 18.4 (0.0-36.8)."
+  },
+  {
+   "tf_um": 250,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0.05,
+   "necrotic_max_over_draws_pct": "0.0. Hard bound 1.3.",
+   "draws_with_any_necrosis": "0 of 16. Hard bound 9. Smallest weighted count 2.3.",
+   "hypoxic_mean_pct": "0.9 (0.3 to 2.5). Vessels blocked 28.6 (10.5-57.9)."
+  },
+  {
+   "tf_um": 300,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0.1,
+   "necrotic_max_over_draws_pct": "0.0; below 1 if a draw crosses. Hard bound 15.4.",
+   "draws_with_any_necrosis": "0 of 16; 1 or 2 possible (draws 1 and 16, weighted count 1.54, lowest pressure about 1.3 mmHg). Hard bound 12. Hard bound on the mean 2.49.",
+   "hypoxic_mean_pct": "7 (4.5 to 11.5). Vessels blocked 40.5 (15.8-73.7)."
+  },
+  {
+   "tf_um": 350,
+   "necrotic_mean_pct": 0.8,
+   "necrotic_mean_low": 0.2,
+   "necrotic_mean_high": 1.8,
+   "necrotic_max_over_draws_pct": "7.5 (1 to 10): draw 2 (13 of the 19 and 37 of the 61 blocked). Hard bound 29.4. Minimum 0.0.",
+   "draws_with_any_necrosis": "3 of 16 (1 to 4): draws 2, 16 and 1; draw 12 is marginal. Hard bound 14. Hard bound on the mean 7.51.",
+   "hypoxic_mean_pct": "20.5 (15 to 25). Vessels blocked 50.7 (26.3-84.2)."
+  },
+  {
+   "tf_um": 400,
+   "necrotic_mean_pct": 3.5,
+   "necrotic_mean_low": 2.6,
+   "necrotic_mean_high": 4.7,
+   "necrotic_max_over_draws_pct": "36 (31 to 40): draw 1 (16 of the 19 and 45 of the 61 blocked). That one draw supplies about two thirds of the mean. Hard bound 47.3. Minimum 0.0.",
+   "draws_with_any_necrosis": "4 of 16 (3 to 5): draws 1, 2 and 16 are secure; draws 14 and 12 are marginal (weighted count 1.06 and 1.13). Hard bound 16. Hard bound on the mean 11.55.",
+   "hypoxic_mean_pct": "27.5 (22 to 33.5). Vessels blocked 57.9 (31.6-84.2)."
+  },
+  {
+   "tf_um": 500,
+   "necrotic_mean_pct": 8.5,
+   "necrotic_mean_low": 6.5,
+   "necrotic_mean_high": 11.3,
+   "necrotic_max_over_draws_pct": "38 (33 to 42): draw 1; draw 16 close behind at about 34. Hard bound 52.5. Minimum 0.0.",
+   "draws_with_any_necrosis": "12 or 13 of 16 (11 to 14). Hard bound 16. Hard bound on the mean 20.83.",
+   "hypoxic_mean_pct": "45 (39 to 49). Vessels blocked 68.8 (36.8-94.7)."
+  },
+  {
+   "tf_um": 600,
+   "necrotic_mean_pct": 22.5,
+   "necrotic_mean_low": 19.5,
+   "necrotic_mean_high": 26.5,
+   "necrotic_max_over_draws_pct": "79.5 (75 to 83): draw 16, all 19 scored vessels blocked. Hard bound 86.6. Minimum 0.0 (draw 8), or 0.1 if draw 8 crosses.",
+   "draws_with_any_necrosis": "15 of 16 (14 to 16): draw 8 (11 of the 19 blocked) has none, weighted count 1.26. Hard bound on the mean 35.33.",
+   "hypoxic_mean_pct": "49 (44 to 52): about 72% of the scored tissue below 7 mmHg, less the necrotic 22.5. Vessels blocked 79.3 (57.9-100.0)."
+  }
+ ],
+ "share_table": "Bins are of the 19 scored vessels (/home/user/hemoos/scripts/rule_in_array.jl lines 232-241). The 'sets' column is carried over from the 140 um files. Each line below is: bin, sets, tissue necrotic % mean (range).\n\nRUN 1 (sets from /home/user/hemoos/expected/step3_array_140_cv0.7_n160.txt lines 36-43):\n0 to 10, 114, 0.0 (0.0-0.0)\n10 to 20, 105, 0.0 (0.0-0.0)\n20 to 30, 135, 0.0 (0.0-0.0)\n30 to 40, 145, 0.0 (0.0-0.0)\n40 to 50, 173, 0.0 (0.0-0.0)\n50 to 60, 176, 0.0 (0.0-0.0)\n60 to 80, 286, 0.0 (0.0-3.5). Mean 0.03 (0.01 to 0.07); largest 3.5 (1.4 to 6.6); 5 of the 286 sets with any (4 to 6).\n80 to 100, 99, 1.5 (0.0-23.5). Mean 1.0 to 2.6; largest 21 to 28; 22 of the 99 sets with any (18 to 29).\n'with 9 or 10 of the 19 scored vessels blocked (177 sets): tissue necrotic 0.0% (0.0-0.0)'.\nLargest blocked share with necrosis exactly zero in every set: 57.9% of the 19 (11 vessels). The first set with any has 12 of the 19 blocked (63.2%): draw 56 at TF 600, 47 of the 61 blocked, 0.1 to 1.1% necrotic. That set is marginal; if it stays clear the answer is 63.2% and the first necrosis is at 13 of 19 (draw 82, 2.5 to 6%). Counted over all 61 vessels, no set with fewer than 45 blocked (73.8%) has any. Reason for the zeros: in the sets with 11 or fewer of the 19 blocked the smallest weighted count I found is about 1.3 (draw 83 at TF 600, worst cell 179 um from an open vessel), and it stays above 1 for every ell from 38 to 50 um.\n\nRUN 2 (sets from /home/user/hemoos/expected/step3_array_140_cv0.7_measured.txt lines 37-44):\n0 to 10, 15, 0.0 (0.0-0.0)\n10 to 20, 14, 0.0 (0.0-0.0)\n20 to 30, 14, 0.0 (0.0-0.0)\n30 to 40, 18, 0.0 (0.0-0.0)\n40 to 50, 12, 0.0 (0.0-0.0)\n50 to 60, 15, 1.0 (0.0-5.8). Mean 0.4 to 1.5; largest 3.9 to 7.9; 3 of the 15 sets with any (2 to 5).\n60 to 80, 26, 5.4 (0.0-21). Mean 3.6 to 7.8; largest 17 to 27; 19 of the 26 sets with any (15 to 22).\n80 to 100, 13, 32 (0.5-80). Mean 27 to 37; smallest 0.0 to 5; largest 75 to 83.\n'with 9 or 10 of the 19 scored vessels blocked (17 sets): tissue necrotic 0.3% (0.0-5.8)'. Mean 0.15 to 0.5; largest 3 to 8.\nLargest blocked share with necrosis exactly zero in every set: 47.4% of the 19 (9 vessels), for every ell from 24 to 35 um. The first set with any has 10 of the 19 blocked (52.6%): draw 5 at TF 500, 45 of the 61 blocked, 4 to 6.5% necrotic. Over all 61 vessels the first is at 34 blocked (55.7%; 52.5 to 57.4%).\n\nFor comparison, at 140 um the same bins read 0.0, 0.0, 0.0 (0.0-0.4), 0.0 (0.0-2.9), 0.2 (0.0-10.0), 1.5 (0.0-16.2), 13.1 (0.0-43.7), 45.0 (8.3-86.1) under default and 0.0, 1.8, 8.8, 15.7, 26.8, 38.3, 58.3, 81.2 under measured. With half the vessels blocked (9 or 10 of 19) the saved necrosis is 0.6% and 33.1% at 140 um; I predict 0.0% and 0.3% at 78 um.",
+ "neighbour_table": "The 'cases' column is carried over (/home/user/hemoos/expected/step3_array_140_cv0.7_n160.txt lines 48-54; /home/user/hemoos/expected/step3_array_140_cv0.7_measured.txt lines 49-55). Each line below is: blocked neighbours, cases, territory necrotic % mean (range), cases with any necrosis.\n\nRUN 1:\n0, 420, 0.0 (0.0-0.0), 0\n1, 970, 0.0 (0.0-0.0), 0\n2, 1696, 0.0 (0.0-0.0), 0\n3, 2225, 0.0 (0.0-0.0), 0\n4, 2427, 0.0 (0.0-0.0), 0\n5, 2047, 0.0 (0.0-0.0), 0\n6, 906, 3.5 (0.0-100.0), 80. Mean 2.5 to 6; cases with any 60 to 120.\nRows 0 to 5 are exact: with one neighbour open, every cell of the blocked territory is within 119.2 um of it (far corner of the hexagon), inside the 144.6 um reach of one vessel alone, where that vessel alone holds 1.9 mmHg. Row 6 reaches 100.0 because draw 47 at TF 600 leaves a scored vessel 234 um from the nearest open one.\nCheck line: 'PASS  a blocked vessel whose six neighbours are all open never causes necrosis at this spacing' (script lines 271-273).\nSummary line: 'no necrosis in any case with fewer than 6 blocked neighbours'. This is exact provided any necrosis occurs at all, which draw 47 guarantees (5 open vessels of 61). It continues the saved sequence for default oxygen: six open neighbours lose tissue at 240 and 220 um (/home/user/hemoos/expected/step3_array_240_cv0.7_n88.txt line 55, /home/user/hemoos/expected/step3_array_220_cv0.7_n88.txt line 55), 'fewer than 2' at 180 um (/home/user/hemoos/expected/step3_array_n88.txt line 56), 'fewer than 4' at 140 um (/home/user/hemoos/expected/step3_array_140_cv0.7_n160.txt line 56).\n\nRUN 2:\n0, 47, 0.0 (0.0-0.0), 0. Exact: the centre is 78 um from six open vessels; reach 87.8 um.\n1, 79, 0.0 (0.0-0.0), 0. Exact: no cell is farther than 78 um from an open neighbour.\n2, 166, 0.0 (0.0-0.0), 0. Worst cell 90 um from two open neighbours and 119 um from two more; plain sum of the four single-vessel values 1.5 mmHg.\n3, 207, 0.0 (0.0-0.0), 0. Worst cell 103 um from two open neighbours and 117 um from the third: 0.79 mmHg by plain sum (0.316 + 0.316 + 0.153), and the true field is higher. The least secure of the four zero rows.\n4, 224, 0.1 (0.0-4), 11. Largest 0.5 to 7.5; cases with any 3 to 22.\n5, 224, 8.5 (0.0-39.5), 125. Mean 4.5 to 15; cases with any 74 to 164.\n6, 109, 82 (0.0-100.0), 104. Mean 70 to 92; cases with any 98 to 109.\nNo check line (measured oxygen, script line 271).\nSummary line: 'no necrosis in any case with fewer than 4 blocked neighbours'. If the handful of cases in row 4 all stay clear it reads 'fewer than 5'; I give that about one chance in six.\nFor comparison, at 140 um the measured table has 0.4, 27.5, 49.4, 67.3, 81.1, 92.3, 100.0 and the line 'at this spacing even a blocked vessel with six open neighbours loses tissue' (/home/user/hemoos/expected/step3_array_140_cv0.7_measured.txt lines 49-56).",
+ "min_cluster_default": "RUN 1, default oxygen (one vessel alone reaches 144.6 um, 1.85 spacings).\n\nIn neighbours: all six must be blocked. This is exact. With one neighbour open every cell of the blocked territory is within 119.2 um of it, where that vessel alone holds 1.9 mmHg.\n\nIn rings: more than three, so no compact group that leaves open vessels all round it produces necrosis in this 61-vessel array.\n- Centre and six neighbours (7 blocked): nearest open vessel 135 um from the centre, inside the reach. No necrosis; exact for the centre.\n- Centre and two full rings (19 blocked, rings 3 and 4 open): centre about 19 mmHg (15 to 25). Not even hypoxic.\n- Centre and three full rings (37 blocked, only the outer ring open): centre about 2 mmHg (1.5 to 3). Hypoxic, not necrotic. This is the marginal case: weighted count 0.96 to 1.24, where 1 is the threshold; the cord of equal area has radius 249 um against a critical radius of 296 um for 0.7 mmHg on the axis.\n\nWhat does produce necrosis: a void that runs to the mirror edge on one side. About 45 of the 61 vessels blocked (74%; 45 to 46 in the sets drawn), at least 12 of the scored 19, the worst cell 200 um or more from the nearest open vessel, with no more than about four open vessels within 240 um.\n\nHow much at that threshold: 0.0 to 1.3% of the scored tissue in the one set with 45 blocked (draw 1 at TF 400; predicted 0.0), and 2 to 6% in the sets with 46 to 49 blocked (draws 1, 72 and 82 at TF 500).",
+ "min_cluster_measured": "RUN 2, measured oxygen (one vessel alone reaches 87.8 um, 1.13 spacings).\n\n- One blocked vessel, six open neighbours: nothing lost. Exact: its centre is 78 um from six open vessels. About 12 mmHg at the centre (9 to 16), so not hypoxic either.\n- Vessel and six neighbours (7 blocked, next shell open): centre about 3 mmHg (2.5 to 3.4). Hypoxic, not necrotic (weighted count 2.2).\n- First necrosis: 12 or 13 blocked in a compact group. Either a vessel with its six neighbours and the six next-nearest at 135 um (13), or the twelve vessels nearest the point where three territories meet (12). Both are marginal: weighted count 0.88 to 1.01 for ell 29.5 to 30.5 um; the cord estimate puts the centre at 0.5 to 1.2 mmHg. Amount: a patch of at most about 0.3 of one territory, 0 to 1.5% of the scored tissue.\n- Unambiguous necrosis: centre and two full rings (19 blocked, rings 3 and 4 open). Weighted count 0.30 at the centre; a necrotic patch about 100 um in radius, about 30% of the scored tissue (25 to 37).\n\nIn neighbours:\n- 0 to 3 blocked: none. The worst case with three is three adjacent open neighbours and nothing else open; its worst cell still has 0.79 mmHg by plain sum of single-vessel values, and the true field is higher.\n- 4 blocked: only when the two open neighbours are adjacent and the ten vessels round the far corner of the territory are blocked. Both open vessels are then 119 um from that corner, 0.14 mmHg each alone. About 11 of the 224 cases, at most about 4% of the territory.\n- 5 blocked: part of the territory in about half the cases, mean 8.5%.\n- 6 blocked: most of it, mean 82%; a few cases keep the whole territory (the 7-vessel group above).\n\nIn the sets drawn, the smallest with any necrosis has 10 of the 19 and 34 to 37 of the 61 blocked.",
+ "falsifiers": "Would show an error in my reading of the code or in the bookkeeping, not a matter of tolerance:\n1. Either run: any carried-over number differing from the 140 um files (the 'vessels blocked' column, 1233 or 127 distinct sets, the 'sets' column, 177 or 17 sets with 9 or 10 blocked, the 'cases' column); a non-zero baseline for necrosis or hypoxia; a failed check.\n2. RUN 1: any necrosis at TF 100 to 300; any case with necrosis among 0 to 5 blocked neighbours; a summary line other than 'fewer than 6'; more than 3 draws with necrosis at TF 350, 14 at TF 400, 54 at TF 500 or 109 at TF 600; a mean above 0.17, 1.37 or 4.72 at TF 400, 500, 600; a largest draw above 14.8, 35.1 or 47.4.\n3. RUN 2: any necrosis at TF 100; necrosis in the territory of an open vessel in any set; any case with necrosis among 0 or 1 blocked neighbours; a mean above 0.03, 0.25, 2.49, 7.51, 11.55, 20.83, 35.33 at TF 200 to 600.\n\nWould show that open vessels help one another less than I calibrated (the weighted count is too generous):\n- RUN 1: any necrosis at TF 350; more than one draw at TF 400; a non-zero largest value in the '50 to 60' bin; a TF 600 mean above 1.6 or more than 37 draws.\n- RUN 2: any necrosis at TF 200 or 250 (it would mean plain superposition, ell near 19 um); more than 2 draws at TF 300; necrosis with 2 or 3 blocked neighbours; a non-zero largest value in the '40 to 50' bin; a TF 600 mean above 26.5.\n\nWould show the opposite (they help more):\n- RUN 1: no necrosis at TF 500; a TF 600 mean below 0.5 or fewer than 18 draws.\n- RUN 2: no necrosis at TF 350; the summary line 'fewer than 5'; a TF 400 largest draw below 31; a TF 600 mean below 19.5.\n\nWould show the hypoxia calibration is wrong without touching the rest: RUN 1 hypoxic at TF 600 outside 5 to 13; RUN 2 hypoxic at TF 300 outside 4.5 to 11.5 or at TF 600 outside 44 to 52.\n\nSharper tests in the per-draw file the script writes (script lines 286-291). Draw 1, TF 100 to 600. RUN 1: 0, 0, 0, 0, 0, 0.0 (at most 1.5), 3.8 (2.5 to 6), 13 (10.5 to 16.5). RUN 2: 0, 0, 0, 0, 1.6 (0 to 4), 36 (31 to 40), 38 (33 to 42), 57.5 (54 to 60).\n\nOne caution on RUN 2: a single draw carries a quarter to two thirds of each mean (draw 1 at TF 400 and 500, draw 16 at TF 600), so a mean just outside its band is weaker evidence than a wrong zero or a wrong summary line.",
+ "confidence": "About 95%: statements that rest on the bound and the bookkeeping only. These are the carried-over columns, both baselines, RUN 1 zeros through TF 300 and for 0 to 5 blocked neighbours, the RUN 1 summary line, the RUN 2 zero at TF 100, no necrosis in an open vessel's territory, and the check counts. The limit here is my reading of the code, not the oxygen model.\n\nAbout 85%: zeros that rest on the weighted count. RUN 1 at TF 350 and 400 (mean prints 0.0, at most one draw); RUN 2 at TF 200, 250, 300; no necrosis with 2 or 3 blocked neighbours in RUN 2; zero bins up to '50 to 60' in RUN 1 and up to '40 to 50' in RUN 2.\n\nAbout 80%: RUN 2 summary line 'fewer than 4'.\n\nAbout 70 to 75%: each non-zero mean inside its band; each draw count inside its range.\n\nAbout 55 to 60%: the hypoxic column inside its bands.\n\nLargest zero-necrosis share exactly as stated: about 60% for RUN 1 (57.9%; the alternative is 63.2%) and about 80% for RUN 2 (47.4%).\n\nNot verified by any solve, by design: every central value comes from a one-length rule fitted to the twelve saved outputs and to one-dimensional limits. The 78 um spacing lies outside the fitted range (140 to 240 um); the one-dimensional limits are the only evidence taken at 78 um itself."
+}

@@ -1,0 +1,51 @@
+geometry 140 um: half 646.0 um, 646 x 646 cells, 258856 in the domain, 61 vessels, 19 inner (0.5 s)
+draw 1 rebuilt: mean 63.3, cv 0.67, range 12.7 to 177.7   (saved n1 output: mean 63.3, cv 0.67, range 12.7 to 177.7)
+DEFAULT oxygen set, 140 um
+  every vessel open                                          centre   0.00%  scored nec   0.00% hyp   0.00%  Pmin  44.431  [6 steps, balance 1e-13, 2.7 s]  target: 0.0% necrotic, 0.0% hypoxic
+  centre blocked alone (0 blocked neighbours)                centre   0.00%  scored nec   0.00% hyp   0.00%  Pmin  32.934  [7 steps, balance 1e-13, 2.6 s]  target: 0.0 (0.0-0.0)
+  centre + 6 neighbours blocked, all else open               centre   0.00%  scored nec   0.00% hyp   9.88%  Pmin   1.940  [9 steps, balance 1e-13, 3.5 s]  target: <= 13.5 (lowest of the 906 cases)
+  only one neighbour of the centre open (5 blocked nbrs)     centre  51.49%  scored nec  79.41% hyp  14.22%  Pmin   0.000  [7 steps, balance 7e-14, 2.4 s]  target: >= 51.8, about equal (highest of 2047 cases)
+  only two adjacent neighbours open (4 blocked nbrs)         centre  14.55%  scored nec  63.54% hyp  21.30%  Pmin   0.000  [7 steps, balance 9e-14, 2.5 s]  target: >= 14.5, about equal (highest of 2427 cases)
+DEFAULT, draw 1 at 140 um, the eight sets of the single-draw output:
+  TF 100: blocked  10.5% (saved  10.5)  necrotic   0.00000% (saved   0.00000)  hypoxic   0.00000% (saved   0.00000)  stray 0  [5 steps, 1.6 s]
+  TF 200: blocked  21.1% (saved  21.1)  necrotic   0.00000% (saved   0.00000)  hypoxic   0.00000% (saved   0.00000)  stray 0  [5 steps, 1.6 s]
+  TF 250: blocked  31.6% (saved  31.6)  necrotic   0.00000% (saved   0.00000)  hypoxic   0.25536% (saved   0.25536)  stray 0  [8 steps, 2.6 s]
+  TF 300: blocked  52.6% (saved  52.6)  necrotic   1.39816% (saved   1.39816)  hypoxic  13.44938% (saved  13.44938)  stray 0  [8 steps, 3.3 s]
+  TF 350: blocked  68.4% (saved  68.4)  necrotic  11.85022% (saved  11.85022)  hypoxic  40.20404% (saved  40.20404)  stray 0  [7 steps, 2.5 s]
+  TF 400: blocked  84.2% (saved  84.2)  necrotic  44.90165% (saved  44.90165)  hypoxic  29.45237% (saved  29.45237)  stray 0  [7 steps, 2.8 s]
+  TF 500: blocked  84.2% (saved  84.2)  necrotic  46.12283% (saved  46.12283)  hypoxic  28.43598% (saved  28.43598)  stray 0  [7 steps, 2.6 s]
+  TF 600: blocked  89.5% (saved  89.5)  necrotic  63.67693% (saved  63.67693)  hypoxic  22.47548% (saved  22.47548)  stray 0  [8 steps, 3.0 s]
+  neighbour table from my solver (8 distinct sets):
+    0   4     0.0 (0.0-0.0)             0
+    1   5     0.0 (0.0-0.0)             0
+    2   3     0.0 (0.0-0.0)             0
+    3   11    0.0 (0.0-0.0)             0
+    4   18    2.0 (0.0-8.1)             8
+    5   17    38.7 (8.3-51.8)           17
+    6   26    96.1 (26.6-100.0)         26
+  saved n1 neighbour table: 0: 4 0.0; 1: 5 0.0; 2: 3 0.0; 3: 11 0.0; 4: 18 2.0 (0.0-8.1) 8; 5: 17 38.7 (8.3-51.8) 17; 6: 26 96.1 (26.6-100.0) 26
+MEASURED oxygen set, 140 um
+  every vessel open                                          centre   0.00%  scored nec   0.00% hyp   9.31%  Pmin   6.682  [7 steps, balance 4e-14, 2.3 s]  target: 0.0% necrotic, 9.3% hypoxic
+  centre blocked alone (0 blocked neighbours)                centre   0.00%  scored nec   0.00% hyp  24.91%  Pmin   0.787  [7 steps, balance 4e-14, 2.5 s]  target: within 0.0-3.5 (lowest expected)
+  centre + 1 neighbour blocked, all else open                centre  24.11%  scored nec   2.54% hyp  31.74%  Pmin   0.398  [7 steps, balance 6e-14, 2.3 s]  target: about 24.2 (lowest of 79), within 24.2-31.6
+  centre + 5 neighbours blocked, all else open               centre  91.11%  scored nec  18.83% hyp  41.92%  Pmin   0.012  [7 steps, balance 4e-14, 2.3 s]  target: within 91.3-92.7
+  centre + 6 neighbours blocked, all else open               centre 100.00%  scored nec  24.12% hyp  41.06%  Pmin   0.003  [7 steps, balance 4e-14, 2.5 s]  target: 100.0
+MEASURED, draw 1 at 140 um, the eight sets of the single-draw output:
+  TF 100: blocked  10.5% (saved  10.5)  necrotic   0.00000% (saved   0.00000)  hypoxic  46.15443% (saved  46.15443)  stray 0  [7 steps, 3.6 s]
+  TF 200: blocked  21.1% (saved  21.1)  necrotic   2.90124% (saved   2.90124)  hypoxic  63.32676% (saved  63.32676)  stray 0  [7 steps, 3.0 s]
+  TF 250: blocked  31.6% (saved  31.6)  necrotic  14.80709% (saved  14.80709)  hypoxic  59.63668% (saved  59.63668)  stray 0  [7 steps, 2.5 s]
+  TF 300: blocked  52.6% (saved  52.6)  necrotic  37.44691% (saved  37.44691)  hypoxic  46.74226% (saved  46.74226)  stray 0  [7 steps, 2.3 s]
+  TF 350: blocked  68.4% (saved  68.4)  necrotic  58.06407% (saved  58.06407)  hypoxic  32.67976% (saved  32.67976)  stray 0  [7 steps, 2.5 s]
+  TF 400: blocked  84.2% (saved  84.2)  necrotic  77.68507% (saved  77.68507)  hypoxic  17.97254% (saved  17.97254)  stray 0  [7 steps, 2.4 s]
+  TF 500: blocked  84.2% (saved  84.2)  necrotic  77.71162% (saved  77.71162)  hypoxic  17.94600% (saved  17.94600)  stray 0  [7 steps, 2.4 s]
+  TF 600: blocked  89.5% (saved  89.5)  necrotic  85.44701% (saved  85.44701)  hypoxic  11.73139% (saved  11.73139)  stray 0  [7 steps, 2.6 s]
+  neighbour table from my solver (8 distinct sets):
+    0   4     0.6 (0.0-1.4)             2
+    1   5     28.3 (25.7-31.0)          5
+    2   3     52.4 (50.0-54.3)          3
+    3   11    68.7 (62.2-74.2)          11
+    4   18    83.3 (78.5-84.6)          18
+    5   17    92.4 (91.8-92.7)          17
+    6   26    100.0 (100.0-100.0)       26
+  saved n1 neighbour table: 0: 4 0.6 (0.0-1.4) 2; 1: 5 28.3 (25.7-31.0) 5; 2: 3 52.4 (50.0-54.3) 3; 3: 11 68.7 (62.2-74.2) 11; 4: 18 83.3 (78.5-84.6) 18; 5: 17 92.4 (91.8-92.7) 17; 6: 26 100.0 26
+validation: 26 solves, 66.8 s in the solver, 72.1 s in all

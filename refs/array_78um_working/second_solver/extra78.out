@@ -1,0 +1,93 @@
+geometry 78 um, grid 2.0 um: 362 x 362 cells, 80398 unknowns, scored tissue cells 23604 (0.9 s)
+DEFAULT oxygen set, 78 um, grid 2 um
+ cross-check of the two arrangements of my solver:
+  C37    37/19  focus-terr   0.000% (min P there   2.201)  max-inner-terr   0.000%  scored nec   0.000% hyp  29.503%  Pmin-scored   2.201  stray 0  [9 steps, 1.18 s]  (first arrangement: Pmin 2.201, hypoxic 29.503%)
+  D60    60/18  focus-terr   0.000% (min P there  20.301)  max-inner-terr  64.019%  scored nec  30.876% hyp  48.348%  Pmin-scored   0.103  stray 0  [7 steps, 0.74 s]  only the centre open
+    lone vessel on the grid: nearest necrotic cell 148.3 um from it, farthest living cell 149.3 um, nearest cell below 7 mmHg 82.3 um
+    P at 78.0 um from the lone vessel: 7.62 to 8.36 mmHg
+    P at 90.1 um from the lone vessel: 5.27 to 5.84 mmHg
+    P at 119.1 um from the lone vessel: 1.98 to 2.22 mmHg
+    P at 135.1 um from the lone vessel: 1.10 to 1.27 mmHg
+ worst surroundings for a blocked vessel with k blocked neighbours (everything else blocked); focus = the centre vessel:
+  k0     55/13  focus-terr   0.000% (min P there  49.308)  max-inner-terr   0.000%  scored nec   0.000% hyp   5.558%  Pmin-scored   4.457  stray 0  [7 steps, 0.76 s]  centre blocked, its 6 neighbours open, all else blocked
+  k1     56/14  focus-terr   0.000% (min P there  37.620)  max-inner-terr   0.000%  scored nec   0.000% hyp  11.235%  Pmin-scored   1.641  stray 0  [7 steps, 0.74 s]  5 neighbours open
+  k2     57/15  focus-terr   0.000% (min P there  22.724)  max-inner-terr   2.910%  scored nec   0.314% hyp  24.047%  Pmin-scored   0.529  stray 0  [7 steps, 0.75 s]  4 adjacent neighbours open
+  k3     58/16  focus-terr   0.000% (min P there  13.630)  max-inner-terr  72.838%  scored nec   8.367% hyp  32.482%  Pmin-scored   0.085  stray 0  [7 steps, 0.74 s]  3 adjacent neighbours open
+  k3b    58/16  focus-terr   0.000% (min P there  13.630)  max-inner-terr  72.302%  scored nec   8.367% hyp  32.482%  Pmin-scored   0.085  stray 0  [7 steps, 0.74 s]  3 adjacent neighbours open (another orientation)
+  k3c    58/16  focus-terr   0.000% (min P there  19.901)  max-inner-terr   7.518%  scored nec   0.771% hyp  31.766%  Pmin-scored   0.444  stray 0  [7 steps, 0.74 s]  3 neighbours open, two adjacent and one apart
+  k4     59/17  focus-terr   0.000% (min P there   5.778)  max-inner-terr  99.838%  scored nec  23.102% hyp  36.121%  Pmin-scored   0.026  stray 0  [7 steps, 0.75 s]  2 adjacent neighbours open
+  k4b    59/17  focus-terr   0.000% (min P there   5.911)  max-inner-terr  99.683%  scored nec  23.420% hyp  36.129%  Pmin-scored   0.026  stray 0  [7 steps, 0.62 s]  2 adjacent neighbours open (another orientation)
+  k4c    59/17  focus-terr   0.000% (min P there   5.900)  max-inner-terr  99.838%  scored nec  23.102% hyp  36.121%  Pmin-scored   0.026  stray 0  [7 steps, 0.57 s]  2 adjacent neighbours open (third orientation)
+  k5     60/18  focus-terr   0.000% (min P there   2.103)  max-inner-terr 100.000%  scored nec  43.493% hyp  35.731%  Pmin-scored   0.004  stray 0  [7 steps, 0.76 s]  1 neighbour open
+  k5b    60/18  focus-terr   0.000% (min P there   2.080)  max-inner-terr 100.000%  scored nec  44.065% hyp  35.464%  Pmin-scored   0.004  stray 0  [7 steps, 0.66 s]  1 neighbour open (another orientation)
+ the same for a ring-2 vessel, (2,0), as the focus:
+  r2k3i  58/16  focus-terr   0.000% (min P there  13.614)  max-inner-terr 100.000%  scored nec  26.318% hyp  29.444%  Pmin-scored   0.012  stray 0  [7 steps, 0.76 s]  its 3 inner neighbours open, all else blocked
+  r2k3o  58/19  focus-terr   0.000% (min P there  14.597)  max-inner-terr 100.000%  scored nec  59.625% hyp  24.369%  Pmin-scored   0.000  stray 0  [8 steps, 0.86 s]  its 3 outer neighbours open, all else blocked
+  r2k4o  59/19  focus-terr   0.000% (min P there   6.300)  max-inner-terr 100.000%  scored nec  70.895% hyp  19.670%  Pmin-scored   0.000  stray 0  [8 steps, 0.86 s]  its 2 outermost neighbours open, all else blocked
+  r2k5o  60/19  focus-terr   0.000% (min P there   2.415)  max-inner-terr 100.000%  scored nec  85.164% hyp  12.066%  Pmin-scored   0.000  stray 0  [7 steps, 0.76 s]  its outermost neighbour open, all else blocked
+ compact clusters, all else open:
+  M10    10/10  focus-terr   0.000% (min P there  36.195)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  36.192  stray 0  [6 steps, 0.66 s]  10 vessels nearest to the midpoint between two vessels
+  V12    12/12  focus-terr   0.000% (min P there  32.305)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  32.301  stray 0  [7 steps, 0.76 s]  12 vessels nearest to a point where three territories meet
+  M14    14/14  focus-terr   0.000% (min P there  29.094)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  29.089  stray 0  [7 steps, 0.76 s]  14 vessels nearest to the midpoint between two vessels
+  V18    18/16  focus-terr   0.000% (min P there  23.223)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  23.219  stray 0  [7 steps, 0.75 s]  18 vessels nearest to a point where three territories meet
+  B13e   13/13  focus-terr   0.000% (min P there  33.026)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  33.026  stray 0  [7 steps, 0.75 s]  7 + the 6 edge-type of ring 2
+  B13h   13/13  focus-terr   0.000% (min P there  31.148)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  31.137  stray 0  [7 steps, 0.76 s]  7 + 6 adjacent of ring 2
+  B14    14/14  focus-terr   0.000% (min P there  30.019)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  30.019  stray 0  [7 steps, 0.76 s]  7 + 7 adjacent of ring 2
+  B14e   14/14  focus-terr   0.000% (min P there  31.015)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  31.015  stray 0  [7 steps, 0.75 s]  7 + the 6 edge-type + 1 corner of ring 2
+  V13    13/13  focus-terr   0.000% (min P there  31.130)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  31.123  stray 0  [7 steps, 0.77 s]  13 vessels nearest to a point where three territories meet
+ clusters against the edge of the array (focus = the ring-2 vessel (2,0)):
+  K7      7/ 1  focus-terr   0.000% (min P there  35.351)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  35.351  stray 0  [8 steps, 0.89 s]  the ring-3 corner vessel (3,0) and its neighbours
+  K14    14/ 4  focus-terr   0.000% (min P there  11.169)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  11.169  stray 0  [9 steps, 1.16 s]  all vessels within 2 spacings of (3,0)
+ between 43 and 55 blocked, centred; and one-sided between 28 and 33:
+  C49a   49/19  focus-terr  98.217% (min P there   0.462)  max-inner-terr  98.217%  scored nec   5.592% hyp  58.736%  Pmin-scored   0.462  stray 0  [8 steps, 0.86 s]  rings 0-3 + 12 of ring 4 blocked; open: the 6 corners and 6 mid-edges of ring 4
+  C49b   49/19  focus-terr  33.874% (min P there   0.629)  max-inner-terr  33.874%  scored nec   1.771% hyp  55.609%  Pmin-scored   0.629  stray 0  [8 steps, 0.85 s]  rings 0-3 + corners and mid-edges of ring 4 blocked; open: the other 12 of ring 4
+  C55m   55/19  focus-terr 100.000% (min P there   0.067)  max-inner-terr 100.000%  scored nec  36.206% hyp  63.794%  Pmin-scored   0.067  stray 0  [8 steps, 0.85 s]  open: only the 6 mid-edge vessels of ring 4
+  C52    52/19  focus-terr  90.438% (min P there   0.060)  max-inner-terr 100.000%  scored nec  52.817% hyp  29.160%  Pmin-scored   0.000  stray 0  [8 steps, 0.86 s]  open: 9 adjacent vessels of ring 4
+  E3+1   29/ 9  focus-terr   0.000% (min P there  22.891)  max-inner-terr  10.049%  scored nec   0.525% hyp  11.235%  Pmin-scored   0.507  stray 0  [8 steps, 0.65 s]  x > +0.25 spacings blocked, plus 1 of the centre column
+  E3+2   30/10  focus-terr   0.000% (min P there  20.487)  max-inner-terr  20.989%  scored nec   1.097% hyp  14.023%  Pmin-scored   0.337  stray 0  [8 steps, 0.64 s]  x > +0.25 spacings blocked, plus 2 of the centre column
+  E3+3   31/11  focus-terr   0.000% (min P there  18.970)  max-inner-terr  35.818%  scored nec   1.873% hyp  16.845%  Pmin-scored   0.248  stray 0  [8 steps, 0.69 s]  x > +0.25 spacings blocked, plus 3 of the centre column
+  E3+4   32/11  focus-terr   0.000% (min P there  18.691)  max-inner-terr  38.250%  scored nec   2.000% hyp  18.077%  Pmin-scored   0.222  stray 0  [8 steps, 0.72 s]  x > +0.25 spacings blocked, plus 4 of the centre column
+  R3o    43/19  focus-terr   0.000% (min P there  19.463)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  19.463  stray 0  [8 steps, 0.71 s]  open: only ring 3 (18 vessels)
+  R2o    49/ 7  focus-terr   0.000% (min P there  38.381)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  29.714  stray 0  [8 steps, 0.70 s]  open: only ring 2 (12 vessels)
+  R2c    55/13  focus-terr   0.000% (min P there  17.726)  max-inner-terr   0.000%  scored nec   0.000% hyp   0.000%  Pmin-scored  17.726  stray 0  [8 steps, 0.73 s]  open: only the 6 corners of ring 2
+  T3     58/16  focus-terr   0.000% (min P there   2.752)  max-inner-terr   7.942%  scored nec   1.127% hyp  57.016%  Pmin-scored   0.539  stray 0  [7 steps, 0.63 s]  open: only 3 vessels of ring 2, 120 degrees apart
+MEASURED oxygen set, 78 um, grid 2 um
+ cross-check of the two arrangements of my solver:
+  B13h   13/13  focus-terr  13.371% (min P there   0.533)  max-inner-terr  17.538%  scored nec   2.012% hyp  37.333%  Pmin-scored   0.530  stray 0  [7 steps, 0.64 s]  (first arrangement: necrotic 2.012%, centre 13.371%)
+  D60    60/18  focus-terr   0.000% (min P there   5.668)  max-inner-terr 100.000%  scored nec  75.157% hyp  20.014%  Pmin-scored   0.003  stray 0  [6 steps, 0.54 s]  only the centre open
+    lone vessel on the grid: nearest necrotic cell 89.6 um from it, farthest living cell 91.3 um, nearest cell below 7 mmHg 39.3 um
+    P at 78.0 um from the lone vessel: 1.16 to 1.39 mmHg
+    P at 90.1 um from the lone vessel: 0.64 to 0.80 mmHg
+    P at 119.1 um from the lone vessel: 0.15 to 0.17 mmHg
+    P at 135.1 um from the lone vessel: 0.06 to 0.08 mmHg
+ worst surroundings for a blocked vessel with k blocked neighbours (everything else blocked); focus = the centre vessel:
+  k0     55/13  focus-terr   0.000% (min P there  15.042)  max-inner-terr  22.716%  scored nec   7.558% hyp  47.822%  Pmin-scored   0.269  stray 0  [7 steps, 0.63 s]  centre blocked, its 6 neighbours open, all else blocked
+  k1     56/14  focus-terr   0.000% (min P there   9.007)  max-inner-terr  82.619%  scored nec  14.214% hyp  47.568%  Pmin-scored   0.040  stray 0  [7 steps, 0.63 s]  5 neighbours open
+  k2     57/15  focus-terr   0.000% (min P there   3.492)  max-inner-terr 100.000%  scored nec  26.385% hyp  44.662%  Pmin-scored   0.011  stray 0  [7 steps, 0.63 s]  4 adjacent neighbours open
+  k3     58/16  focus-terr   0.000% (min P there   1.595)  max-inner-terr 100.000%  scored nec  41.340% hyp  38.104%  Pmin-scored   0.001  stray 0  [7 steps, 0.64 s]  3 adjacent neighbours open
+  k3b    58/16  focus-terr   0.000% (min P there   1.595)  max-inner-terr 100.000%  scored nec  41.340% hyp  38.104%  Pmin-scored   0.001  stray 0  [7 steps, 0.63 s]  3 adjacent neighbours open (another orientation)
+  k3c    58/16  focus-terr   0.000% (min P there   2.619)  max-inner-terr 100.000%  scored nec  34.553% hyp  45.780%  Pmin-scored   0.010  stray 0  [7 steps, 0.63 s]  3 neighbours open, two adjacent and one apart
+  k4     59/17  focus-terr   3.160% (min P there   0.476)  max-inner-terr 100.000%  scored nec  57.435% hyp  30.152%  Pmin-scored   0.000  stray 0  [6 steps, 0.56 s]  2 adjacent neighbours open
+  k4b    59/17  focus-terr   2.755% (min P there   0.497)  max-inner-terr 100.000%  scored nec  57.643% hyp  30.105%  Pmin-scored   0.000  stray 0  [6 steps, 0.53 s]  2 adjacent neighbours open (another orientation)
+  k4c    59/17  focus-terr   2.431% (min P there   0.493)  max-inner-terr 100.000%  scored nec  57.435% hyp  30.152%  Pmin-scored   0.000  stray 0  [6 steps, 0.53 s]  2 adjacent neighbours open (third orientation)
+  k5     60/18  focus-terr  38.574% (min P there   0.163)  max-inner-terr 100.000%  scored nec  75.157% hyp  20.014%  Pmin-scored   0.000  stray 0  [6 steps, 0.54 s]  1 neighbour open
+  k5b    60/18  focus-terr  40.032% (min P there   0.162)  max-inner-terr 100.000%  scored nec  75.534% hyp  19.776%  Pmin-scored   0.000  stray 0  [6 steps, 0.54 s]  1 neighbour open (another orientation)
+ the same for a ring-2 vessel, (2,0), as the focus:
+  r2k3i  58/16  focus-terr   0.000% (min P there   1.571)  max-inner-terr 100.000%  scored nec  56.253% hyp  23.471%  Pmin-scored   0.000  stray 0  [7 steps, 0.62 s]  its 3 inner neighbours open, all else blocked
+  r2k3o  58/19  focus-terr   0.000% (min P there   1.706)  max-inner-terr 100.000%  scored nec  85.655% hyp  11.684%  Pmin-scored   0.000  stray 0  [7 steps, 0.67 s]  its 3 outer neighbours open, all else blocked
+  r2k4o  59/19  focus-terr   2.350% (min P there   0.495)  max-inner-terr 100.000%  scored nec  90.819% hyp   8.164%  Pmin-scored   0.000  stray 0  [7 steps, 0.67 s]  its 2 outermost neighbours open, all else blocked
+  r2k5o  60/19  focus-terr  36.629% (min P there   0.177)  max-inner-terr 100.000%  scored nec  96.687% hyp   3.288%  Pmin-scored   0.000  stray 0  [6 steps, 0.53 s]  its outermost neighbour open, all else blocked
+ compact clusters, all else open:
+  M10    10/10  focus-terr   0.000% (min P there   1.379)  max-inner-terr   0.000%  scored nec   0.000% hyp  26.750%  Pmin-scored   1.378  stray 0  [8 steps, 0.70 s]  10 vessels nearest to the midpoint between two vessels
+  V12    12/12  focus-terr   3.079% (min P there   0.652)  max-inner-terr   3.503%  scored nec   0.517% hyp  35.558%  Pmin-scored   0.651  stray 0  [7 steps, 0.61 s]  12 vessels nearest to a point where three territories meet
+  M14    14/14  focus-terr  34.036% (min P there   0.383)  max-inner-terr  35.191%  scored nec   4.796% hyp  40.273%  Pmin-scored   0.382  stray 0  [7 steps, 0.62 s]  14 vessels nearest to the midpoint between two vessels
+  V18    18/16  focus-terr  66.451% (min P there   0.150)  max-inner-terr  67.257%  scored nec  13.260% hyp  45.852%  Pmin-scored   0.150  stray 0  [7 steps, 0.62 s]  18 vessels nearest to a point where three territories meet
+  B13e   13/13  focus-terr   0.000% (min P there   0.779)  max-inner-terr   0.000%  scored nec   0.000% hyp  35.011%  Pmin-scored   0.779  stray 0  [7 steps, 0.62 s]  7 + the 6 edge-type of ring 2
+  B13h   13/13  focus-terr  13.371% (min P there   0.533)  max-inner-terr  17.538%  scored nec   2.012% hyp  37.333%  Pmin-scored   0.530  stray 0  [7 steps, 0.61 s]  7 + 6 adjacent of ring 2
+  B14    14/14  focus-terr  24.149% (min P there   0.441)  max-inner-terr  24.149%  scored nec   3.525% hyp  39.146%  Pmin-scored   0.441  stray 0  [7 steps, 0.62 s]  7 + 7 adjacent of ring 2
+  B14e   14/14  focus-terr  36.791% (min P there   0.534)  max-inner-terr  36.791%  scored nec   2.059% hyp  38.900%  Pmin-scored   0.534  stray 0  [7 steps, 0.63 s]  7 + the 6 edge-type + 1 corner of ring 2
+  V13    13/13  focus-terr  13.047% (min P there   0.531)  max-inner-terr  17.619%  scored nec   2.029% hyp  37.354%  Pmin-scored   0.529  stray 0  [7 steps, 0.62 s]  13 vessels nearest to a point where three territories meet
+ clusters against the edge of the array (focus = the ring-2 vessel (2,0)):
+  K7      7/ 1  focus-terr   0.000% (min P there   3.564)  max-inner-terr   0.000%  scored nec   0.000% hyp   1.720%  Pmin-scored   3.564  stray 0  [7 steps, 0.72 s]  the ring-3 corner vessel (3,0) and its neighbours
+  K14    14/ 4  focus-terr  43.274% (min P there   0.165)  max-inner-terr  43.274%  scored nec   2.262% hyp  11.642%  Pmin-scored   0.165  stray 0  [7 steps, 0.83 s]  all vessels within 2 spacings of (3,0)
+extra: 68 solves, 48.0 s in the solver, 52.8 s in all

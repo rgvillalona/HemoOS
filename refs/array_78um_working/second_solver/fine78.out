@@ -1,0 +1,10 @@
+geometry 78 um, grid 1.0 um: 720 x 720 cells, 321404 unknowns, scored tissue cells 94136 (1.0 s)
+DEFAULT oxygen set, grid 1 um (the same sets on the 2 um grid are in configs78.out / extra78.out)
+  C43    43/19  focus-terr   0.000% (min P there   0.891)  max-inner-terr   0.000%  scored nec   0.000% hyp  50.127%  Pmin-scored   0.891  stray 0  [9 steps, 3.88 s]  37 + the 6 mid-edge of ring 4 (2 um grid: no necrosis, Pmin 0.883)
+  E4     33/11  focus-terr   0.000% (min P there  18.090)  max-inner-terr  40.436%  scored nec   2.129% hyp  19.034%  Pmin-scored   0.216  stray 0  [8 steps, 2.64 s]  one side blocked: x > -0.25 spacings (2 um grid: 2.195% necrotic)
+MEASURED oxygen set, grid 1 um (the same sets on the 2 um grid are in configs78.out / extra78.out)
+  B12    12/12  focus-terr   0.000% (min P there   0.826)  max-inner-terr   0.000%  scored nec   0.000% hyp  33.556%  Pmin-scored   0.808  stray 0  [7 steps, 2.64 s]  7 + 5 adjacent of ring 2 (2 um grid: no necrosis, Pmin 0.798)
+  B13h   13/13  focus-terr  12.813% (min P there   0.535)  max-inner-terr  17.299%  scored nec   1.969% hyp  37.385%  Pmin-scored   0.533  stray 0  [7 steps, 2.80 s]  7 + 6 adjacent of ring 2 (2 um grid: 2.012% necrotic)
+  C19    19/19  focus-terr 100.000% (min P there   0.108)  max-inner-terr 100.000%  scored nec  18.089% hyp  50.319%  Pmin-scored   0.108  stray 0  [8 steps, 2.40 s]  all 19 scored blocked, rings 3-4 open (2 um grid: 18.082%)
+fine grid: 5 solves, 14.4 s in the solver, 18.0 s in all
+fine exit 0

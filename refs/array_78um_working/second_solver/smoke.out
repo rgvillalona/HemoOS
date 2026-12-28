@@ -1,0 +1,10 @@
+default: zero-order Krogh radius 122.40 um; lone vessel in endless MM tissue: P = 0.7 at 144.55 um, P = 7 at 80.27 um
+measured: zero-order Krogh radius 74.78 um; lone vessel in endless MM tissue: P = 0.7 at 87.84 um, P = 7 at 38.77 um
+geometry 78 um: half 362.0 um, 362 x 362 cells, 80398 in the domain, 61 vessels, 19 inner, build 1.92 s
+default all open: 5 Newton steps, last step 2.2e-13, necrotic 0.00%, hypoxic 0.00%, Pmin scored 56.889, 0.78 s
+default centre+6 blocked: 6 Newton steps, last step 2.9e-13, necrotic 0.00%, hypoxic 0.00%, centre territory 0.00%, Pmin scored 41.282, 0.66 s
+default only the centre open: 7 Newton steps, last step 5.2e-14, necrotic 30.88%, hypoxic 48.35%, Pmin scored 0.103, 0.59 s
+measured all open: 5 Newton steps, last step 5.5e-11, necrotic 0.00%, hypoxic 0.00%, Pmin scored 21.530, 0.37 s
+measured centre+6 blocked: 8 Newton steps, last step 1.1e-13, necrotic 0.00%, hypoxic 12.88%, centre territory 0.00%, Pmin scored 3.604, 0.77 s
+measured only the centre open: 6 Newton steps, last step 2.4e-12, necrotic 75.16%, hypoxic 20.01%, Pmin scored 0.003, 0.49 s
+total 7.9 s
