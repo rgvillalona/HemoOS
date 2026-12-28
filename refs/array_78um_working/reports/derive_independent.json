@@ -1,0 +1,158 @@
+{
+ "method": "Own steady-state oxygen solver, written from the equations in /home/user/hemoos/src/oxygen.jl (lines 1-35, 113-210) without importing or running any repository file. Same cell-centred finite-volume model as HemoOS (K lap P = M0 P/(P+2.5) in tissue, open lumen cells held at P_blood, blocked lumens inert, no flux at the tissue edge), but solved by Newton's method with a sparse Cholesky factorisation instead of SOR. It is independent code and an independent solution method, not an independent discretisation: it shares HemoOS's 2 um model on purpose, so that the numbers are comparable cell for cell.\nSCRIPTS: /tmp/claude-0/s/818268061182/scratchpad/predict78/o2solver.jl (solver), /tmp/claude-0/s/818268061182/scratchpad/predict78/fast.jl (fixed-pattern variant used for the bulk), and in the same directory validate140.jl, configs78.jl, extra78.jl, mc78.jl, pairs140.jl, pairs78.jl, post.py, post2.py, link.py with their .out and .csv files. The scratch directory is not durable.\nGRID at 78 um: 2 um cells, 362 x 362, 80,398 unknowns, 23,604 scored tissue cells; cell balance at the end of every solve <= 1e-13. One check of 5 sets on a 1 um grid (720 x 720, 321,404 unknowns): results moved by <= 0.07 percentage points and <= 0.01 mmHg.\nVALIDATION at 140 um (26 solves): the eight sets of draw 1 reproduce results/step3_array_140_cv0.7_n1.csv and results/step3_array_140_cv0.7_n1_measured.csv (rows 2-9) to all five printed decimals, necrotic and hypoxic, under both oxygen sets (default 1.39816 / 11.85022 / 44.90165 / 46.12283 / 63.67693 at TF 300-600; measured 2.90124 ... 85.44701), and the draw-1 neighbour tables row for row. Every vessel open: 0.0% / 0.0% (default) and 0.0% / 9.31% (measured) against expected/step3_array_140_cv0.7_n160.txt lines 14-15 and expected/step3_array_140_cv0.7_measured.txt lines 15-16. Close: identical at the printed precision. Not reproduced: the 160-draw averages, which need the script's draws. One hand-made case gave 51.49% where the saved maximum for five blocked neighbours is 51.8% (n160 file line 53); that is a different set, not a solver difference.\nAT 78 um: 150 hand-chosen sets under the two oxygen sets (configs78.jl, extra78.jl). Then random sets of my own (mc78.jl; Julia MersenneTwister, seeds 780061-780063, not the script's generator; thresholds from the saved csv): 160 draws x 8 TF lengths with the default set (200 solved, 1080 decided by the comparison principle: a subset of a necrosis-free set is necrosis-free), 32 draws x 8 with the measured set (182 solved), 54 sets conditioned on the heavy draws that the saved 140 um tables show, and 28 of my sets solved under both conditions (140 um default and 78 um measured) to translate the saved 140 um table of the same 16 draws: 78 um measured necrosis is 0 where the 140 um default value n is below 9%, about 0.74 n - 6.0 for n = 20-45 (residual sd 2.0), about 1.23 n - 26.7 above 55 (sd 1.6); necrotic + hypoxic at 78 um measured is the 140 um default sum plus 1 to 4 points in 26 of 28 pairs.\nRUNNING TIME: 0.5 s per solve at 78 um (2.7 s at 140 um, 2.9 s on the 1 um grid); about 670 solves; 8.8 minutes elapsed, 10.3 minutes when runs that went side by side are added up. That is at the ten-minute limit, not under it.\nASSUMED, as instructed, not checked: the 'vessels blocked', 'sets' and 'cases' columns and the 1233 / 127 distinct sets carry over unchanged from the 140 um outputs (scripts/rule_in_array.jl lines 60 and 108-113: 61 vessels and 61 values per draw at both spacings).\nNOT DONE: nothing in /home/user/hemoos was run, imported, edited or created; oxygen_field was never called. The script's generator was re-typed once, to rebuild draw 1 at 140 um for the validation. No draw of the script was evaluated at 78 um. RUN 1 therefore rests on the population (my draws); RUN 2 on the population plus the saved 140 um table of the same 16 draws.\nThe request file relayed with this task (under /root/.claude/uploads) lies outside the directories I was confined to. I did not open it, so this answer follows the task text only.",
+ "min_cluster_default": "No group inside the 19 scored vessels produces necrosis. Lowest tension in scored tissue (2 um grid; every vessel open 56.9 mmHg): centre alone 53.8; centre + 1..5 neighbours 52.0, 49.3, 47.4, 45.7, 44.0; centre + all six 41.3; 13 blocked 31.1-38.4; 16 blocked 27.1; 18 blocked 24.1; all 19 scored blocked with both buffer rings open 20.8 mmHg, so no necrosis and no hypoxia either. Centre territory necrotic 0% in all of these.\nCarrying on into the buffer: 25 blocked 19.2 mmHg; 28: 9.1; 31: 6.8 (1.3% hypoxic); 37 (only ring 4 open): 2.2 mmHg, 29.5% hypoxic, 0 necrotic; 43: 0.88 mmHg, 50.2% hypoxic, 0 necrotic (0.89 on the 1 um grid). First necrosis in a ring-wise arrangement at 49 of 61 blocked (12 vessels of ring 4 open): 1.8% or 5.6% of scored tissue, centre territory 34% or 98%; 55 blocked: 78.6%.\nSmallest necrosis-producing group found: 29 vessels blocked on one side of the array. All 28 vessels with x > +0.25 spacings (8 scored) give none (0.903 mmHg); one more of the centre column (9 scored) gives 0.53% of scored tissue, worst territory 10.0%, centre territory 0%. Tolerance: +/- 0.1 percentage point (1 um check). Not proven minimal: I tried one family of one-sided shapes.\nIn my 1280 random sets the smallest with necrosis had 46 of 61 blocked (14 of 19 scored). Reason: a lone open vessel keeps tissue above 0.7 mmHg out to 148-149 um on the grid (144.6 um in a 1-D radial solve), which is 1.9 spacings.",
+ "min_cluster_measured": "12 vessels: the 12 nearest a point where three territories meet, everything else open, give 0.52% of scored tissue necrotic (worst territory 3.5%, lowest tension 0.651 mmHg). Tolerance +/- 0.1 point; on the 1 um grid the neighbouring cases moved by 0.04 points.\nBelow that, none (lowest tension in scored tissue; every vessel open 21.5 mmHg): centre alone 17.2; centre + 1..5 neighbours 14.8, 11.4, 9.1, 7.25, 5.67 (4.4% hypoxic at five); centre + all six 3.6 (12.9% hypoxic); 8 blocked 2.8-3.2; 9: 2.26; 10: 1.38-1.77; 11: 1.04; a different 12 (centre, ring 1 and five adjacent of ring 2) 0.798 (0.808 on the 1 um grid). The margin at 12 is thin: 0.80 against the 0.7 limit.\nAbove: 13 blocked 2.0% in two arrangements (centre territory 13.4%) and none in a third (0.779 mmHg); 14: 2.1-4.8%; 16: 7.6% (centre territory 55%); 18: 12.5-13.3%; all 19 scored 18.1% (centre territory 100%, 50.2% hypoxic); then 25: 20.8%, 28: 42.6%, 31: 51.1%, 37: 74.2%, 43: 89.9%, 55: 100%.\nAt the edge of the scored region fewer scored vessels are needed, because the buffer does the rest: a one-sided block of 19 with 3 scored vessels in it 0.64%; 14 around a ring-3 corner (4 scored) 2.26%.\nIn my 250 distinct random sets: never with 9 or fewer of 19 blocked (138 sets, closest 0.72 mmHg); first at 10 of 19 with 30 of 61 blocked (1.4%). Reason: a lone open vessel reaches 90-91 um on the grid (87.8 um in 1-D), 1.15 spacings.",
+ "run1_table": [
+  {
+   "tf_um": 100,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 160 (range 0-0). Reason: at most 3 of 19 blocked; all 19 blocked still leaves 20.8 mmHg",
+   "hypoxic_mean_pct": "0.0 (0.0-0.0)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 200,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 160 (range 0-0)",
+   "hypoxic_mean_pct": "0.0 (0.0-0.0)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 250,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 160 (range 0-0)",
+   "hypoxic_mean_pct": "0.0 (0.0-0.0)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 300,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 160 (range 0-0)",
+   "hypoxic_mean_pct": "0.0 (0.0-0.0)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 350,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 160 (range 0-0). In my 160 draws no scored cell was farther than 162 um from an open vessel; necrosis began at 195 um",
+   "hypoxic_mean_pct": "0.0 (0.0-0.0); 0 of my 48 fully solved draws had any",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 400,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 160 (range 0-1; about 1 chance in 20 of a single draw). 0 of my 160; farthest cell 182 um; four sets with 16 of 19 blocked kept 10-25 mmHg",
+   "hypoxic_mean_pct": "0.0 (0.00-0.05)",
+   "necrotic_max_over_draws_pct": "0.0 (if one draw does show it, under 1)"
+  },
+  {
+   "tf_um": 500,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0.05,
+   "draws_with_any_necrosis": "2 of 160 (range 0-5). 2 of my 160 (0.4% and 0.6%); the draw with all 19 blocked has 77.1% at 140 um, and my five such sets at or below 79% had none at 78 um",
+   "hypoxic_mean_pct": "0.9 (0.4-1.5)",
+   "necrotic_max_over_draws_pct": "0.5 (0.0-3)"
+  },
+  {
+   "tf_um": 600,
+   "necrotic_mean_pct": 0.9,
+   "necrotic_mean_low": 0.4,
+   "necrotic_mean_high": 1.8,
+   "draws_with_any_necrosis": "23 of 160 (range 13-34). 24 of my 160; binomial spread of the actual 160 plus that of mine",
+   "hypoxic_mean_pct": "8.0 (5.4-10.6)",
+   "necrotic_max_over_draws_pct": "18 (10-40). Mine: 30.1, 16.0, 14.6, 14.2, 12.1. Draws with all 19 blocked are held to about 16 or less by their 86.1% at 140 um"
+  }
+ ],
+ "run2_table": [
+  {
+   "tf_um": 100,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 16 (range 0-0)",
+   "hypoxic_mean_pct": "0.0 (0.0-0.0)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 200,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 16 (range 0-0). At most 7 of 19 blocked; lowest tension in my 32 draws 4.7 mmHg",
+   "hypoxic_mean_pct": "0.0 (0.0-0.2)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 250,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0,
+   "draws_with_any_necrosis": "0 of 16 (range 0-0). 0 of my 32; 0 of 5 sets with 11 of 19 blocked; the same 16 draws have none at 140 um default",
+   "hypoxic_mean_pct": "0.6 (0.2-1.5)",
+   "necrotic_max_over_draws_pct": "0.0"
+  },
+  {
+   "tf_um": 300,
+   "necrotic_mean_pct": 0,
+   "necrotic_mean_low": 0,
+   "necrotic_mean_high": 0.1,
+   "draws_with_any_necrosis": "0 of 16 (range 0-1). The three draws with necrosis at 140 um have 5.8%, 1.4% and under 1.6% there; none of my 4 paired sets below 9% lost tissue at 78 um",
+   "hypoxic_mean_pct": "7.0 (5.0-9.0)",
+   "necrotic_max_over_draws_pct": "0.0 (up to 1 if one draw shows it)"
+  },
+  {
+   "tf_um": 350,
+   "necrotic_mean_pct": 0.7,
+   "necrotic_mean_low": 0.2,
+   "necrotic_mean_high": 1.4,
+   "draws_with_any_necrosis": "2 of 16 (range 1-4; not more than the 6 of the 140 um default table)",
+   "hypoxic_mean_pct": "17.9 (15-21); necrotic + hypoxic 18.6 (16.5-21)",
+   "necrotic_max_over_draws_pct": "8 (2-14): the draw with 22.0% at 140 um default"
+  },
+  {
+   "tf_um": 400,
+   "necrotic_mean_pct": 2.8,
+   "necrotic_mean_low": 1.9,
+   "necrotic_mean_high": 3.7,
+   "draws_with_any_necrosis": "3 of 16 (range 2-5; not more than 11)",
+   "hypoxic_mean_pct": "23.6 (20-27); necrotic + hypoxic 26.7 (24.5-29.5)",
+   "necrotic_max_over_draws_pct": "27.5 (23-32): draw 1, which has 44.9% at 140 um default"
+  },
+  {
+   "tf_um": 500,
+   "necrotic_mean_pct": 7.9,
+   "necrotic_mean_low": 5.5,
+   "necrotic_mean_high": 10.5,
+   "draws_with_any_necrosis": "9 of 16 (range 7-12; not more than 14)",
+   "hypoxic_mean_pct": "41 (37-45); necrotic + hypoxic 48.8 (46.5-51.5)",
+   "necrotic_max_over_draws_pct": "34 (28-40): the draw with 51.4% at 140 um default"
+  },
+  {
+   "tf_um": 600,
+   "necrotic_mean_pct": 21,
+   "necrotic_mean_low": 17,
+   "necrotic_mean_high": 25,
+   "draws_with_any_necrosis": "14 of 16 (range 12-15). Not 16: the lightest draw has 1.9% at 140 um default and should have none here",
+   "hypoxic_mean_pct": "47 (43-51); necrotic + hypoxic 68 (65.5-70.5)",
+   "necrotic_max_over_draws_pct": "79 (76-82.5): the draw with all 19 blocked and 86.1% at 140 um default; minimum over draws 0.0"
+  }
+ ],
+ "share_table": "Set counts per row are the 140 um ones, assumed unchanged. Format as the script prints: mean (min-max).\nRUN 1 (default):\n 0 to 10 (114 sets) 0.0 (0.0-0.0); 10 to 20 (105) 0.0 (0.0-0.0); 20 to 30 (135) 0.0 (0.0-0.0); 30 to 40 (145) 0.0 (0.0-0.0); 40 to 50 (173) 0.0 (0.0-0.0); 50 to 60 (176) 0.0 (0.0-0.0).\n 60 to 80 (286): 0.0 (0.0-6). Tolerance: mean 0.00-0.10, so it prints 0.0 or 0.1; maximum 0-12; about 4 sets with necrosis (0-8). Mine: 4 of 308 sets.\n 80 to 100 (99): 1.4 (0.0-18). Tolerance: mean 0.7-2.5; maximum 10-40 (it is the TF 600 maximum); about 22 sets with necrosis (14-31). Mine: 22 of 92.\n with 9 or 10 of the 19 scored vessels blocked (177 sets): tissue necrotic 0.0% (0.0-0.0). Mine: 0 of 150.\n Largest blocked share with exactly zero necrosis in every set: 68.4% (13 of 19) is my estimate, 63.2% or 73.7% are both possible. In my 1241 distinct sets none of the 975 with 13 or fewer blocked had any; 1 of 78 with 14 did (0.03%), 3 of 62 with 15. What is firm: every row up to '50 to 60' (11 of 19, 57.9%) prints 0.0 (0.0-0.0). Reason: with 13 or fewer blocked the lowest tension among the sets I had to solve was 1.45 mmHg.\nRUN 2 (measured):\n 0 to 10 (15 sets) 0.0 (0.0-0.0); 10 to 20 (14) 0.0 (0.0-0.0); 20 to 30 (14) 0.0 (0.0-0.0); 30 to 40 (18) 0.0 (0.0-0.0); 40 to 50 (12) 0.0 (0.0-0.0).\n 50 to 60 (15): 0.2 (0.0-1.5). Tolerance: mean 0.0-0.5; maximum 0-5; 1 to 3 sets with necrosis. The 140 um default row has 3.2 (0.0-13.3); 13.3% there maps to about 0.5-3% here.\n 60 to 80 (26): 4.5 (0.0-19). Tolerance: mean 2.8-7; maximum 14-30 (33.0% at 140 um maps to 18.4 +/- 2.5; one of my own sets with 15 of 19 blocked reached 33.6%).\n 80 to 100 (13): 31 (3-79). Tolerance: mean 27-36; minimum 0-10 (the set with 17.4% at 140 um; my two paired sets at 16.5% and 17.2% gave 0.7% and 10.6%); maximum 76-82.5.\n with 9 or 10 of the 19 scored vessels blocked (17 sets): tissue necrotic 0.0% (0.0-0.0); the maximum may come out at up to 1.0 (the heaviest of these sets has 9.8% at 140 um, just at the onset).\n Largest blocked share with exactly zero necrosis in every set: 47.4% (9 of 19) is firm, 52.6% (10 of 19) about even odds. Necrosis starts at 10 or 11 of 19, in the '50 to 60' row. Mine: 0 of 138 sets with 9 or fewer blocked, 2 of 16 with 10, 4 of 17 with 11.",
+ "neighbour_table": "Case counts are the 140 um ones, assumed unchanged. Format: mean (min-max), then cases with any necrosis.\nRUN 1 (default):\n 0: 420 cases, 0.0 (0.0-0.0), 0\n 1: 970, 0.0 (0.0-0.0), 0\n 2: 1696, 0.0 (0.0-0.0), 0\n 3: 2225, 0.0 (0.0-0.0), 0\n 4: 2427, 0.0 (0.0-0.0), 0\n 5: 2047, 0.0 (0.0-0.0), 0\n 6: 906, 3.0 (0.0-100.0), about 80. Tolerance: mean 1.4-6.1; maximum 100.0 if one set loses a whole territory (4 of my 8 sets above 9.5% necrosis did), otherwise 60-95; cases with necrosis 45-120.\n Rows 0-5 carry no tolerance: they are a bound. With one neighbour open and all 59 other vessels blocked the lowest tension in the blocked vessel's territory is 2.08-2.10 mmHg (2.4 for a ring-2 vessel), three times the limit, and any other set has more vessels open. Mine: 0 of 9771 cases. Row 6 is tied to the first table: its mean is 3.36 x (TF 500 mean + TF 600 mean), because necrosis is confined to those territories.\n PASS  a blocked vessel whose six neighbours are all open never causes necrosis at this spacing\n no necrosis in any case with fewer than 6 blocked neighbours\n 7 of 7 checks passed\nRUN 2 (measured):\n 0: 47 cases, 0.0 (0.0-0.0), 0\n 1: 79, 0.0 (0.0-0.0), 0\n 2: 166, 0.0 (0.0-0.0), 0\n 3: 207, 0.0 (0.0-0.0), 0\n 4: 224, 0.0 (0.0-1.6), about 9. Tolerance: mean 0.01-0.07 (prints 0.0, perhaps 0.1); maximum 0.8-3.2 and never above 3.2; cases 3-17.\n 5: 224, 9.3 (0.0-40.0), about 126. Tolerance: mean 6.5-12; maximum 38-40.0 and never above 40.0; cases 105-145.\n 6: 109, 86 (0.0-100.0), about 107. Tolerance: mean 79-91; cases 104-109; the minimum is 0.0 unless every fully surrounded vessel also has a blocked second ring.\n Rows 0-3 are a bound: three adjacent neighbours open and everything else blocked leaves 1.57-1.71 mmHg in the territory. The caps are the worst cases: two adjacent neighbours open 2.4-3.2% of the territory, one neighbour open 36.6-40.0%. Mine: 0 of 1033 cases in rows 0-3; 18 of 450 in row 4; 235 of 437 in row 5; 197 of 200 in row 6.\n no necrosis in any case with fewer than 4 blocked neighbours (about 1 chance in 30 of 'fewer than 5', if no row-4 case happens to show it)\n necrosis in the territory of an open vessel: in 0 of the 127 distinct sets\n 4 of 4 checks passed",
+ "baseline": "RUN 1 (default): 'PASS  with no vessel blocked there is no necrosis' and 'with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)'. Lowest tension in the scored tissue 56.9 mmHg.\nRUN 2 (measured): 'with no vessel blocked, 0.0% of the scored tissue is necrotic already (below 0.7 mmHg)' and 'with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)'. Lowest tension 21.5 mmHg. This differs from 140 um, where the saved output has 9.3% hypoxic with every vessel open (expected/step3_array_140_cv0.7_measured.txt line 16).\nTolerance: none on the printed values; the margins are 56.9 and 21.5 mmHg against the 7.0 limit, and the 1 um grid moved tensions by 0.01 mmHg or less. Reason: the farthest tissue point is 45 um from a vessel (78/sqrt(3)); a vessel alone holds 7 mmHg out to 82 um (default) and 39 um (measured), and at a territory corner three vessels supply together.",
+ "falsifiers": "HARD: these would show the solver or my reading of the script is wrong, not bad luck.\n(1) Any necrosis or hypoxia with every vessel open, in either run.\n(2) RUN 1: a non-zero entry in any neighbour row 0-5, or a summary line other than 'fewer than 6'. RUN 2: a non-zero entry in rows 0-3, a maximum above 3.2 in row 4 or above 40.0 in row 5.\n(3) RUN 1: any draw with necrosis at TF 100-350. RUN 2: any at TF 100-250.\n(4) Necrosis in the territory of an open vessel (a FAIL in RUN 1, a count above 0 in RUN 2), or any FAIL line.\n(5) 'vessels blocked', 'sets' or 'cases' columns, or the 1233 / 127 distinct sets, different from the 140 um outputs. Then the assumption I was told to make is wrong and every sample-specific number falls with it.\nSOFT: outside the band means my sampling or pairing argument is wrong.\n(6) RUN 1, TF 600: mean outside 0.4-1.8, or fewer than 13 or more than 34 draws with necrosis. A mean of 3% or more would mean heavily blocked draws are far commoner or far worse than in my 160. TF 500: a printed mean above 0.0, or more than 5 draws. TF 400: more than 1 draw.\n(7) RUN 1 share table: anything but 0.0 (0.0-0.0) up to the '50 to 60' row, or a non-zero '9 or 10 of 19' line.\n(8) RUN 2: '16 of 16' at TF 600; more draws with necrosis in any row than the 140 um default table of the same draws has (3, 6, 11, 14 at TF 300-500); maximum outside 76-82.5 at TF 600 or outside 23-32 at TF 400; necrotic + hypoxic outside 16.5-21, 24.5-29.5, 46.5-51.5, 65.5-70.5 at TF 350, 400, 500, 600.\n(9) RUN 2 share table: a non-zero row up to '40 to 50'.\n(10) RUN 1 row 6 mean far from 3.36 x (TF 500 mean + TF 600 mean): necrosis would then sit in territories I say it cannot reach.\nIf (8) fails while (1)-(5) hold, the pairing between the two spacings is what broke, not the solver.",
+ "confidence": "HIGH, because the argument is a bound and not a sample: both baselines; every row predicted as an exact zero (RUN 1 TF 100-350 and neighbour rows 0-5; RUN 2 TF 100-250 and neighbour rows 0-3); the caps 3.2 and 40.0; the two summary lines; no necrosis in an open vessel's territory.\nMODERATE, about 9 in 10 that the printed value falls in the band: RUN 1 TF 600 mean and count. 8 of my 160 draws carry 72% of that mean, so the author's 160 can differ from mine by a factor of two either way; the band is that sampling spread (0.29 from the actual draws, 0.21 from mine), not solver error. RUN 2 rows TF 350-600 lean on 28 paired sets with no pairs between 43% and 59% and scatter near the onset (0.7% and 10.6% for two sets at 16-17%); the TF 350 row also assumes that the draw with 16 of 19 blocked there is the one with 22.0% or 17.4% at 140 um.\nLOW: single extremes (RUN 1 maximum at TF 600; the row-6 means; which exact blocked count first shows necrosis).\nNOT TESTABLE from here: whether HemoOS's SOR converges on every set at 78 um. Predicted PASS because the same solver passed on the same sets at 140 um on a grid 3.2 times larger (src/oxygen.jl lines 116-117, 135, 190: tol as passed, maxiter 200,000, omega 1.97 at both sizes). My solver uses Newton and says nothing about SOR.\nNot verified by anything I ran: that hex_vessels orders the 61 vessels the same way at 78 and 140 um; the carry-over of the 'sets' and 'cases' columns depends on it."
+}

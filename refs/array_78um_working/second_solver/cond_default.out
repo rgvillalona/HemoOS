@@ -1,0 +1,3 @@
+  at 140 um: 12 solves, 32.4 s
+cond default: 24 solves, 17.0 s in the solver, 53.3 s in all
+cond default exit 0
