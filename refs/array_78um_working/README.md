@@ -1,7 +1,8 @@
 # Working material behind refs/array_78um_prediction.md
 
 Kept so that the prediction can be traced. None of this is part of HemoOS, and none of it has been
-reviewed. It sits on a side branch and is not meant to be merged.
+reviewed. It was first kept on a side branch, `array-78um-working`, and came into `main` with pull
+request 2 on 28 December 2026. No test runs it and nothing in HemoOS reads it.
 
 - `reports/` holds the three readings the prediction was assembled from, as they were returned:
   `derive_mechanics.json` (what the script does at 78 um), `derive_from_saved_runs.json` (distances
