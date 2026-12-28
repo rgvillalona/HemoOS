@@ -1,0 +1,107 @@
+{
+ "dims": [
+  110,
+  104,
+  46
+ ],
+ "lumen_pct": 1.538651565825479,
+ "tissue_cells": 518143,
+ "cases": {
+  "open": {
+   "vessels": 0,
+   "length_pct": 0.0,
+   "necrotic": 5.044939331420091,
+   "hypoxic": 34.8365219640138,
+   "necrotic_inner": 0.7638299739636661,
+   "hypoxic_inner": 28.423777901295967,
+   "sweeps": 122,
+   "converged": true,
+   "balance": 0.9999996521057665,
+   "seconds": 1.9
+  },
+  "w:abstract:350:both": {
+   "vessels": 11,
+   "length_pct": 23.499820365699676,
+   "necrotic": 21.415516565890112,
+   "hypoxic": 39.111210611742315,
+   "necrotic_inner": 12.706316005031741,
+   "hypoxic_inner": 36.57081005178012,
+   "sweeps": 114,
+   "converged": true,
+   "balance": 0.9999998150727913,
+   "seconds": 1.8
+  },
+  "w:abstract:350:alone": {
+   "vessels": 9,
+   "length_pct": 16.66913149029079,
+   "necrotic": 15.308129223013724,
+   "hypoxic": 42.148982037777216,
+   "necrotic_inner": 7.860925021209373,
+   "hypoxic_inner": 37.52479302577304,
+   "sweeps": 111,
+   "converged": true,
+   "balance": 0.9999994533794466,
+   "seconds": 2.3
+  },
+  "w:abstract:600:both": {
+   "vessels": 17,
+   "length_pct": 33.98954543460163,
+   "necrotic": 24.452130010441135,
+   "hypoxic": 40.66734472915778,
+   "necrotic_inner": 14.491413860690987,
+   "hypoxic_inner": 40.4739197846883,
+   "sweeps": 115,
+   "converged": true,
+   "balance": 0.9999995214886264,
+   "seconds": 2.9
+  },
+  "w:width:600:both": {
+   "vessels": 52,
+   "length_pct": 74.08870126709783,
+   "necrotic": 60.029953121049594,
+   "hypoxic": 27.00374221016206,
+   "necrotic_inner": 52.82274814966504,
+   "hypoxic_inner": 30.582453266243455,
+   "sweeps": 117,
+   "converged": true,
+   "balance": 1.0000010067985217,
+   "seconds": 2.9
+  },
+  "f:abstract:350:both": {
+   "vessels": 6,
+   "length_pct": 10.093513194102703,
+   "necrotic": 8.23845926703632,
+   "hypoxic": 40.188133391747066,
+   "necrotic_inner": 2.373987069595998,
+   "hypoxic_inner": 34.734809700728434,
+   "sweeps": 107,
+   "converged": true,
+   "balance": 0.999999471252475,
+   "seconds": 1.7
+  },
+  "f:width:600:both": {
+   "vessels": 28,
+   "length_pct": 46.44669598260103,
+   "necrotic": 31.705147034698914,
+   "hypoxic": 40.087967993391786,
+   "necrotic_inner": 22.554486148085306,
+   "hypoxic_inner": 42.96989731737998,
+   "sweeps": 116,
+   "converged": true,
+   "balance": 1.0000000202769812,
+   "seconds": 1.8
+  },
+  "w:width:200:both": {
+   "vessels": 8,
+   "length_pct": 16.235411435471832,
+   "necrotic": 7.515299830355713,
+   "hypoxic": 40.19488828373634,
+   "necrotic_inner": 1.9770061141503086,
+   "hypoxic_inner": 36.44881958868444,
+   "sweeps": 106,
+   "converged": true,
+   "balance": 0.9999999923098923,
+   "seconds": 1.6
+  }
+ }
+}

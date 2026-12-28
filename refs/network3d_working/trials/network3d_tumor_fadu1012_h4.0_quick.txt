@@ -1,0 +1,79 @@
+HemoOS: the clotting rule applied to every vessel of a mapped three-dimensional tumor network
+network file: Tumor_FaDu1012/network.dat, "Tumor Duke network  with 295 segments (582 subsegments with min. segment length  50.000000)"
+oxygen: default values, 60.0 mmHg at the wall of a vessel that carries blood, 7.0 mmHg/s consumed; cubic cells of 4.0 um
+
+Part 1. The network
+  box 990.0 by 810.0 by 150.0 um (0.12 mm^3); 582 segments, 533 nodes, 74 of them where the network crosses the box; depth of the nodes 8.1 to 141.5 um
+  295 vessels (runs of segments between branch points): length 57.1 um at the median (5.5 to 431.3), 75.6% of them shorter than 100 um and 0.7% longer than 350 um
+  vessel length 22.31 mm, 185.5 mm per mm^3: as dense as straight parallel vessels 78.9 um apart on a triangular lattice; blood is 5.3% of the box
+  diameter of the segments: 11.05 um at the median (4.5 to 59.3); 22.7% of the length is thinner than 8 um and 5.0% wider than 40 um
+  flow column of the file: "SegName Type StartNode EndNode Diam Flow[nl/min] Hd"; into the box 230.37 and out of it 230.37 as written
+  at the flows as written in the file: 230.37 nl/min into the box (1.92 ml per ml of box a minute); wall shear rate of the vessels 157.4 1/s at the median (42.0 at the tenth, 791.0 at the ninetieth percentile; 1.5 to 13303.7)
+PASS  the file is read whole: as many segments, nodes and boundary nodes as its own counts say, every segment of a type that carries flow
+PASS  every node lies in the box and every boundary node ends one segment
+PASS  flow is conserved at every branch point of the file (largest imbalance 0.001% of the flow through the node; within 0.5%) and along every vessel (within 0.5%)
+PASS  with no clot every vessel lies on a path between two boundary nodes, as its flow in the file says
+
+Part 2. The rule
+  a vessel 20 um wide: coagulation starts below 19.4 1/s with 100 um of TF, 37.0 with 200, 71.7 with 400, 140.1 with 800 (the abstract's rule; straight lines between)
+  another width: that threshold times 2.4 (8 um), 1.804 (10), 1.258 (14), 1.0 (20), 0.905 (28), 0.851 (40), straight lines between and the end values beyond (step 7)
+  a clotted vessel carries no blood, and neither does a vessel the clots leave on no path between two boundary nodes; the other flows are not worked out again
+
+Part 3. The oxygen grid
+  248 x 203 x 38 cubic cells of 4.0 um (1.91 million); the lumens take 5.06% of them (the vessels as cylinders: 5.32% of the box)
+  one straight vessel 4.5 um wide, alone: tissue stays above 0.7 mmHg out to 115.6 um from its centre line in one dimension; on this grid 111.8 um with the centre line through the middle of a cell and 111.8 um with it along an edge between cells
+  one straight vessel 11.05 um wide, alone: tissue stays above 0.7 mmHg out to 130.9 um from its centre line in one dimension; on this grid 129.4 um with the centre line through the middle of a cell and 125.6 um with it along an edge between cells
+  one straight vessel 20.0 um wide, alone: tissue stays above 0.7 mmHg out to 144.6 um from its centre line in one dimension; on this grid 145.4 um with the centre line through the middle of a cell and 141.8 um with it along an edge between cells
+PASS  one vessel alone on this grid keeps tissue above the necrosis level out to within 5% of the one-dimensional distance (the thinnest and the median vessel of the file, and 20 um)
+
+Part 4. Every vessel open
+  tissue necrotic (below 0.7 mmHg) 0.0%, hypoxic (0.7 to 7.0 mmHg) 0.0%; leaving out 50 um along the four sides of the box: 0.0% and 0.0%
+
+Part 5. The rule on every vessel (% of the 295 vessels; % of the vessel length; % of the tissue)
+  the abstract's rule (a channel 20 um tall for every vessel), at the flows as written in the file (230.37 nl/min):
+    TF length   20-um       vessels clotted          more left without blood   length without   tissue necrotic, %           tissue      necrotic with the
+    (um)        threshold   number        % length   number    % length        supply, %        whole box   away from sides  hypoxic %   clots alone, %
+    100         19.4        13 (4.4%)     4.9        0         0.0             4.9              0.0         0.0              0.0         0.0
+    350         63.0        43 (14.6%)    16.1       20        8.8             24.9             0.0         0.0              0.0         0.0
+    600         105.9       87 (29.5%)    30.6       45        17.5            48.1             0.0         0.0              0.2         0.0
+  the rule for the vessel's own width (step 7), at the flows as written in the file (230.37 nl/min):
+    TF length   20-um       vessels clotted          more left without blood   length without   tissue necrotic, %           tissue      necrotic with the
+    (um)        threshold   number        % length   number    % length        supply, %        whole box   away from sides  hypoxic %   clots alone, %
+    100         19.4        26 (8.8%)     8.5        8         3.6             12.2             0.0         0.0              0.0         0.0
+    350         63.0        87 (29.5%)    29.2       35        10.8            40.0             0.0         0.0              0.0         0.0
+    600         105.9       151 (51.2%)   53.5       62        19.2            72.7             12.6        8.0              12.6        0.0
+
+Part 6. Other readings of the rule (vessels clotted, % of the 295; no oxygen is solved for these)
+  at the flows as written in the file:
+    TF length   20-um rule   own width   20-um rule, TF no longer   own width, TF no longer   20-um rule on the vessel's
+    (um)                                 than the vessel            than the vessel           slowest segment
+    100         4.4          8.8         3.1                        6.1                       4.4
+    350         14.6         29.5        4.1                        6.8                       14.6
+    600         29.5         51.2        4.1                        6.8                       29.5
+
+Part 7. Necrosis against the vessels without supply: the 12 distinct sets solved, by length of vessel without supply
+    vessels   % of length   tissue necrotic %   tissue hypoxic %   necrotic away from the sides, %
+    0         0.0           0.0                 0.0                0.0
+    13        4.9           0.0                 0.0                0.0
+    26        8.5           0.0                 0.0                0.0
+    34        12.2          0.0                 0.0                0.0
+    43        16.1          0.0                 0.0                0.0
+    63        24.9          0.0                 0.0                0.0
+    87        29.2          0.0                 0.0                0.0
+    87        30.6          0.0                 0.0                0.0
+    122       40.0          0.0                 0.0                0.0
+    132       48.1          0.0                 0.2                0.0
+    151       53.5          0.0                 0.0                0.0
+    213       72.7          12.6                12.6               8.0
+
+Checks
+PASS  every oxygen solution converged (largest change in a sweep below 1e-5 mmHg)
+PASS  in every solution the oxygen entering through the vessel walls equals the oxygen the tissue uses, within 1% (worst: 0.0%)
+PASS  necrosis never falls when more vessels are without supply (every pair of sets of which one holds the other)
+PASS  leaving a clotted vessel's dry neighbours without supply never lowers the necrosis
+
+drawn (written): 350 um of TF, the abstract's rule, the flows as written in the file: 43 vessels clotted, 20 more left without blood, 0.0% of the tissue necrotic
+wrote results/network3d_tumor_fadu1012_h4.0_quick .txt, .csv, _sets.csv, _vessels.csv
+wrote figures/network3d_tumor_fadu1012_h4.0_quick _lost.svg, _above_open.svg, _view_open.svg, _tf_written.svg, _above_written.svg, _view_written.svg
+
+9 of 9 checks passed

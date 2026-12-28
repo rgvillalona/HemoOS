@@ -1,0 +1,83 @@
+{
+ "dims": [
+  165,
+  135,
+  25
+ ],
+ "lumen_pct": 5.207631874298541,
+ "tissue_cells": 527875,
+ "cases": {
+  "open": {
+   "vessels": 0,
+   "length_pct": 0.0,
+   "necrotic": 0.0,
+   "hypoxic": 9.736585365853658,
+   "necrotic_inner": 0.0,
+   "hypoxic_inner": 7.823845830467018,
+   "sweeps": 103,
+   "converged": true,
+   "balance": 0.9999999688536871,
+   "seconds": 1.6
+  },
+  "w:abstract:350:both": {
+   "vessels": 63,
+   "length_pct": 24.908413938699155,
+   "necrotic": 0.5544873312810799,
+   "hypoxic": 20.229031494198438,
+   "necrotic_inner": 0.024602537644271193,
+   "hypoxic_inner": 17.007519299854774,
+   "sweeps": 98,
+   "converged": true,
+   "balance": 1.0000002756385282,
+   "seconds": 1.5
+  },
+  "w:abstract:350:alone": {
+   "vessels": 43,
+   "length_pct": 16.09074547291819,
+   "necrotic": 0.11612597679374852,
+   "hypoxic": 14.504949088325835,
+   "necrotic_inner": 0.0,
+   "hypoxic_inner": 11.350129939616297,
+   "sweeps": 94,
+   "converged": true,
+   "balance": 1.0000000246245897,
+   "seconds": 1.5
+  },
+  "w:width:600:both": {
+   "vessels": 213,
+   "length_pct": 72.69252583880646,
+   "necrotic": 33.93360170494909,
+   "hypoxic": 31.5218565001184,
+   "necrotic_inner": 29.750917220820913,
+   "hypoxic_inner": 31.84022204387373,
+   "sweeps": 105,
+   "converged": true,
+   "balance": 1.0000000344806743,
+   "seconds": 1.7
+  },
+  "f:abstract:100:both": {
+   "vessels": 156,
+   "length_pct": 56.766946841817614,
+   "necrotic": 11.569973952166706,
+   "hypoxic": 43.54667298129292,
+   "necrotic_inner": 9.690533516777498,
+   "hypoxic_inner": 42.90228731942215,
+   "sweeps": 108,
+   "converged": true,
+   "balance": 0.9999997294884553,
+   "seconds": 1.7
+  },
+  "f:abstract:350:alone": {
+   "vessels": 232,
+   "length_pct": 83.35693721067078,
+   "necrotic": 56.801704949088325,
+   "hypoxic": 30.164717025811036,
+   "necrotic_inner": 54.82257509745471,
+   "hypoxic_inner": 30.7137602231904,
+   "sweeps": 108,
+   "converged": true,
+   "balance": 1.0000011651923164,
+   "seconds": 1.6
+  }
+ }
+}

@@ -1,0 +1,21 @@
+rat network, rat oxygen values, cells of 5 um:
+rule rows: 32 compared, 0 with a different count; largest difference in a percentage or threshold 1.42e-14
+  open                       0 vessels: necrotic   5.0449 (Julia   5.0449)  hypoxic  34.8365 (Julia  34.8365)  sweeps 122 (Julia 122)  1.9 s  balance 1.000000
+  w:abstract:350:both       11 vessels: necrotic  21.4155 (Julia  21.4155)  hypoxic  39.1112 (Julia  39.1112)  sweeps 114 (Julia 114)  1.8 s  balance 1.000000
+  w:abstract:350:alone       9 vessels: necrotic  15.3081 (Julia  15.3081)  hypoxic  42.1490 (Julia  42.1490)  sweeps 111 (Julia 111)  2.3 s  balance 0.999999
+  w:abstract:600:both       17 vessels: necrotic  24.4521 (Julia  24.4521)  hypoxic  40.6673 (Julia  40.6673)  sweeps 115 (Julia 115)  2.9 s  balance 1.000000
+  w:width:600:both          52 vessels: necrotic  60.0300 (Julia  60.0300)  hypoxic  27.0037 (Julia  27.0037)  sweeps 117 (Julia 117)  2.9 s  balance 1.000001
+  f:abstract:350:both        6 vessels: necrotic   8.2385 (Julia   8.2385)  hypoxic  40.1881 (Julia  40.1881)  sweeps 107 (Julia 107)  1.7 s  balance 0.999999
+  f:width:600:both          28 vessels: necrotic  31.7051 (Julia  31.7051)  hypoxic  40.0880 (Julia  40.0880)  sweeps 116 (Julia 116)  1.8 s  balance 1.000000
+  w:width:200:both           8 vessels: necrotic   7.5153 (Julia   7.5153)  hypoxic  40.1949 (Julia  40.1949)  sweeps 106 (Julia 106)  1.6 s  balance 1.000000
+oxygen: 8 cases; largest difference in necrotic 0.00e+00, hypoxic 0.00e+00, necrotic away from the sides 0.00e+00 points; sweeps differ by at most 0
+
+FaDu network, rat oxygen values, cells of 6 um:
+rule rows: 32 compared, 0 with a different count; largest difference in a percentage or threshold 4.26e-14
+  open                       0 vessels: necrotic   0.0000 (Julia   0.0000)  hypoxic   9.7366 (Julia   9.7366)  sweeps 103 (Julia 103)  1.6 s  balance 1.000000
+  w:abstract:350:both       63 vessels: necrotic   0.5545 (Julia   0.5545)  hypoxic  20.2290 (Julia  20.2290)  sweeps 98 (Julia 98)  1.5 s  balance 1.000000
+  w:abstract:350:alone      43 vessels: necrotic   0.1161 (Julia   0.1161)  hypoxic  14.5049 (Julia  14.5049)  sweeps 94 (Julia 94)  1.5 s  balance 1.000000
+  w:width:600:both         213 vessels: necrotic  33.9336 (Julia  33.9336)  hypoxic  31.5219 (Julia  31.5219)  sweeps 105 (Julia 105)  1.7 s  balance 1.000000
+  f:abstract:100:both      156 vessels: necrotic  11.5700 (Julia  11.5700)  hypoxic  43.5467 (Julia  43.5467)  sweeps 108 (Julia 108)  1.7 s  balance 1.000000
+  f:abstract:350:alone     232 vessels: necrotic  56.8017 (Julia  56.8017)  hypoxic  30.1647 (Julia  30.1647)  sweeps 108 (Julia 108)  1.6 s  balance 1.000001
+oxygen: 6 cases; largest difference in necrotic 0.00e+00, hypoxic 0.00e+00, necrotic away from the sides 0.00e+00 points; sweeps differ by at most 0

@@ -1,0 +1,30 @@
+HemoOS: the clotting rule applied to every vessel of a mapped three-dimensional tumor network
+(running on 4 threads)
+network file: Tumor_FaDu1012/network.dat, "Tumor Duke network  with 295 segments (582 subsegments with min. segment length  50.000000)"
+oxygen: default values, 60.0 mmHg at the wall of a vessel that carries blood, 7.0 mmHg/s consumed; cubic cells of 2.0 um
+
+Part 1. The network
+  box 990.0 by 810.0 by 150.0 um (0.12 mm^3); 582 segments, 533 nodes, 74 of them where the network crosses the box; depth of the nodes 8.1 to 141.5 um
+  295 vessels (runs of segments between branch points): length 57.1 um at the median (5.5 to 431.3), 75.6% of them shorter than 100 um and 0.7% longer than 350 um
+  vessel length 22.31 mm, 185.5 mm per mm^3: as dense as straight parallel vessels 78.9 um apart on a triangular lattice; blood is 5.3% of the box
+  diameter of the segments: 11.05 um at the median (4.5 to 59.3); 22.7% of the length is thinner than 8 um and 5.0% wider than 40 um
+  flow column of the file: "SegName Type StartNode EndNode Diam Flow[nl/min] Hd"; into the box 230.37 and out of it 230.37 as written
+  at the flows as written in the file: 230.37 nl/min into the box (1.92 ml per ml of box a minute); wall shear rate of the vessels 157.4 1/s at the median (42.0 at the tenth, 791.0 at the ninetieth percentile; 1.5 to 13303.7)
+  at the flows times 0.1736337, the factor in the SoluteParams.dat beside the file: 40.0 nl/min into the box (0.33 ml per ml of box a minute); wall shear rate of the vessels 27.3 1/s at the median (7.3 at the tenth, 137.3 at the ninetieth percentile; 0.3 to 2310.0)
+PASS  the file is read whole: as many segments, nodes and boundary nodes as its own counts say, every segment of a type that carries flow
+PASS  every node lies in the box and every boundary node ends one segment
+PASS  flow is conserved at every branch point of the file (largest imbalance 0.001% of the flow through the node; within 0.5%) and along every vessel (within 0.5%)
+PASS  with no clot every vessel lies on a path between two boundary nodes, as its flow in the file says
+
+Part 2. The rule
+  a vessel 20 um wide: coagulation starts below 19.4 1/s with 100 um of TF, 37.0 with 200, 71.7 with 400, 140.1 with 800 (the abstract's rule; straight lines between)
+  another width: that threshold times 2.4 (8 um), 1.804 (10), 1.258 (14), 1.0 (20), 0.905 (28), 0.851 (40), straight lines between and the end values beyond (step 7)
+  a clotted vessel carries no blood, and neither does a vessel the clots leave on no path between two boundary nodes; the other flows are not worked out again
+
+Part 3. The oxygen grid
+  495 x 405 x 75 cubic cells of 2.0 um (15.04 million); the lumens take 5.14% of them (the vessels as cylinders: 5.32% of the box)
+  one straight vessel 4.5 um wide, alone: tissue stays above 0.7 mmHg out to 115.6 um from its centre line in one dimension; on this grid 117.3 um with the centre line through the middle of a cell and 114.7 um with it along an edge between cells
+  one straight vessel 11.05 um wide, alone: tissue stays above 0.7 mmHg out to 130.9 um from its centre line in one dimension; on this grid 129.4 um with the centre line through the middle of a cell and 131.1 um with it along an edge between cells
+  one straight vessel 20.0 um wide, alone: tissue stays above 0.7 mmHg out to 144.6 um from its centre line in one dimension; on this grid 143.9 um with the centre line through the middle of a cell and 144.9 um with it along an edge between cells
+PASS  one vessel alone on this grid keeps tissue above the necrosis level out to within 5% of the one-dimensional distance (the thinnest and the median vessel of the file, and 20 um)
+

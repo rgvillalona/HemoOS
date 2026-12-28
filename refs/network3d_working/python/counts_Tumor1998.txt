@@ -1,0 +1,2 @@
+smallest flow of a vessel counted as carrying, and largest of one counted as not, (pressures 0 to 1, conductances 0.5 to 2): (8.451610919026229e-05, 4.1536243856916854e-16)
+vessels 61 | smallest relative gap between a vessel's shear rate and a threshold: 5.35e-04 | every vessel carries flow when all are open: True
