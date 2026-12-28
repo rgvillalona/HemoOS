@@ -6,6 +6,8 @@
 #   julia --project=. -t 4 scripts/rule_in_network3d.jl ../GreensV4/Tumor1998/network.dat default 4         (cells of 4 um)
 #   julia --project=. -t 4 scripts/rule_in_network3d.jl ../GreensV4/Tumor1998/network.dat default 8 quick   (a short trial:
 #                                                             three TF lengths, the flows as written only)
+#   julia --project=. -t 4 scripts/rule_in_network3d.jl ../GreensV4/Tumor1998/network.dat median=77         (one flow level:
+#                                                             the flows scaled so that the median vessel has 77 1/s)
 #
 # The network file is NOT part of this repository. It is a `network.dat` in the format of T. W. Secomb's
 # Green's function programs (github.com/secomb/GreensV4, free for non-commercial use with acknowledgement):
@@ -32,6 +34,12 @@
 #
 # The flows in the file are taken at two levels: as written, and times the factor in the SoluteParams.dat that
 # lies beside the network file (the setting its authors ship with it). Every table is given at both.
+#
+# With "median=<1/s>" the flows are taken at one level instead: every flow of the file times the one number that
+# puts the median wall shear rate of the vessels at the value given. 77 1/s is the shear rate of the abstract's
+# array (the mean of its vessels; refs/network3d_median_prediction.md says what that choice does and does not
+# mean). The flow level enters through the rule only: the oxygen at the wall of a vessel that carries blood is
+# the same at every level. The files of such a run carry "_median<value>" in their names.
 #
 # Writes results/network3d_<name>[...].txt, .csv, _sets.csv and _vessels.csv, and figures: necrosis against the TF
 # length and against the vessel length lost, the network seen from above on its oxygen map, and the network in its
@@ -63,13 +71,23 @@ end
 isempty(ARGS) && error("give the path to a network.dat file (see the top of this script)")
 const NETFILE = ARGS[1]
 isfile(NETFILE) || error("there is no file ", NETFILE)
-const OXYGEN = length(ARGS) >= 2 ? ARGS[2] : "default"
-OXYGEN in ("default", "measured") || error("the second argument must be \"default\" or \"measured\", not \"", OXYGEN, "\"")
-const H_UM = length(ARGS) >= 3 ? parse(Float64, ARGS[3]) : 2.0
-H_UM > 0 || error("the third argument (the size of the cells, um) must be positive")
-const QUICK = "quick" in ARGS
+# after the file: "quick" and "median=<1/s>" wherever they stand, and of the rest the oxygen values and then the cell size
+const QUICK = "quick" in ARGS[2:end]
+const MEDIAN_ARGS = filter(a -> startswith(a, "median="), ARGS[2:end])
+const PLAIN = filter(a -> a != "quick" && !startswith(a, "median="), ARGS[2:end])
+length(MEDIAN_ARGS) <= 1 || error("give one median wall shear rate, not ", length(MEDIAN_ARGS), ": ", join(MEDIAN_ARGS, " "))
+length(PLAIN) <= 2 || error("these arguments are not understood: ", join(PLAIN[3:end], " "), " (a median wall shear rate is written in one piece, as median=77)")
+const OXYGEN = length(PLAIN) >= 1 ? PLAIN[1] : "default"
+OXYGEN in ("default", "measured") || error("the oxygen values must be \"default\" or \"measured\", not \"", OXYGEN, "\" (a median wall shear rate is written in one piece, as median=77)")
+const H_UM = length(PLAIN) >= 2 ? something(tryparse(Float64, PLAIN[2]), NaN) : 2.0
+H_UM > 0 && isfinite(H_UM) || error("the size of the cells (um) must be a positive number, not \"", PLAIN[2], "\"")
+# the median wall shear rate asked for, 1/s; nothing when the flows are taken as the file and its factor give them
+const MEDIAN_SHEAR = isempty(MEDIAN_ARGS) ? nothing : something(tryparse(Float64, MEDIAN_ARGS[1][8:end]), NaN)
+MEDIAN_SHEAR === nothing || (MEDIAN_SHEAR > 0 && isfinite(MEDIAN_SHEAR)) || error("the median wall shear rate must be a positive number of 1/s, as in median=77, not \"", MEDIAN_ARGS[1], "\"")
+num(x) = isinteger(x) ? string(Int(x)) : string(x)        # 77.0 is written 77
 const NAME = replace(lowercase(basename(dirname(abspath(NETFILE)))), r"[^a-z0-9]+" => "_")
-const TAG = string("network3d_", NAME, OXYGEN == "default" ? "" : "_measured", H_UM == 2.0 ? "" : string("_h", H_UM), QUICK ? "_quick" : "")
+const TAG = string("network3d_", NAME, OXYGEN == "default" ? "" : "_measured", MEDIAN_SHEAR === nothing ? "" : string("_median", num(MEDIAN_SHEAR)),
+                   H_UM == 2.0 ? "" : string("_h", H_UM), QUICK ? "_quick" : "")
 # "measured": oxygen values measured in a rat carcinoma (Dewhirst 1992, 1994), as in scripts/rule_in_array.jl
 const TISSUE = OXYGEN == "measured" ? OxygenTissue(P_blood = 26.0, M0 = 10.7 * 1.06e-3) : OxygenTissue()
 const TF_LENGTHS = QUICK ? (100, 350, 600) : (100, 200, 250, 300, 350, 400, 500, 600)      # um of wall exposing TF
@@ -307,11 +325,24 @@ const IMBALANCE = let net = zeros(NN), thru = zeros(NN)
     maximum(n -> ISB[n] || thru[n] == 0 ? 0.0 : abs(net[n]) / (thru[n] / 2), 1:NN)
 end
 const FACTOR = flow_factor(NETFILE)
-const LEVELS = let l = Any[(fac = 1.0, key = "written", label = "the flows as written in the file")]
-    (FACTOR === nothing || FACTOR == 1.0 || QUICK) ||
-        push!(l, (fac = FACTOR, key = "factor", label = string("the flows times ", FACTOR, ", the factor in the SoluteParams.dat beside the file")))
-    l
+const WRITTEN = (fac = 1.0, key = "written", label = "the flows as written in the file")
+# The flow levels of the tables. With "median=...": one level, the flows times the number that puts the median wall shear
+# rate of the vessels at the value asked for. Without it: the flows as written and, unless the run is a quick one, times the
+# factor of the file.
+const LEVELS = if MEDIAN_SHEAR === nothing
+    let l = Any[WRITTEN]
+        (FACTOR === nothing || FACTOR == 1.0 || QUICK) ||
+            push!(l, (fac = FACTOR, key = "factor", label = string("the flows times ", FACTOR, ", the factor in the SoluteParams.dat beside the file")))
+        l
+    end
+else
+    let fac = MEDIAN_SHEAR / quantile_of(VSHEAR, 0.5)
+        Any[(fac = fac, key = string("median", num(MEDIAN_SHEAR)),
+             label = string("the flows times ", round(fac, sigdigits = 4), ", which puts the median wall shear rate of the vessels at ", num(MEDIAN_SHEAR), " 1/s"))]
+    end
 end
+# how a flow level is named in the title of a figure
+in_title(lv; long = true) = MEDIAN_SHEAR === nothing ? string(r1(lv.fac * INFLOW), " nl/min", long ? " into the box" : "") : string("median shear rate ", num(MEDIAN_SHEAR), " 1/s")
 const VOLUME = BOX[1] * BOX[2] * BOX[3]
 const DENSITY = TOTLEN / VOLUME                                                           # m of vessel per m^3
 
@@ -325,7 +356,7 @@ say("  vessel length ", r2(TOTLEN * 1e3), " mm, ", r1(DENSITY * 1e-6), " mm per 
 say("  diameter of the segments: ", r2(quantile_of(SD, 0.5) / um), " um at the median (", r1(minimum(SD) / um), " to ", r1(maximum(SD) / um), "); ",
     r1(pct(sum(SL[SD .< 8um]), TOTLEN)), "% of the length is thinner than 8 um and ", r1(pct(sum(SL[SD .> 40um]), TOTLEN)), "% wider than 40 um")
 say("  flow column of the file: \"", NET.flow_header, "\"; into the box ", r2(INFLOW), " and out of it ", r2(OUTFLOW), " as written")
-for lv in LEVELS
+for lv in (MEDIAN_SHEAR === nothing ? LEVELS : vcat(Any[WRITTEN], LEVELS))      # with a median asked for, the flows as written are shown beside it
     g = lv.fac .* VSHEAR
     say("  at ", lv.label, ": ", r2(lv.fac * INFLOW), " nl/min into the box (", r2(lv.fac * INFLOW / (VOLUME * 1e9) * 1e-3), " ml per ml of box a minute); wall shear rate of the vessels ",
         r1(quantile_of(g, 0.5)), " 1/s at the median (", r1(quantile_of(g, 0.1)), " at the tenth, ", r1(quantile_of(g, 0.9)), " at the ninetieth percentile; ", r1(minimum(g)), " to ", r1(maximum(g)), ")")
@@ -520,7 +551,7 @@ for lv in LEVELS
     end
     early = maximum(r.both.necrotic for r in ROWS if r.fac == lv.fac && r.L <= 300)        # the key goes where the curves are not
     svg_lines(joinpath(FIG, string(TAG, "_tf_", lv.key, ".svg")), series; xlabel = "length of vessel wall exposing tissue factor (µm)", ylabel = "tissue necrotic (%)",
-              title = string("Necrosis after clotting, ", r1(lv.fac * INFLOW), " nl/min into the box"), width = 560, height = 400, xlim = (0.0, 650.0), ylim = (0.0, 105.0),
+              title = string("Necrosis after clotting, ", in_title(lv)), width = 560, height = 400, xlim = (0.0, 650.0), ylim = (0.0, 105.0),
               legend = early > 55 ? :bottomright : :topleft)
 end
 svg_lines(joinpath(FIG, TAG * "_lost.svg"),
@@ -579,9 +610,8 @@ draw_above("open", "Every vessel open", KEPT["open"])
 draw_view("open", "Mapped tumor network, every vessel open", v -> "open", string(r1(OPEN.necrotic), "% of the tissue necrotic"))
 say("")
 for d in DRAWN
-    flow = string(r1(d.lv.fac * INFLOW), " nl/min")
-    draw_above(d.lv.key, string("After clotting: 350 µm of TF, ", flow), d.k)
-    draw_view(d.lv.key, string("After clotting: 350 µm of tissue factor, ", flow, " into the box"), v -> state_of(d, v),
+    draw_above(d.lv.key, string("After clotting: 350 µm of TF, ", in_title(d.lv; long = false)), d.k)
+    draw_view(d.lv.key, string("After clotting: 350 µm of tissue factor, ", in_title(d.lv)), v -> state_of(d, v),
               string(r1(d.k.res.necrotic), "% of the tissue necrotic (", r1(OPEN.necrotic), "% with every vessel open)"))
     say("drawn (", d.lv.key, "): 350 um of TF, the abstract's rule, ", d.lv.label, ": ", count(d.clot), " vessels clotted, ", count(d.k.set) - count(d.clot),
         " more left without blood, ", r1(d.k.res.necrotic), "% of the tissue necrotic")

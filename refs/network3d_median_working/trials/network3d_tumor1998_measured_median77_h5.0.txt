@@ -1,0 +1,110 @@
+HemoOS: the clotting rule applied to every vessel of a mapped three-dimensional tumor network
+network file: Tumor1998/network.dat, "Tumor network (1998) R3230Ac Rat"
+oxygen: values measured in a rat carcinoma, 26.0 mmHg at the wall of a vessel that carries blood, 10.7 mmHg/s consumed (Dewhirst 1992, 1994); cubic cells of 5.0 um
+
+Part 1. The network
+  box 550.0 by 520.0 by 230.0 um (0.066 mm^3); 104 segments, 92 nodes, 17 of them where the network crosses the box; depth of the nodes 25.0 to 213.0 um
+  61 vessels (runs of segments between branch points): length 78.8 um at the median (22.4 to 703.3), 60.7% of them shorter than 100 um and 6.6% longer than 350 um
+  vessel length 7.47 mm, 113.5 mm per mm^3: as dense as straight parallel vessels 100.9 um apart on a triangular lattice; blood is 1.5% of the box
+  diameter of the segments: 8.3 um at the median (4.7 to 33.2); 42.5% of the length is thinner than 8 um and 0.0% wider than 40 um
+  flow column of the file: "name type from to diam. rel. flow hem."; into the box 30.0 and out of it 30.0 as written
+  at the flows as written in the file: 30.0 nl/min into the box (0.46 ml per ml of box a minute); wall shear rate of the vessels 215.3 1/s at the median (50.1 at the tenth, 925.1 at the ninetieth percentile; 2.7 to 2678.5)
+  at the flows times 0.3577, which puts the median wall shear rate of the vessels at 77 1/s: 10.73 nl/min into the box (0.16 ml per ml of box a minute); wall shear rate of the vessels 77.0 1/s at the median (17.9 at the tenth, 330.9 at the ninetieth percentile; 1.0 to 958.0)
+PASS  the file is read whole: as many segments, nodes and boundary nodes as its own counts say, every segment of a type that carries flow
+PASS  every node lies in the box and every boundary node ends one segment
+PASS  flow is conserved at every branch point of the file (largest imbalance 0.2% of the flow through the node; within 0.5%) and along every vessel (within 0.5%)
+PASS  with no clot every vessel lies on a path between two boundary nodes, as its flow in the file says
+
+Part 2. The rule
+  a vessel 20 um wide: coagulation starts below 19.4 1/s with 100 um of TF, 37.0 with 200, 71.7 with 400, 140.1 with 800 (the abstract's rule; straight lines between)
+  another width: that threshold times 2.4 (8 um), 1.804 (10), 1.258 (14), 1.0 (20), 0.905 (28), 0.851 (40), straight lines between and the end values beyond (step 7)
+  a clotted vessel carries no blood, and neither does a vessel the clots leave on no path between two boundary nodes; the other flows are not worked out again
+
+Part 3. The oxygen grid
+  110 x 104 x 46 cubic cells of 5.0 um (0.53 million); the lumens take 1.54% of them (the vessels as cylinders: 1.51% of the box)
+  one straight vessel 4.7 um wide, alone: tissue stays above 0.7 mmHg out to 66.9 um from its centre line in one dimension; on this grid 66.3 um with the centre line through the middle of a cell and 66.3 um with it along an edge between cells
+  one straight vessel 8.3 um wide, alone: tissue stays above 0.7 mmHg out to 73.5 um from its centre line in one dimension; on this grid 66.3 um with the centre line through the middle of a cell and 76.3 um with it along an edge between cells
+  one straight vessel 20.0 um wide, alone: tissue stays above 0.7 mmHg out to 87.9 um from its centre line in one dimension; on this grid 88.7 um with the centre line through the middle of a cell and 87.0 um with it along an edge between cells
+FAIL  one vessel alone on this grid keeps tissue above the necrosis level out to within 5% of the one-dimensional distance (the thinnest and the median vessel of the file, and 20 um)
+
+Part 4. Every vessel open
+  tissue necrotic (below 0.7 mmHg) 5.04%, hypoxic (0.7 to 7.0 mmHg) 34.84%; leaving out 50 um along the four sides of the box: 0.76% and 28.42%
+
+Part 5. The rule on every vessel (% of the 61 vessels; % of the vessel length; % of the tissue)
+  the abstract's rule (a channel 20 um tall for every vessel), at the flows times 0.3577, which puts the median wall shear rate of the vessels at 77 1/s (10.73 nl/min):
+    TF length   20-um       vessels clotted          more left without blood   length without   tissue necrotic, %           tissue      necrotic with the
+    (um)        threshold   number        % length   number    % length        supply, %        whole box   away from sides  hypoxic %   clots alone, %
+    100         19.4        7 (11.5%)     11.6       0         0.0             11.6             8.3         2.4              40.6        8.3
+    200         37.0        14 (23.0%)    22.0       3         12.0            34.0             24.5        14.5             40.7        18.0
+    250         45.7        16 (26.2%)    23.8       4         12.4            36.2             25.6        16.2             40.3        18.6
+    300         54.4        18 (29.5%)    27.0       10        24.0            51.0             31.0        18.6             48.5        18.8
+    350         63.0        22 (36.1%)    36.6       14        22.1            58.7             34.4        23.2             49.2        23.5
+    400         71.7        23 (37.7%)    38.1       17        29.7            67.8             47.9        39.4             39.7        23.6
+    500         88.8        36 (59.0%)    56.3       25        43.7            100.0            100.0       100.0            0.0         39.3
+    600         105.9       39 (63.9%)    62.9       22        37.1            100.0            100.0       100.0            0.0         43.1
+  the rule for the vessel's own width (step 7), at the flows times 0.3577, which puts the median wall shear rate of the vessels at 77 1/s (10.73 nl/min):
+    TF length   20-um       vessels clotted          more left without blood   length without   tissue necrotic, %           tissue      necrotic with the
+    (um)        threshold   number        % length   number    % length        supply, %        whole box   away from sides  hypoxic %   clots alone, %
+    100         19.4        12 (19.7%)    17.4       3         13.0            30.4             23.4        14.9             39.7        9.7
+    200         37.0        30 (49.2%)    50.0       22        24.1            74.1             60.0        52.8             27.0        36.1
+    250         45.7        33 (54.1%)    56.0       21        24.6            80.6             64.7        58.4             27.4        37.8
+    300         54.4        36 (59.0%)    60.5       18        20.1            80.6             64.7        58.4             27.4        39.7
+    350         63.0        39 (63.9%)    66.3       16        15.4            81.7             65.3        58.6             27.2        45.0
+    400         71.7        47 (77.0%)    72.7       14        27.3            100.0            100.0       100.0            0.0         52.3
+    500         88.8        49 (80.3%)    74.3       12        25.7            100.0            100.0       100.0            0.0         55.4
+    600         105.9       50 (82.0%)    76.0       11        24.0            100.0            100.0       100.0            0.0         57.8
+
+Part 6. Other readings of the rule (vessels clotted, % of the 61; no oxygen is solved for these)
+  at the flows times 0.3577, which puts the median wall shear rate of the vessels at 77 1/s:
+    TF length   20-um rule   own width   20-um rule, TF no longer   own width, TF no longer   20-um rule on the vessel's
+    (um)                                 than the vessel            than the vessel           slowest segment
+    100         11.5         19.7        8.2                        14.8                      16.4
+    200         23.0         49.2        11.5                       23.0                      29.5
+    250         26.2         54.1        11.5                       24.6                      34.4
+    300         29.5         59.0        11.5                       24.6                      37.7
+    350         36.1         63.9        13.1                       24.6                      41.0
+    400         37.7         77.0        13.1                       24.6                      42.6
+    500         59.0         80.3        13.1                       24.6                      65.6
+    600         63.9         82.0        13.1                       24.6                      68.9
+
+Part 7. Necrosis against the vessels without supply: the 27 distinct sets solved, by length of vessel without supply
+    vessels   % of length   tissue necrotic %   tissue hypoxic %   necrotic away from the sides, %
+    0         0.0           5.0                 34.8               0.8
+    7         11.6          8.3                 40.6               2.4
+    12        17.4          9.7                 41.4               3.3
+    14        22.0          18.0                41.2               8.9
+    16        23.8          18.6                41.3               9.7
+    18        27.0          18.8                45.1               9.8
+    15        30.4          23.4                39.7               14.9
+    17        34.0          24.5                40.7               14.5
+    20        36.2          25.6                40.3               16.2
+    22        36.6          23.5                45.2               14.5
+    23        38.1          23.6                46.1               14.6
+    30        50.0          36.1                37.6               25.0
+    28        51.0          31.0                48.5               18.6
+    33        56.0          37.8                40.9               26.4
+    36        56.3          39.3                40.5               27.2
+    36        58.7          34.4                49.2               23.2
+    36        60.5          39.7                42.9               28.9
+    39        62.9          43.1                41.9               30.5
+    39        66.3          45.0                40.4               33.5
+    40        67.8          47.9                39.7               39.4
+    47        72.7          52.3                36.0               40.6
+    52        74.1          60.0                27.0               52.8
+    49        74.3          55.4                33.4               43.7
+    50        76.0          57.8                32.3               47.2
+    54        80.6          64.7                27.4               58.4
+    55        81.7          65.3                27.2               58.6
+    61        100.0         100.0               0.0                100.0
+
+Checks
+PASS  every oxygen solution converged (largest change in a sweep below 1e-5 mmHg)
+PASS  in every solution the oxygen entering through the vessel walls equals the oxygen the tissue uses, within 1% (worst: 0.0%)
+PASS  necrosis never falls when more vessels are without supply (every pair of sets of which one holds the other)
+PASS  leaving a clotted vessel's dry neighbours without supply never lowers the necrosis
+
+drawn (median77): 350 um of TF, the abstract's rule, the flows times 0.3577, which puts the median wall shear rate of the vessels at 77 1/s: 22 vessels clotted, 14 more left without blood, 34.4% of the tissue necrotic
+wrote results/network3d_tumor1998_measured_median77_h5.0 .txt, .csv, _sets.csv, _vessels.csv
+wrote figures/network3d_tumor1998_measured_median77_h5.0 _lost.svg, _above_open.svg, _view_open.svg, _tf_median77.svg, _above_median77.svg, _view_median77.svg
+
+8 of 9 checks passed

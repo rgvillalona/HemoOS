@@ -705,6 +705,25 @@ julia --project=. test\regress.jl compare results\network3d_tumor_fadu1012_measu
 
 Expect `same: identical` each time.
 
+**The same two networks at the shear rate of the abstract's array (four more runs).** The shear
+rates of the array above are drawn around 77 1/s. With `median=77` every flow of a network file
+is multiplied by the one number that puts the median wall shear rate of its vessels at 77 1/s,
+and the tables are given at that one level:
+
+```powershell
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor1998\network.dat median=77
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor1998\network.dat measured median=77
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor_FaDu1012\network.dat median=77
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor_FaDu1012\network.dat measured median=77
+```
+
+What each is expected to print was written down and committed before any of them was run
+(`refs\network3d_median_prediction.md`); they had not been run when this was written. Each should
+end `9 of 9 checks passed`. The reports go into `results\` under new names that carry `_median77`,
+so the files of 28 December are not touched. Make each run once: a second run replaces the first
+output without a warning. From the runs of 28 December, expect about 10 to 55 minutes a run with
+`-t 4`.
+
 ### Cross-check against published numbers (about 5 to 15 minutes)
 
 ```powershell

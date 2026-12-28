@@ -1,0 +1,56 @@
+ok   the stand-in for RUN R3                                    expected 0            got 0     (209 items checked)
+ok   the stand-in for RUN R4                                    expected 0            got 0     (209 items checked)
+ok   the stand-in for RUN F3                                    expected 0            got 0     (209 items checked)
+ok   the stand-in for RUN F4                                    expected 0            got 0     (209 items checked)
+ok   the four stand-ins in one file                             expected 0            got 0     (836 items checked)
+ok   a figure with a star 0.1 point off                         expected 1            got 1     (209 items checked)
+       MISS  abstract's rule, 100 um of TF, necrotic: a figure with a star, expected exactly 8.2, the run printed 8.3
+ok   a necrotic figure 2.0 points off (the limit)               expected 0            got 0     (209 items checked)
+ok   a necrotic figure 2.1 points off                           expected 1            got 1     (209 items checked)
+       MISS  abstract's rule, 350 um of TF, necrotic: expected 34.6, the run printed 36.7, +2.10 points away (2.0 allowed)
+ok   a figure away from the sides 2.1 points off                expected 1            got 1     (209 items checked)
+       MISS  own-width rule, 350 um of TF, away from sides: expected 58.3, the run printed 56.2, -2.10 points away (2.0 allowed)
+ok   a hypoxic figure 2.5 points off (the limit)                expected 0            got 0     (209 items checked)
+ok   a hypoxic figure 2.6 points off                            expected 1            got 1     (209 items checked)
+       MISS  abstract's rule, 350 um of TF, hypoxic: expected 49.1, the run printed 46.5, -2.60 points away (2.5 allowed)
+ok   a clots-alone figure 2.1 points off                        expected 1            got 1     (209 items checked)
+       MISS  abstract's rule, 500 um of TF, clots alone: expected 39.7, the run printed 41.8, +2.10 points away (2.0 allowed)
+ok   one more vessel clotted in one row                         expected 1            got 1     (209 items checked)
+       MISS  part 5, the abstract's rule, 350 um, vessels clotted: expected 22 (36.1%), the run printed 23 (37.7%)
+ok   a length without supply 0.1 off                            expected 1            got 1     (209 items checked)
+       MISS  part 5, own-width rule, 200 um, length without supply, %: expected 74.1, the run printed 74.2
+ok   the inflow in the level line of part 1 changed             expected 1            got 1     (209 items checked)
+       MISS  part 1, line 7: expected [at the flows times 0.3577, which puts the median wall shear rate of the vessels at 77 1/s: 10.73 nl/min into the box (0.16 ml per ml of box a minute); wall shear rate of the vessels 77.0 1/s at the 
+ok   every vessel open: necrotic 0.01 off                       expected 1            got 1     (209 items checked)
+       MISS  part 4, every vessel open, necrotic: expected 4.96, the run printed 4.97
+ok   28 distinct sets in place of 27                            expected 1            got 1     (209 items checked)
+       MISS  part 7: expected to begin [the 27 distinct sets solved], the run printed [the 28 distinct sets solved]
+ok   a FAIL line and 8 of 9 at the end                          expected 2            got 2     (209 items checked)
+       MISS  the run should end [9 of 9 checks passed]; it ends [8 of 9 checks passed]
+       MISS  the run printed 1 FAIL lines: FAIL  necrosis never falls when more vessels are without supply (every pair of sets of which one holds the other)
+ok   the report cut off before its checks                       expected one or more  got 2     (210 items checked)
+       MISS  the report stops before its last line (N of N checks passed): the run was not finished when this was copied, or the text is cut
+       MISS  the run should end [9 of 9 checks passed]; it ends [    61        100.0         100.0               0.0                100.0]
+ok   a row of part 5 missing                                    expected one or more  got 10    (209 items checked)
+       MISS  part 5, own-width rule, 600 um: threshold expected 105.9, the run printed no row
+       MISS  part 5, own-width rule, 600 um, vessels clotted: expected 50 (82.0%), the run printed no row
+       MISS  part 5, own-width rule, 600 um, % of length clotted: expected 76.0, the run printed no row
+       MISS  part 5, own-width rule, 600 um, more left without blood: expected 11, the run printed no row
+       ... and 6 more lines
+ok   the trial on cells of 4 um as it is                        expected one or more  got 28    (209 items checked)
+       MISS  cells of 4.0 um; the note is about cells of 2.0 um
+       MISS  grid: expected 275 x 260 x 115 (8.22 million), the run printed 138 x 130 x 58 (1.04 million)
+       MISS  lumens: expected 1.5% of the cells, the run printed 1.49
+       MISS  one vessel alone, 4.7 um wide, distance with the centre line through a cell: expected 67.6, the run printed 63.6
+       ... and 24 more lines
+ok   the report of 28 December (two other flow levels)          expected one or more  got 179   (213 items checked)
+       MISS  part 5 has a table that is not at a median wall shear rate: the abstract's rule (a channel 20 um tall for every vessel), at the flows as written in the file (30.0 nl/min):
+       MISS  part 5 has a table that is not at a median wall shear rate: the rule for the vessel's own width (step 7), at the flows as written in the file (30.0 nl/min):
+       MISS  part 5 has a table that is not at a median wall shear rate: the abstract's rule (a channel 20 um tall for every vessel), at the flows times 1.333333, the factor in the SoluteParams.dat beside the file (40.0 nl/min):
+       MISS  part 5 has a table that is not at a median wall shear rate: the rule for the vessel's own width (step 7), at the flows times 1.333333, the factor in the SoluteParams.dat beside the file (40.0 nl/min):
+       ... and 175 more lines
+ok   a terminal copy with the prompt and the terminal-only lines expected 0            got 0     (209 items checked)
+ok   the same, every line broken at 150 characters              expected 0            got 0     (209 items checked)
+       NOTE  21 lines were broken at the width of the terminal and have been joined again
+
+24 of 24 cases came out as expected

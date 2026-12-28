@@ -1,0 +1,36 @@
+Tumor1998: 61 vessels; median as written 215.2875 1/s, mean 369.50 (by number) and 358.83 (by length); scale for a median of 77 1/s: 0.357661
+  spread of the shear rates as written: mean over median 1.72, coefficient of variation 1.22, 90th over 10th percentile 18.5 (the abstract's array: 1.22, 0.7, 5.0)
+  at the level: 10.73 nl/min into the box (0.16 ml per ml of box a minute); shear 77.0 at the median (17.9 at the tenth, 330.9 at the ninetieth percentile; 1.0 to 958.0)
+  smallest relative gap between a vessel's shear rate and a threshold at this level: 1.18e-03
+  smallest flow of a vessel counted as carrying, and largest of one counted as not (pressures 0 to 1, conductances 0.5 to 2): (8.451610919026229e-05, 5.538165847588914e-16)
+  distinct sets of vessels without supply: 27, of which 20 were not solved on 28 December (34 sets then)
+  abstract 100 um    7 clotted (11.5%),   0 more without blood,  11.6% of length without supply | with them: w:abstract:300:both; w:abstract:300:alone; f:abstract:400:both; f:abstract:400:alone | clots alone: w:abstract:300:both; w:abstract:300:alone; f:abstract:400:both; f:abstract:400:alone
+  abstract 200 um   14 clotted (23.0%),   3 more without blood,  34.0% of length without supply | with them: w:abstract:600:both | clots alone: w:abstract:600:alone
+  abstract 250 um   16 clotted (26.2%),   4 more without blood,  36.2% of length without supply | with them: - | clots alone: -
+  abstract 300 um   18 clotted (29.5%),  10 more without blood,  51.0% of length without supply | with them: - | clots alone: -
+  abstract 350 um   22 clotted (36.1%),  14 more without blood,  58.7% of length without supply | with them: - | clots alone: -
+  abstract 400 um   23 clotted (37.7%),  17 more without blood,  67.8% of length without supply | with them: - | clots alone: -
+  abstract 500 um   36 clotted (59.0%),  25 more without blood, 100.0% of length without supply (every vessel) | with them: - | clots alone: -
+  abstract 600 um   39 clotted (63.9%),  22 more without blood, 100.0% of length without supply (every vessel) | with them: - | clots alone: -
+  width    100 um   12 clotted (19.7%),   3 more without blood,  30.4% of length without supply | with them: w:width:300:both; w:width:350:both; f:width:400:both | clots alone: w:width:300:alone; f:width:400:alone
+  width    200 um   30 clotted (49.2%),  22 more without blood,  74.1% of length without supply | with them: w:width:600:both | clots alone: -
+  width    250 um   33 clotted (54.1%),  21 more without blood,  80.6% of length without supply | with them: - | clots alone: -
+  width    300 um   36 clotted (59.0%),  18 more without blood,  80.6% of length without supply | with them: - | clots alone: -
+  width    350 um   39 clotted (63.9%),  16 more without blood,  81.7% of length without supply | with them: - | clots alone: -
+  width    400 um   47 clotted (77.0%),  14 more without blood, 100.0% of length without supply (every vessel) | with them: - | clots alone: -
+  width    500 um   49 clotted (80.3%),  12 more without blood, 100.0% of length without supply (every vessel) | with them: - | clots alone: -
+  width    600 um   50 clotted (82.0%),  11 more without blood, 100.0% of length without supply (every vessel) | with them: - | clots alone: -
+  where each way of matching puts 350 um of TF with the abstract's rule:
+    the flows as written                                           scale 1.0000, median  215.3 1/s,   9 clotted (14.8%) and   2 more without blood,  23.5% of length; threshold 0.293 of the median; in the tables of these runs: 22.5 1/s, 118 um of TF
+    the flows times the factor of the file                         scale 1.3333, median  287.0 1/s,   6 clotted ( 9.8%) and   0 more without blood,  10.1% of length; threshold 0.220 of the median; in the tables of these runs: 16.9 1/s, 86 um of TF
+    median 77 1/s (these runs)                                     scale 0.3577, median   77.0 1/s,  22 clotted (36.1%) and  14 more without blood,  58.7% of length; threshold 0.819 of the median; in the tables of these runs: 63.0 1/s, 350 um of TF
+    median 63.1 1/s, the median of the abstract's array            scale 0.2930, median   63.1 1/s,  25 clotted (41.0%) and  16 more without blood,  68.7% of length; threshold 0.999 of the median; in the tables of these runs: 76.9 1/s, 431 um of TF
+    mean 77 1/s over the vessels, the mean of the abstract's array scale 0.2084, median   44.9 1/s,  39 clotted (63.9%) and  22 more without blood, 100.0% of length; threshold 1.405 of the median; in the tables of these runs: 108.2 1/s, 613 um of TF
+    mean 77 1/s by length of vessel                                scale 0.2146, median   46.2 1/s,  39 clotted (63.9%) and  22 more without blood, 100.0% of length; threshold 1.364 of the median; in the tables of these runs: 105.0 1/s, 595 um of TF
+  vessels that end at a boundary node: 17, 3 with flow into the box and 14 out of it
+  8 vessels share one wall shear rate: 215.00 to 215.30 1/s as written (spread 0.14%; 0.9987 to 1.0001 of the median), diameters 6.4 to 16.5 um, flow over diameter cubed the same within 0.14%; 8 of them at the boundary, 8 with flow out of the box
+    at this level they lie at 76.90 to 77.00 1/s; with the median at 63.08 1/s, the median of the abstract's array, they would lie at 62.998 to 63.085 1/s, and 1 of them below the 350 um threshold, 63.025
+    abstract rule: of the 8, clotted at the eight TF lengths: 0, 0, 0, 0, 0, 0, 8, 8; all closed from 500 um
+      with 400 um of TF, 40 of 61 vessels are without supply, 8 of the group and 10 boundary vessels in all still carry blood; with the whole group closed as well and nothing else, 61 of 61 are without supply
+    width rule: of the 8, clotted at the eight TF lengths: 0, 5, 5, 5, 6, 8, 8, 8; all closed from 400 um
+      with 350 um of TF, 55 of 61 vessels are without supply, 2 of the group and 4 boundary vessels in all still carry blood; with the whole group closed as well and nothing else, 61 of 61 are without supply
