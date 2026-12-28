@@ -87,8 +87,8 @@ every exported name in one place.
 
 ## The study scripts
 
-Thirty-six scripts in `scripts/` produce the results. Most write to `results/` (eight only print, or
-write figures), and **18 of the 36 have a saved copy of their output in `expected/`** — every script
+Thirty-seven scripts in `scripts/` produce the results. Most write to `results/` (eight only print, or
+write figures), and **18 of the 37 have a saved copy of their output in `expected/`** — every script
 behind a published number does. **A rerun should match its saved output; a difference is something to
 explain, not to accept.**
 
@@ -126,8 +126,9 @@ that takes a few minutes, including all nine APS scripts.
 | --- | --- | --- | --- |
 | `step3.jl` | The oxygen solver and its checks (Krogh, conservation) | ~1 min | — |
 | `necrosis_chain.jl` | From a clot decision to an oxygen map | 3-5 min | `expected/step3_chain.txt` |
-| `rule_in_array.jl [spacing] [spread] [draws] [oxygen]` | **The rule applied to a vessel array; the CMBE necrosis numbers.** Run with 140, 180, 220, 240. For the corrected rows add `0.7 160` (at 140) or `0.7 88` for more draws, and `0.7 16 measured` for the oxygen values measured in a rat tumour | 10-25 min each with 16 draws; about an hour with more | `expected/step3_array*.txt` |
+| `rule_in_array.jl [spacing] [spread] [draws] [oxygen]` | **The rule applied to a vessel array; the CMBE necrosis numbers.** Run with 140, 180, 220, 240. For the corrected rows add `0.7 160` (at 140) or `0.7 88` for more draws, and `0.7 16 measured` for the oxygen values measured in a rat tumour; `measured` after the larger draw counts, and the spacing `78` with `0.7 160` or `0.7 16 measured`, have saved outputs too | 10-25 min each with 16 draws; about an hour with more | `expected/step3_array*.txt` |
 | `array_figure.jl` | The CMBE figure panel C | seconds | — |
+| `rule_in_network3d.jl <network.dat> [oxygen] [cell size] [quick]` | The rule applied to every vessel of a mapped tumor network in three dimensions, and the oxygen around it. The network file is not in the repository; the head of the script says where it comes from, and `refs/network3d_prediction.md` what the four runs are expected to print | not timed; estimated at 20-90 min each with `-t 4` | — |
 
 ### The fibrin gel (step 4)
 

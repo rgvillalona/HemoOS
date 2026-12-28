@@ -2282,9 +2282,9 @@ let E = Regress.ENTRIES, at = Dict(e.name => i for (i, e) in enumerate(Regress.E
     @t all(e -> isfile(Regress.reference_path(e)), E)                                          # every row has its saved copy
     # the saved copies are compared byte for byte, so git must not translate their line endings elsewhere
     @t occursin(r"^expected/\*\* -text$"m, read(joinpath(Regress.ROOT, ".gitattributes"), String))
-    # every saved output of the record has its row, and there are 31 of them
+    # every saved output of the record has its row, and there are 37 of them
     @t sort([Regress.output_name(e) for e in E if e.tier == :record]) == sort(filter(endswith(".txt"), readdir(joinpath(Regress.ROOT, "expected"))))
-    @t count(e -> e.tier == :record, E) == 31
+    @t count(e -> e.tier == :record, E) == 37
     @t sum(e.minutes for e in E if e.tier == :quick) <= 20                                     # the fast alarm stays fast (minutes, one after another)
     @t Regress.need_from("a.csv" => "b.csv") == "a.csv" && Regress.need_as("a.csv" => "b.csv") == "b.csv"
     @t Regress.need_from("a.csv") == "a.csv" && Regress.need_as("a.csv") == "a.csv"

@@ -101,7 +101,7 @@ APS version's.
 - Martinez-Gonzalez A et al. Bull Math Biol 2012;74:2875-2896. doi:10.1007/s11538-012-9786-1
 - Rong Y et al. J Neuropathol Exp Neurol 2006;65:529-539. doi:10.1097/00005072-200606000-00001
 
-## Added after the submission: the commands for the necrosis table, and its rows run again
+## Added after the submission: the commands for the necrosis table, its rows run again, and six more runs
 
 Nothing in this section was in the abstract or in the methods of 1 December 2026. It is kept apart so
 that the sections above read as they did when they were written; the only change made to them is the
@@ -199,3 +199,110 @@ second machine: `expected/step3_array_140_cv0.7_n160.txt`, `expected/step3_array
 Only the first has been written on two machines. A later run is compared with these copies by
 `julia --project=. test/regress.jl check` followed by those eight names without `expected/` and
 `.txt` (the whole line is in `RUN_ON_YOUR_MACHINE.md`).
+
+### Six more runs on the second machine (27 and 28 December 2026)
+
+The author ran six more commands on the second machine (Windows, Julia 1.13.5), each once, by hand:
+the array at 78 um with both sets of oxygen values, and the measured oxygen values on the draws of
+the more-draws row. What each output was expected to print was written down first, and that note was
+committed and pushed before the runs it is about: `refs/array_78um_prediction.md` (commit 3210c9c)
+and `refs/array_measured_more_draws_prediction.md` (commit 1e0a707). Neither note is a blind
+forecast, and each says how it was arrived at.
+
+| Arguments of `scripts/rule_in_array.jl` | Saved output |
+| --- | --- |
+| `78 0.7 160` | `expected/step3_array_78_cv0.7_n160.txt` |
+| `78 0.7 16 measured` | `expected/step3_array_78_cv0.7_measured.txt` |
+| `140 0.7 160 measured` | `expected/step3_array_140_cv0.7_n160_measured.txt` |
+| `180 0.7 88 measured` | `expected/step3_array_n88_measured.txt` |
+| `220 0.7 88 measured` | `expected/step3_array_220_cv0.7_n88_measured.txt` |
+| `240 0.7 88 measured` | `expected/step3_array_240_cv0.7_n88_measured.txt` |
+
+**The array at 78 um.** In the abstract's arrays the vessels are 140 to 240 um apart. According to
+PubMed, Yoshii and Sugiyama (Cancer Res 1988; 48: 2938-41, PMID 3359450,
+https://pubmed.ncbi.nlm.nih.gov/3359450/) measured a mean intercapillary distance of 77.8 um in the
+proliferating area of gliomas of all grades. That is from the abstract; the paper has not been read.
+The array is the 61-vessel one used at 140 um and the draws are the same, so the same vessels are
+blocked, set for set, as in the saved 140 um run with the same number of draws, and only the
+distance between the vessels changes. Necrotic share of the scored tissue: the mean over the draws,
+in brackets the smallest and largest draw, then the number of draws with any necrosis (%):
+
+| TF length (um) | 78 um, default values, 160 draws | 140 um, the same draws (saved) | 78 um, measured values, 16 draws | 140 um, the same draws (saved) |
+| --- | --- | --- | --- | --- |
+| 100 | 0.0 (0.0-0.0), 0 of 160 | 0.0 (0.0-0.0), 0 of 160 | 0.0 (0.0-0.0), 0 of 16 | 0.0 (0.0-0.0), 0 of 16 |
+| 200 | 0.0 (0.0-0.0), 0 of 160 | 0.0 (0.0-0.0), 0 of 160 | 0.0 (0.0-0.0), 0 of 16 | 4.5 (0.0-13.6), 12 of 16 |
+| 250 | 0.0 (0.0-0.0), 0 of 160 | 0.0 (0.0-2.1), 3 of 160 | 0.0 (0.0-0.0), 0 of 16 | 12.5 (0.0-35.0), 15 of 16 |
+| 300 | 0.0 (0.0-0.0), 0 of 160 | 0.2 (0.0-9.4), 13 of 160 | 0.0 (0.0-0.0), 0 of 16 | 23.0 (0.1-56.0), 16 of 16 |
+| 350 | 0.0 (0.0-0.0), 0 of 160 | 1.4 (0.0-24.1), 46 of 160 | 0.8 (0.0-7.3), 3 of 16 | 34.5 (8.2-71.2), 16 of 16 |
+| 400 | 0.0 (0.0-0.0), 0 of 160 | 4.0 (0.0-44.9), 88 of 160 | 3.4 (0.0-34.9), 3 of 16 | 42.7 (13.3-77.7), 16 of 16 |
+| 500 | 0.1 (0.0-13.9), 4 of 160 | 15.9 (0.0-77.1), 153 of 160 | 8.6 (0.0-36.6), 12 of 16 | 56.4 (18.2-88.0), 16 of 16 |
+| 600 | 0.7 (0.0-24.0), 17 of 160 | 31.7 (0.7-86.1), 160 of 160 | 22.8 (0.0-78.1), 15 of 16 | 70.0 (41.7-97.7), 16 of 16 |
+
+- With 350 um of TF about half of the scored vessels are blocked (50.9% and 50.7% on average). With
+  the default oxygen values none of the 160 draws shows necrosis there; with the measured values 3
+  of the 16 do, and the mean is 0.8%.
+- With 9 or 10 of the 19 scored vessels blocked the outputs print 0.0% (0.0-0.0) with the default
+  values (177 sets) and 0.3% (0.0-5.2) with the measured ones (17 sets). The same sets gave
+  0.6% (0.0-12.0) and 33.1% (23.6-41.9) at 140 um.
+- A blocked vessel's own territory shows no necrosis in any case with fewer than 6 blocked
+  neighbours (default values) or fewer than 4 (measured values).
+- With the measured values and every vessel open, 0.0% of the tissue is necrotic and 0.0% hypoxic;
+  at 140 um 9.3% is hypoxic.
+- The outputs end `7 of 7 checks passed` and `4 of 4 checks passed`, and neither prints FAIL.
+
+Set against the note item by item (`refs/array_78um_working/check_runs.py`; what it printed is
+beside it): 63 items, among them the five lines the note said would decide it, every line it
+required to be identical to the 140 um outputs and every range it gave. None misses. One sentence of
+the note's last section is looser than its own tables: it calls the necrotic share with half the
+vessels blocked zero, and with the measured values the output prints 0.3%, which is inside the range
+the note gave for that line (0.0 to 0.5).
+
+What these two runs do not show, as the note said beforehand. The spacing is for proliferating
+tumor of all grades, not for glioblastoma alone and not for tissue beside necrosis. By the note's
+estimate the sets that show necrosis with the default values have most of the buffer blocked too, so
+the edge of the array matters there, and the note did not offer those entries as results about
+tissue. The run with the measured values has 16 draws. The array has no flow, so a clot does not
+change the shear rate of its neighbours. Neither set of oxygen values is human.
+
+**The measured oxygen values on the draws of the more-draws row.** In the methods' table the row
+with the measured values rests on 16 draws and the row above it on 160 or 88, so the two were not on
+the same draws. These four runs put the measured values on the draws of the row above. Necrotic
+share of the scored tissue with 350 um of TF: the mean over the draws and, in brackets, the smallest
+and largest draw (%):
+
+| Spacing of the vessels (um) | 140 | 180 | 220 | 240 |
+| --- | --- | --- | --- | --- |
+| Measured oxygen values, more draws (160 at 140 um, 88 otherwise) | 32.9 (5.3-71.2) | 53.7 (27.2-85.6) | 71.2 (55.2-90.7) | 76.5 (63.8-92.3) |
+| The mean the note expected | 32.7 | 53.7 | 71.2 | 76.5 |
+| Draws with any necrosis | 160 of 160 | 88 of 88 | 88 of 88 | 88 of 88 |
+| Measured oxygen values, 16 draws (from the subsection above) | 34.5 (8.2-71.2) | 52.2 (27.2-85.6) | 70.2 (55.2-90.7) | 75.8 (63.8-92.3) |
+| Default oxygen values, the same draws (from the subsection above) | 1.4 (0.0-24.1) | 12.3 (0.0-48.2) | 32.0 (7.4-68.6) | 39.9 (14.3-75.0) |
+| Measured oxygen values, every vessel open | 0.0 | 0.0 | 37.2 | 50.4 |
+
+Set against the note item by item (`refs/array_measured_more_draws_working/check_runs.py`; what it
+printed is beside it): every line it required to be identical to a saved line is; every mean of its
+tables is within the tolerance it set (over the eight TF lengths the largest difference is 0.4 at
+140 um, where 1.0 was allowed, and 0.1 at each of the other spacings, where 0.6 was allowed); every
+printed range contains the range of the 16 draws; and the lines it called firm read as given.
+Nothing misses.
+
+What the outputs add:
+
+- With more draws the mean with the measured values moves by -1.6, +1.5, +1.0 and +0.7 points (at
+  140, 180, 220 and 240 um, as printed). The row can now be quoted on the same draws as the row
+  above it: 32.9, 53.7, 71.2 and 76.5%.
+- On these draws the two rows differ by the oxygen values alone: the share of the scored vessels
+  blocked at 350 um is 50.9% with 160 draws and 52.1% with 88, with either set of oxygen values.
+- Necrosis in the territory of an open vessel: in 0 of the 1233 distinct sets at 140 um, in 653 of
+  the 654 at 180 um and in all 654 at 220 and 240 um.
+- Every output ends `4 of 4 checks passed` and none prints FAIL.
+
+What they do not change: the oxygen values are those of a rat carcinoma, and at 220 and 240 um
+37.2% and 50.4% of the scored tissue is necrotic before any vessel clots, so those two columns say
+little about clotting.
+
+The six outputs are saved in `expected/` under the names in the table at the head of this
+subsection. Each copy is the text its run printed, and the script writes those same lines to its
+file. None has been written on another machine, so each rests on one run. A later run is compared
+with these copies by `julia --project=. test/regress.jl check` followed by the six names without
+`expected/` and `.txt` (the whole line is in `RUN_ON_YOUR_MACHINE.md`).

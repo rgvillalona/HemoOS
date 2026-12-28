@@ -69,7 +69,7 @@ whatever was changed after the review.
 
 ## Reproducibility
 
-- Eighteen of the 36 study scripts have their output saved in `expected/` — every script behind a
+- Eighteen of the 37 study scripts have their output saved in `expected/` — every script behind a
   published number. Reruns are compared byte for byte.
 - **Checked on 13 December 2026**, after the pulsatile work was added: `cross_check.jl`,
   `rule_in_array.jl 140` and `rule_in_array.jl 240` reproduced their saved outputs **byte for byte**.
@@ -81,6 +81,10 @@ whatever was changed after the review.
   Linux. The eight outputs behind the corrected necrosis numbers (more draws; the oxygen values
   measured in a rat tumour) were written there and are saved in `expected/`; seven of them rest on
   that one run each. See the last section of `refs/cmbe_record.md`.
+- **On 27 and 28 December 2026 six more outputs were written on that second machine** and saved in
+  `expected/`: the array at 78 µm with both sets of oxygen values, and the measured oxygen values on
+  the draws of the more-draws runs. What each was expected to print had been committed before the
+  run; set against those notes item by item, nothing misses. Each of the six rests on that one run.
 - `scripts/aps_summary.jl` rebuilds every number of the APS abstract from the result files, so the whole
   set can be re-derived in seconds.
 

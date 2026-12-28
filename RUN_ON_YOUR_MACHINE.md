@@ -259,10 +259,10 @@ Seconds. Says where every entry stands without running anything.
 `runtests.jl` reports **one** failure today, and it is expected: "every row has its saved copy".
 The pinned tier was still being filled in when the work was paused, so some rows have no saved
 copy yet. Anything else that fails is news -- most of those numbers have only ever been checked on
-one four-core Linux machine. The exception is the vessel arrays of step 3: on 26 and 27 December
-2026 ten of their twelve runs were made on a Windows machine with a newer Julia (1.13.5 against
+one four-core Linux machine. The exception is the vessel arrays of step 3: from 26 to 28 December
+2026 sixteen of their eighteen runs were made on a Windows machine with a newer Julia (1.13.5 against
 1.10.4) -- all but the 16-draw runs with the default oxygen values at 180 and 220 um -- and the
-three of those ten that had a saved copy came out the same to the character.
+three of those sixteen that had a saved copy came out the same to the character.
 
 `published` reads files only, so it should say `355 of 355 stand` anywhere.
 
@@ -299,8 +299,8 @@ the right-hand column, not on the line you type.
 describe, then `check` compares whatever it wrote into `results\` with the saved copy, with the
 same run times left out. It replaces the `Compare-Object` line in every section.
 
-`pin` saves a new reference for an entry, and refuses to touch `expected\*.txt`: those are the
-record of what was submitted and of the runs that correct it, and are only ever changed by hand.
+`pin` saves a new reference for an entry, and refuses to touch `expected\*.txt`: those are the record
+of what was submitted and of later runs that correct or add to it, and are only ever changed by hand.
 
 ### Windows
 
@@ -616,6 +616,35 @@ julia --project=. test\regress.jl check step3_array_140_cv0.7_n160 step3_array_n
 Expect eight lines that read `same     identical` and, at the end, `8 same`. A line that reads
 `STALE` means a file of the code is newer than the result file -- switching branches in git does
 that to the script -- and says nothing about the numbers; running the script again clears it.
+
+**Six more runs, added on 27 and 28 December 2026** (not needed for the abstract's numbers): the
+array at 78 um, the spacing reported for proliferating glioma, with both sets of oxygen values, and
+the measured oxygen values on the draws of the runs with more draws. What each was expected to print
+was written down and committed before it was run (`refs\array_78um_prediction.md` and
+`refs\array_measured_more_draws_prediction.md`); the last section of `refs\cmbe_record.md` says how
+the outputs compare with those notes.
+
+```powershell
+julia --project=. scripts\rule_in_array.jl 78 0.7 160
+julia --project=. scripts\rule_in_array.jl 78 0.7 16 measured
+julia --project=. scripts\rule_in_array.jl 140 0.7 160 measured
+julia --project=. scripts\rule_in_array.jl 180 0.7 88 measured
+julia --project=. scripts\rule_in_array.jl 220 0.7 88 measured
+julia --project=. scripts\rule_in_array.jl 240 0.7 88 measured
+```
+
+Expect, in the row for a TF length of 350 um, a necrotic share of `0.0 (0.0-0.0)` and
+`0.8 (0.0-7.3)` at 78 um, then `32.9 (5.3-71.2)`, `53.7 (27.2-85.6)`, `71.2 (55.2-90.7)` and
+`76.5 (63.8-92.3)`; and `7 of 7 checks passed` at the end of the first, `4 of 4 checks passed` at the
+end of the other five. None of the six was timed. The note for the two at 78 um estimated about 17
+and 3 minutes on a four-core Linux machine; the other four make as many oxygen solves as the runs
+with more draws above. Compare all six with the saved copies:
+
+```powershell
+julia --project=. test\regress.jl check step3_array_78_cv0.7_n160 step3_array_78_cv0.7_measured step3_array_140_cv0.7_n160_measured step3_array_n88_measured step3_array_220_cv0.7_n88_measured step3_array_240_cv0.7_n88_measured
+```
+
+Expect six lines that read `same     identical` and, at the end, `6 same`.
 
 ### Cross-check against published numbers (about 5 to 15 minutes)
 
@@ -1603,7 +1632,7 @@ viewer.
 | `scripts\aps_necrosis.jl` | APS part D: the two fast rules against the detailed oxygen model on the vessel arrays and on the networks after the cascade, against the cells of step 5, and the oxygen physics against tumour histology; `measured` repeats the arrays and the networks with the oxygen values measured in tumours. |
 | `scripts\aps_summary.jl` | Every number of the APS abstract computed again from the result files, and every criterion marked as met or not, with when it was written. |
 | `scripts\aps_figures.jl` | The APS abstract's figure (three panels) and the four panels alone for a poster. |
-| `expected\` | The output of the array runs, the chain, the cross-check, the lumen-reach script, step 4, the grid check, steps 5, 6 and 7 and the APS scripts where they were written, for comparison with yours. The eight array outputs with more draws or with the measured oxygen values were written on the Windows machine instead (26 and 27 December 2026). |
+| `expected\` | The output of the array runs, the chain, the cross-check, the lumen-reach script, step 4, the grid check, steps 5, 6 and 7 and the APS scripts where they were written, for comparison with yours. The fourteen array outputs with more draws, with the measured oxygen values or at 78 um were written on the Windows machine instead (26 to 28 December 2026). |
 | `refs\step2_notes.md` | Research step 2: model, calibration, evidence, limitations, and the abstract-safe wording. |
 | `refs\step2_review.md` | The independent review of research step 2 and the actions it asked for. It refers to the previous version of the notes and to runs on older code; its section numbers and values are superseded. |
 | `refs\step2_targets.md` | The literature numbers research step 2 is judged against. |

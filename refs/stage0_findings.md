@@ -51,8 +51,8 @@ differ on every machine are taken out.
 | the record tier (23 outputs) | 10 of 23 identical so far |
 | the pinned tier (22 outputs) | 6 of 22 run so far, all identical |
 
-(The record tier has had 31 outputs since 27 December 2026. The eight added ones were written on a
-second machine and are not part of this re-run.)
+(The record tier has had 31 outputs since 27 December 2026 and 37 since 28 December. The fourteen
+added ones were written on a second machine and are not part of this re-run.)
 
 Nothing has moved or broken in any entry that has finished. Of the published numbers, 45 have so far
 been read out of an output computed in this run rather than out of the saved copy, and all 45 stand.

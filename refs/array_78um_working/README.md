@@ -15,3 +15,9 @@ request 2 on 28 December 2026. No test runs it and nothing in HemoOS reads it.
   `mc78.jl` random sets at 78 um from its own generator (not the script's draws). It uses the Julia
   standard library only and does not load HemoOS. It was written to estimate the answer before the
   run; it was not written to be kept, and a fourth reading that was to check it was stopped.
+- `check_runs.py` sets the two outputs, once they were made, against the prediction item by item,
+  and `check_runs.txt` is what it printed: 63 items, none of them a miss. It was written after the
+  runs (the prediction was committed before them), reads the saved outputs in `expected/` and needs
+  Python only:
+
+      python3 -I refs/array_78um_working/check_runs.py expected

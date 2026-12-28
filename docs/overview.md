@@ -63,7 +63,7 @@ About 6,500 lines across 25 source files, with 724 tests in one suite that runs 
 half minutes. The tests are not only "does it run": each solver is checked against an exact solution,
 a separately written solver, or a published value.
 
-Thirty-six study scripts produce the results, and half of them have their output saved in
+Thirty-seven study scripts produce the results, and 18 of them have their output saved in
 `expected/` — every script behind a published number does. A rerun that does not reproduce its saved
 output byte for byte is a problem to explain, not to accept.
 

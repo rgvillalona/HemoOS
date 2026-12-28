@@ -232,9 +232,9 @@ proportional to patch length (0.17 to 0.19 s^-1 per um).
 ### 5.5 The rule applied to every vessel of an array (`scripts/rule_in_array.jl`)
 
 Vessels on the same lattice: a centre and three rings (37 vessels), or four rings (61 vessels)
-when they are 140 um apart. The tissue of the inner 19 is scored; the outer ring, or the outer
-two rings at 140 um, is a buffer against the edge. Every vessel carries flow and exposes the
-same length of TF, L, which is the quantity varied (100 to 600 um). Each vessel has its own
+when they are under 160 um apart (140 um here). The tissue of the inner 19 is scored; the outer
+ring, or the outer two of four, is a buffer against the edge. Every vessel carries flow and exposes
+the same length of TF, L, which is the quantity varied (100 to 600 um). Each vessel has its own
 wall shear rate, and the rule decides it: coagulation starts where the shear rate is below the
 threshold for L in a 20 um channel (bisected to 0.2% here: 19.4, 37.0, 71.7, 140.1 s^-1 at
 100, 200, 400, 800 um; section 5.3 bisects to 2%; straight lines between the computed lengths).

@@ -21,8 +21,8 @@ Nothing is merged unless all four hold:
    that tests it, and the first run is reported whatever it says.
 
 And one standing rule: **`expected/*.txt` is never rewritten by a tool.** Those files are the record of
-what was computed for the submissions and of the runs that correct it. If one of them must change, it is
-changed by hand and the commit says why. `test/regress.jl pin` refuses them.
+what was computed for the submissions and of the later runs that correct it or add to it. If one of them
+must change, it is changed by hand and the commit says why. `test/regress.jl pin` refuses them.
 
 ## Stage 0 -- the safety net (done; this file is part of it)
 

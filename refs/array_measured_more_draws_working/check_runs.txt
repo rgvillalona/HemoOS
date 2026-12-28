@@ -1,0 +1,69 @@
+RUN A  step3_array_140_cv0.7_n160_measured.txt
+  section 1 (identical to saved lines): all 8 hold
+  section 2 (necrosis; tolerance 1.0): largest difference of a mean 0.4
+     100   16 draws 0.0 (0.0-0.0)      expected   0.2 (0.0-2.9)          run 0.2 (0.0-2.7)      diff +0.0   draws 12 of 160
+     200   16 draws 4.5 (0.0-13.6)     expected   5.6 (0.0-23.4)         run 5.4 (0.0-23.0)     diff -0.2   draws 131 of 160
+     250   16 draws 12.5 (0.0-35.0)    expected  13.2 (0.0-42.4)         run 13.0 (0.0-42.0)    diff -0.2   draws 158 of 160
+     300   16 draws 23.0 (0.1-56.0)    expected  22.6 (0.1-56.0)         run 22.5 (0.1-56.0)    diff -0.1   draws 160 of 160
+     350   16 draws 34.5 (8.2-71.2)    expected  32.7 (5.5-71.2)         run 32.9 (5.3-71.2)    diff +0.2   draws 160 of 160
+     400   16 draws 42.7 (13.3-77.7)   expected  41.2 (10.7-77.7)        run 41.5 (10.5-77.7)   diff +0.3   draws 160 of 160
+     500   16 draws 56.4 (18.2-88.0)   expected  57.7 (18.2-96.6)        run 58.1 (18.2-96.5)   diff +0.4   draws 160 of 160
+     600   16 draws 70.0 (41.7-97.7)   expected  69.9 (41.7-97.7)        run 70.2 (41.7-97.7)   diff +0.3   draws 160 of 160
+  section 3: share table, largest difference 0.3 (tolerance 1.5); 9 or 10 blocked 31.5 (21.1-41.9) against 31.4 (21.2-41.9); neighbour table, largest difference 0.4 (tolerance 1.5)
+  neighbour rows: 0: 0.6 (0.0-7.0) 104/420; 1: 27.8 (24.0-32.7) 970/970; 2: 49.6 (43.0-55.2) 1696/1696; 3: 67.4 (59.7-76.1) 2225/2225; 4: 81.5 (75.6-85.2) 2427/2427; 5: 92.3 (91.2-92.7) 2047/2047; 6: 100.0 (100.0-100.0) 906/906
+  necrosis in the territory of an open vessel: in 0 of the 1233 distinct sets
+  4 of 4 checks passed
+  -> every item holds
+
+RUN B  step3_array_n88_measured.txt
+  section 1 (identical to saved lines): all 8 hold
+  section 2 (necrosis; tolerance 0.6): largest difference of a mean 0.1
+     100   16 draws 3.3 (0.0-10.7)     expected   3.6 (0.0-15.7)         run 3.6 (0.0-15.8)     diff +0.0   draws 58 of 88
+     200   16 draws 18.7 (0.2-37.7)    expected  19.6 (0.2-37.7)         run 19.6 (0.2-37.7)    diff +0.0   draws 88 of 88
+     250   16 draws 29.4 (10.7-59.9)   expected  32.7 (10.6-59.9)        run 32.7 (10.6-59.9)   diff +0.0   draws 88 of 88
+     300   16 draws 41.7 (15.9-75.6)   expected  43.5 (15.9-75.6)        run 43.6 (15.9-75.6)   diff +0.1   draws 88 of 88
+     350   16 draws 52.2 (27.2-85.6)   expected  53.7 (27.2-85.6)        run 53.7 (27.2-85.6)   diff +0.0   draws 88 of 88
+     400   16 draws 59.6 (33.0-86.1)   expected  60.7 (33.0-86.1)        run 60.8 (33.0-86.1)   diff +0.1   draws 88 of 88
+     500   16 draws 70.5 (38.6-95.4)   expected  73.5 (38.6-100.0)       run 73.6 (38.6-100.0)  diff +0.1   draws 88 of 88
+     600   16 draws 80.9 (60.5-100.0)  expected  81.7 (59.5-100.0)       run 81.7 (59.7-100.0)  diff +0.0   draws 88 of 88
+  section 3: share table, largest difference 0.1 (tolerance 1.0); 9 or 10 blocked 52.0 (48.0-55.6) against 52.0 (47.9-55.6); neighbour table, largest difference 0.0 (tolerance 0.3)
+  neighbour rows: 0: 98.6 (98.2-99.2) 226/226; 1: 99.3 (99.1-99.6) 522/522; 2: 99.7 (99.4-100.0) 935/935; 3: 99.9 (99.7-100.0) 1173/1173; 4: 100.0 (99.9-100.0) 1346/1346; 5: 100.0 (100.0-100.0) 1147/1147; 6: 100.0 (100.0-100.0) 497/497
+  necrosis in the territory of an open vessel: in 653 of the 654 distinct sets
+  4 of 4 checks passed
+  -> every item holds
+
+RUN C  step3_array_220_cv0.7_n88_measured.txt
+  section 1 (identical to saved lines): all 8 hold
+  section 2 (necrosis; tolerance 0.6): largest difference of a mean 0.1
+     100   16 draws 39.4 (37.2-44.6)   expected  39.6 (37.2-47.7)        run 39.6 (37.2-47.8)   diff +0.0   draws 88 of 88
+     200   16 draws 49.6 (37.5-61.7)   expected  50.2 (37.5-61.7)        run 50.2 (37.5-61.7)   diff +0.0   draws 88 of 88
+     250   16 draws 56.3 (44.7-74.9)   expected  58.4 (44.5-74.9)        run 58.4 (44.5-74.9)   diff +0.0   draws 88 of 88
+     300   16 draws 63.9 (48.1-84.5)   expected  65.0 (48.1-84.5)        run 65.0 (48.1-84.5)   diff +0.0   draws 88 of 88
+     350   16 draws 70.2 (55.2-90.7)   expected  71.2 (55.2-90.7)        run 71.2 (55.2-90.7)   diff +0.0   draws 88 of 88
+     400   16 draws 74.7 (58.6-90.8)   expected  75.4 (58.6-90.8)        run 75.4 (58.6-90.8)   diff +0.0   draws 88 of 88
+     500   16 draws 81.4 (61.9-96.9)   expected  83.2 (61.9-100.0)       run 83.2 (61.9-100.0)  diff +0.0   draws 88 of 88
+     600   16 draws 87.8 (75.1-100.0)  expected  88.3 (74.7-100.0)       run 88.2 (74.7-100.0)  diff -0.1   draws 88 of 88
+  section 3: share table, largest difference 0.0 (tolerance 1.0); 9 or 10 blocked 70.1 (67.7-71.9) against 70.1 (67.7-71.9); neighbour table, largest difference 0.0 (tolerance 0.0)
+  neighbour rows: 0: 100.0 (100.0-100.0) 226/226; 1: 100.0 (100.0-100.0) 522/522; 2: 100.0 (100.0-100.0) 935/935; 3: 100.0 (100.0-100.0) 1173/1173; 4: 100.0 (100.0-100.0) 1346/1346; 5: 100.0 (100.0-100.0) 1147/1147; 6: 100.0 (100.0-100.0) 497/497
+  necrosis in the territory of an open vessel: in 654 of the 654 distinct sets
+  4 of 4 checks passed
+  -> every item holds
+
+RUN D  step3_array_240_cv0.7_n88_measured.txt
+  section 1 (identical to saved lines): all 8 hold
+  section 2 (necrosis; tolerance 0.6): largest difference of a mean 0.1
+     100   16 draws 52.1 (50.4-55.8)   expected  52.2 (50.4-58.3)        run 52.2 (50.4-58.3)   diff +0.0   draws 88 of 88
+     200   16 draws 59.7 (50.4-69.0)   expected  60.2 (50.4-69.0)        run 60.2 (50.4-69.0)   diff +0.0   draws 88 of 88
+     250   16 draws 64.8 (55.8-79.4)   expected  66.5 (55.8-79.4)        run 66.5 (55.8-79.4)   diff +0.0   draws 88 of 88
+     300   16 draws 70.7 (58.5-87.2)   expected  71.6 (58.5-87.2)        run 71.7 (58.5-87.2)   diff +0.1   draws 88 of 88
+     350   16 draws 75.8 (63.8-92.3)   expected  76.5 (63.8-92.3)        run 76.5 (63.8-92.3)   diff +0.0   draws 88 of 88
+     400   16 draws 79.4 (66.4-92.4)   expected  79.9 (66.4-92.4)        run 79.9 (66.4-92.4)   diff +0.0   draws 88 of 88
+     500   16 draws 84.7 (69.0-97.4)   expected  86.2 (69.0-100.0)       run 86.2 (69.0-100.0)  diff +0.0   draws 88 of 88
+     600   16 draws 89.9 (79.5-100.0)  expected  90.3 (79.4-100.0)       run 90.3 (79.4-100.0)  diff +0.0   draws 88 of 88
+  section 3: share table, largest difference 0.0 (tolerance 1.0); 9 or 10 blocked 75.7 (74.0-76.9) against 75.6 (74.0-76.9); neighbour table, largest difference 0.0 (tolerance 0.0)
+  neighbour rows: 0: 100.0 (100.0-100.0) 226/226; 1: 100.0 (100.0-100.0) 522/522; 2: 100.0 (100.0-100.0) 935/935; 3: 100.0 (100.0-100.0) 1173/1173; 4: 100.0 (100.0-100.0) 1346/1346; 5: 100.0 (100.0-100.0) 1147/1147; 6: 100.0 (100.0-100.0) 497/497
+  necrosis in the territory of an open vessel: in 654 of the 654 distinct sets
+  4 of 4 checks passed
+  -> every item holds
+
+items that miss, all four runs: 0

@@ -1,0 +1,138 @@
+
+=== the five lines that decide it ===
+  holds  a  RUN 1 row 350: 0.0 (0.0-0.0), 0 of 160
+         got: 0.0 (0.0-0.0), 0 of 160
+  holds  b  RUN 1 with 9 or 10 blocked (177 sets): 0.0% (0.0-0.0)
+         got: 0.0% (0.0-0.0), 177 sets
+  holds  c  RUN 1: no necrosis ... fewer than 6 blocked neighbours
+         got: no necrosis in any case with fewer than 6 blocked neighbours
+  holds  d  RUN 2 rows 200 and 250: 0.0 (0.0-0.0), 0 of 16 in both
+         got: 0.0 (0.0-0.0), 0 of 16; 0.0 (0.0-0.0), 0 of 16
+  holds  e  RUN 2: no necrosis ... fewer than 4 blocked neighbours
+         got: no necrosis in any case with fewer than 4 blocked neighbours
+
+=== section 1 ===
+  holds  RUN 1 shear-rates line as in the note
+         got: the 9760 shear rates drawn: mean 76.9 1/s, coefficient of variation 0.69, range 6.4 to 530.5 1/s
+  holds  RUN 1 shear-rates line identical to the 140 um output
+         got: identical
+  holds  RUN 1 column 'vessels blocked' as in the note
+         got: 3.1 (0.0-15.8), 19.1 (0.0-42.1), 30.6 (10.5-57.9), 41.3 (15.8-73.7), 50.9 (21.1-84.2), 58.0 (26.3-84.2), 70.7 (36.8-100.0), 79.4 (57.9-100.0)
+  holds  RUN 1 column 'vessels blocked' identical to the 140 um output
+         got: identical
+  holds  RUN 1 distinct sets: 1233
+         got: distinct sets of blocked vessels produced by the rule: 1233
+  holds  RUN 1 column 'sets' and (177 sets)
+         got: [114, 105, 135, 145, 173, 176, 286, 99], (177 sets)
+  holds  RUN 1 column 'cases'
+         got: [420, 970, 1696, 2225, 2427, 2047, 906]
+  holds  RUN 1 thresholds and 'expected share' columns identical to the 140 um output
+         got: first four columns of the eight rows
+  holds  RUN 2 shear-rates line as in the note
+         got: the 976 shear rates drawn: mean 74.5 1/s, coefficient of variation 0.66, range 6.5 to 368.4 1/s
+  holds  RUN 2 shear-rates line identical to the 140 um output
+         got: identical
+  holds  RUN 2 column 'vessels blocked' as in the note
+         got: 3.3 (0.0-10.5), 18.4 (0.0-36.8), 28.6 (10.5-57.9), 40.5 (15.8-73.7), 50.7 (26.3-84.2), 57.9 (31.6-84.2), 68.8 (36.8-94.7), 79.3 (57.9-100.0)
+  holds  RUN 2 column 'vessels blocked' identical to the 140 um output
+         got: identical
+  holds  RUN 2 distinct sets: 127
+         got: distinct sets of blocked vessels produced by the rule: 127
+  holds  RUN 2 column 'sets' and (17 sets)
+         got: [15, 14, 14, 18, 12, 15, 26, 13], (17 sets)
+  holds  RUN 2 column 'cases'
+         got: [47, 79, 166, 207, 224, 224, 109]
+  holds  RUN 2 thresholds and 'expected share' columns identical to the 140 um output
+         got: first four columns of the eight rows
+
+=== section 2 ===
+  holds  PASS  with no vessel blocked there is no necrosis
+         got: PASS  with no vessel blocked there is no necrosis
+  holds  with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)
+         got: with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)
+  holds  row 100: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+         got: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+  holds  row 200: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+         got: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+  holds  row 250: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+         got: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+  holds  row 300: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+         got: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+  holds  row 350: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+         got: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.0
+  holds  row 400: mean prints 0.0; 0 draws (1 possible); hypoxic 0.0 to 0.4
+         got: 0.0 (0.0-0.0), 0 of 160, hypoxic 0.1
+  holds  row 500: mean 0.0 to 0.4; 0 to 8 draws; largest at most 21; hypoxic 0.4 to 3.8
+         got: 0.1 (0.0-13.9), 4 of 160, hypoxic 1.4
+  holds  row 600: mean 0.4 to 1.8; 13 to 37 draws; largest 10 to 40; hypoxic 5 to 13
+         got: 0.7 (0.0-24.0), 17 of 160, hypoxic 6.6
+  holds  bins 0 to 10 ... 50 to 60: 0.0 (0.0-0.0) in all six
+         got: 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0)
+  holds  bin 60 to 80: mean prints 0.0 or 0.1, largest at most 12
+         got: 0.0 (0.0-1.0)
+  holds  bin 80 to 100: mean 0.7 to 2.6, largest 10 to 40
+         got: 1.3 (0.0-24.0)
+  holds  0 to 5 blocked neighbours: 0.0 (0.0-0.0) and 0 cases in all six rows
+         got: 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0
+  holds  6 blocked neighbours: mean 1.4 to 6.1, necrosis in 45 to 120 of the 906 cases
+         got: 2.7 (0.0-100.0), 64 of 906
+  holds  PASS  a blocked vessel whose six neighbours are all open never causes necrosis at this spacing
+         got: present
+  holds  7 of 7 checks passed
+         got: 7 of 7 checks passed
+  holds  map line: draw 1 at a TF length of 350 um, 13 of the inner 19 blocked, 0.0% necrotic
+         got: map: draw 1 at a TF length of 350 um (threshold 63.0 1/s): 13 of the inner 19 vessels blocked, 0.0% of the scored tiss
+  holds  no FAIL line anywhere in RUN 1
+         got: 7 PASS, 0 FAIL
+
+=== section 3 ===
+  holds  with no vessel blocked, 0.0% of the scored tissue is necrotic already
+         got: with no vessel blocked, 0.0% of the scored tissue is necrotic already (below 0.7 mmHg)
+  holds  with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)
+         got: with every vessel open, 0.0% of the tissue is hypoxic (below 7.0 mmHg)
+  holds  row 100: 0.0 (0.0-0.0), 0 of 16, hypoxic 0.0
+         got: 0.0 (0.0-0.0), 0 of 16, hypoxic 0.0
+  holds  row 200: 0.0 (0.0-0.0), 0 of 16, hypoxic 0.0 to 0.5
+         got: 0.0 (0.0-0.0), 0 of 16, hypoxic 0.0
+  holds  row 250: 0.0 (0.0-0.0), 0 of 16, hypoxic 0.2 to 2.5
+         got: 0.0 (0.0-0.0), 0 of 16, hypoxic 0.5
+  holds  row 300: mean prints 0.0 or 0.1; at most 2 draws; hypoxic 4.5 to 11.5
+         got: 0.0 (0.0-0.0), 0 of 16, hypoxic 6.4
+  holds  row 350: mean 0.2 to 1.8; 1 to 4 draws; largest 1 to 14; hypoxic 15 to 25
+         got: 0.8 (0.0-7.3), 3 of 16, hypoxic 17.8
+  holds  row 400: mean 1.9 to 4.7; 2 to 5 draws; largest 23 to 40; hypoxic 20 to 33.5
+         got: 3.4 (0.0-34.9), 3 of 16, hypoxic 23.3
+  holds  row 500: mean 5.5 to 11.3; 7 to 14 draws; largest 28 to 42; hypoxic 37 to 49
+         got: 8.6 (0.0-36.6), 12 of 16, hypoxic 39.8
+  holds  row 600: mean 17 to 26.5; 12 to 16 draws; smallest 0.0 or 0.1; largest 75 to 83; hypoxic 43 to 52
+         got: 22.8 (0.0-78.1), 15 of 16, hypoxic 45.6
+  holds  bins 0 to 10 ... 40 to 50: 0.0 (0.0-0.0) in all five
+         got: 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0), 0.0 (0.0-0.0)
+  holds  bin 50 to 60: mean 0.0 to 1.5, largest at most 8
+         got: 1.0 (0.0-5.8)
+  holds  bin 60 to 80: mean 2.8 to 7.8, largest 14 to 30
+         got: 5.4 (0.0-21.6)
+  holds  bin 80 to 100: mean 27 to 37, largest 75 to 83
+         got: 31.9 (0.0-78.1)
+  holds  with 9 or 10 blocked (17 sets): mean 0.0 to 0.5, largest at most 8
+         got: 0.3% (0.0-5.2), 17 sets
+  holds  0 to 3 blocked neighbours: 0.0 (0.0-0.0) and 0 cases
+         got: 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0, 0.0 (0.0-0.0) / 0
+  holds  4 blocked neighbours: mean prints 0.0 or 0.1; largest at most 3.2 (one estimate) / 7.5 (the other); 3 to 22 of 224 cases
+         got: 0.0 (0.0-2.3), 11 of 224  [inside the tighter 3.2 too]
+  holds  5 blocked neighbours: mean 4.5 to 15; largest at most 40.0; 74 to 164 of 224 cases
+         got: 9.0 (0.0-38.2), 126 of 224
+  holds  6 blocked neighbours: mean 70 to 92; 98 to 109 of the 109 cases
+         got: 80.8 (0.0-100.0), 102 of 109
+  holds  necrosis in the territory of an open vessel: in 0 of the 127 distinct sets
+         got: necrosis in the territory of an open vessel: in 0 of the 127 distinct sets
+  holds  4 of 4 checks passed
+         got: 4 of 4 checks passed
+  holds  no FAIL line anywhere in RUN 2
+         got: 4 PASS, 0 FAIL
+
+=== section 5 ===
+  holds  half blocked: 0.0% at 78 um where the same sets gave 0.6% (default) and 33.1% (rat) at 140 um
+         got: 140 um saved: 0.6% (0.0-12.0) and 33.1% (23.6-41.9); 78 um: 0.0% (0.0-0.0) and 0.3% (0.0-5.2)
+
+63 items checked, 63 hold, 0 miss

@@ -12,5 +12,11 @@ and it has not been reviewed.
       julia --project=. refs/array_measured_more_draws_working/estimate.jl
 
 - `estimate.out` is what it printed before any of the four runs was made.
+- `check_runs.py` sets the four outputs, once they were made, against the prediction item by item,
+  and `check_runs.txt` is what it printed: no item misses. It was written after the runs (the
+  prediction was committed before them), reads the saved outputs in `expected/` and needs Python
+  only:
+
+      python3 -I refs/array_measured_more_draws_working/check_runs.py expected
 
 Where this material and the prediction disagree, the prediction is what was committed before the run.
