@@ -646,6 +646,65 @@ julia --project=. test\regress.jl check step3_array_78_cv0.7_n160 step3_array_78
 
 Expect six lines that read `same     identical` and, at the end, `6 same`.
 
+### The rule on two mapped tumor networks, in three dimensions (four runs; 12 to 99 minutes of oxygen solves each)
+
+The array above is a regular lattice, and its shear rates are drawn from an assumed distribution.
+These runs put the same rule and the same oxygen equations on two networks that were mapped in
+living tumors, with the flows that come with the maps: a rat mammary carcinoma (61 vessels) and a
+human squamous carcinoma grown in a mouse (295 vessels). Neither is a glioblastoma. The two network
+files are not in this folder and are not part of HemoOS. They come with T. W. Secomb's Green's
+function programs, which may be used non-commercially with acknowledgement. Fetch them once, beside
+the HemoOS folder:
+
+```powershell
+cd ..
+git clone https://github.com/secomb/GreensV4
+cd HemoOS
+```
+
+Then one run for each network and each set of oxygen values:
+
+```powershell
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor1998\network.dat
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor1998\network.dat measured
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor_FaDu1012\network.dat
+julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor_FaDu1012\network.dat measured
+```
+
+Each ends `9 of 9 checks passed`. In the first table of part 5 (the abstract's rule at the flows as
+written in the file) the rows for a TF length of 350 um read, in the order of the commands:
+
+```
+    350         63.0        9 (14.8%)     16.7       2         6.8             23.5             1.5         0.0              9.1         0.0
+    350         63.0        9 (14.8%)     16.7       2         6.8             23.5             21.2        12.6             39.0        15.2
+    350         63.0        43 (14.6%)    16.1       20        8.8             24.9             0.0         0.0              0.0         0.0
+    350         63.0        43 (14.6%)    16.1       20        8.8             24.9             0.6         0.0              20.0        0.1
+```
+
+The columns are the TF length, the threshold, the vessels clotted and their share of the vessel
+length, the vessels the clots leave without blood and their share, the length without supply, the
+tissue necrotic in the whole box and away from its sides, the tissue hypoxic, and the tissue
+necrotic with the clotted vessels alone.
+
+What the four were expected to print was written down and committed before the first was run
+(`refs\network3d_prediction.md`); `refs\network3d_results.md` sets what they printed on
+28 December 2026 beside it. On the Windows machine with `-t 4` the oxygen solves took about 26,
+12, 99 and 41 minutes, in the order of the commands; the runs were not timed as a whole.
+The third was made beside a second copy of itself, which slowed it (the results note says how).
+The prediction puts the two runs on the larger network at about 15 million cells and 1 GB each.
+
+These four are not part of `test\regress.jl check`, whose rows are run from this folder alone. To
+set a report beside its saved copy:
+
+```powershell
+julia --project=. test\regress.jl compare results\network3d_tumor1998.txt refs\network3d_working\runs\network3d_tumor1998.txt
+julia --project=. test\regress.jl compare results\network3d_tumor1998_measured.txt refs\network3d_working\runs\network3d_tumor1998_measured.txt
+julia --project=. test\regress.jl compare results\network3d_tumor_fadu1012.txt refs\network3d_working\runs\network3d_tumor_fadu1012.txt
+julia --project=. test\regress.jl compare results\network3d_tumor_fadu1012_measured.txt refs\network3d_working\runs\network3d_tumor_fadu1012_measured.txt
+```
+
+Expect `same: identical` each time.
+
 ### Cross-check against published numbers (about 5 to 15 minutes)
 
 ```powershell

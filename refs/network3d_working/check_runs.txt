@@ -1,0 +1,231 @@
+The outputs of scripts/rule_in_network3d.jl against network3d_prediction.md
+(what decides it, from the note: section 1 reads as given; section 2 within 2.0 points for a necrotic and 2.5 for a hypoxic figure; each run ends 9 of 9 checks passed)
+
+=== RUN R1: Tumor1998, default oxygen values, cells of 2.0 um ===
+  read from network3d_tumor1998.txt
+section 1 of the note, firm
+  part 1, the network: 7 of 7 lines read as given
+  the PASS lines of part 1: four, as given; largest imbalance 0.2%, as given
+  part 3, the grid and one vessel alone: 14 of 14 as given
+  part 5, the columns that do not depend on oxygen (four tables, eight TF lengths): 196 of 196 as given
+  part 6, other readings of the rule: 22 of 22 lines read as given
+  part 7 begins "the 34 distinct sets solved", as given
+section 2 of the note, expected from cells of 5 um: every necrotic figure within 2.0 points, every hypoxic figure within 2.5
+  every vessel open (note -> run): necrotic 0.0 -> 0.0 (0.0); hypoxic 0.0 -> 0.0 (0.0); away from the sides 0.0 -> 0.0 (0.0) and 0.0 -> 0.0 (0.0)
+  the rule (note -> run, difference):    necrotic | away from sides | hypoxic | clots alone
+    A written 100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 200   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 250   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 300   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 350   1.5 -> 1.5 (0.0) | 0.0 -> 0.0 (0.0) | 9.2 -> 9.1 (-0.1) | 0.0 -> 0.0 (0.0)
+    A written 400   1.7 -> 1.6 (-0.1) | 0.1 -> 0.0 (-0.1) | 9.3 -> 9.3 (0.0) | 0.1 -> 0.1 (0.0)
+    A written 500   1.7 -> 1.6 (-0.1) | 0.1 -> 0.0 (-0.1) | 9.3 -> 9.3 (0.0) | 0.1 -> 0.1 (0.0)
+    A written 600   1.7 -> 1.7 (0.0) | 0.1 -> 0.1 (0.0) | 10.1 -> 10.1 (0.0) | 0.1 -> 0.1 (0.0)
+    W written 100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 200   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 250   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 300   2.2 -> 2.2 (0.0) | 0.2 -> 0.1 (-0.1) | 9.8 -> 9.7 (-0.1) | 0.0 -> 0.0 (0.0)
+    W written 350   2.2 -> 2.2 (0.0) | 0.2 -> 0.1 (-0.1) | 9.8 -> 9.7 (-0.1) | 0.2 -> 0.1 (-0.1)
+    W written 400   2.3 -> 2.2 (-0.1) | 0.2 -> 0.1 (-0.1) | 9.9 -> 9.8 (-0.1) | 2.1 -> 2.0 (-0.1)
+    W written 500   3.1 -> 3.0 (-0.1) | 0.4 -> 0.4 (0.0) | 18.1 -> 18.0 (-0.1) | 2.2 -> 2.2 (0.0)
+    W written 600   26.0 -> 25.9 (-0.1) | 17.3 -> 17.1 (-0.2) | 25.6 -> 25.7 (+0.1) | 6.1 -> 6.3 (+0.2)
+    A factor  100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  200   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  250   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  300   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  350   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  400   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  500   1.5 -> 1.5 (0.0) | 0.0 -> 0.0 (0.0) | 9.2 -> 9.1 (-0.1) | 0.0 -> 0.0 (0.0)
+    A factor  600   1.7 -> 1.6 (-0.1) | 0.1 -> 0.0 (-0.1) | 9.3 -> 9.3 (0.0) | 0.1 -> 0.1 (0.0)
+    W factor  100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W factor  200   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W factor  250   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W factor  300   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W factor  350   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W factor  400   2.2 -> 2.2 (0.0) | 0.2 -> 0.1 (-0.1) | 9.8 -> 9.7 (-0.1) | 0.0 -> 0.0 (0.0)
+    W factor  500   2.3 -> 2.2 (-0.1) | 0.2 -> 0.1 (-0.1) | 9.8 -> 9.8 (0.0) | 2.1 -> 2.0 (-0.1)
+    W factor  600   2.9 -> 2.9 (0.0) | 0.4 -> 0.4 (0.0) | 14.0 -> 13.9 (-0.1) | 2.2 -> 2.2 (0.0)
+  the largest differences: necrotic -0.10 (own-width rule, flows as written, 600 um of TF, necrotic); away from sides -0.20 (own-width rule, flows as written, 600 um of TF, away from sides); hypoxic -0.10 (own-width rule, flows as written, 300 um of TF, hypoxic); clots alone +0.20 (own-width rule, flows as written, 600 um of TF, clots alone)
+  128 of 128 figures of the four tables within the tolerance
+the end of the run
+  last line: 9 of 9 checks passed; 9 PASS lines and 0 FAIL lines
+besides, which decides nothing
+  the report as far as part 3 against the lines seen on cells of 2 um before the runs (grid2um/tumor1998_default.txt): all 28 lines identical
+  the report against itself (part 7 holds every row of part 5, the 'drawn' lines repeat the 350 um rows, the counts of sets agree): consistent
+RUN R1: 381 items checked, 381 hold, 0 miss
+
+=== RUN R2: Tumor1998, rat oxygen values, cells of 2.0 um ===
+  read from network3d_tumor1998_measured.txt
+section 1 of the note, firm
+  part 1, the network: 7 of 7 lines read as given
+  the PASS lines of part 1: four, as given; largest imbalance 0.2%, as given
+  part 3, the grid and one vessel alone: 14 of 14 as given
+  part 5, the columns that do not depend on oxygen (four tables, eight TF lengths): 196 of 196 as given
+  part 6, other readings of the rule: 22 of 22 lines read as given
+  part 7 begins "the 34 distinct sets solved", as given
+section 2 of the note, expected from cells of 4 um: every necrotic figure within 2.0 points, every hypoxic figure within 2.5
+  every vessel open (note -> run): necrotic 5.06 -> 4.96 (-0.10); hypoxic 35.22 -> 34.69 (-0.53); away from the sides 0.7 -> 0.73 (+0.03) and 28.46 -> 28.14 (-0.32)
+  the rule (note -> run, difference):    necrotic | away from sides | hypoxic | clots alone
+    A written 100   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.1 -> 37.4 (-0.7) | 5.6 -> 5.5 (-0.1)
+    A written 200   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.2 -> 37.6 (-0.6) | 5.6 -> 5.5 (-0.1)
+    A written 250   5.7 -> 5.6 (-0.1) | 0.8 -> 0.8 (0.0) | 38.4 -> 37.7 (-0.7) | 5.7 -> 5.6 (-0.1)
+    A written 300   8.4 -> 8.2 (-0.2) | 2.4 -> 2.4 (0.0) | 41.0 -> 40.4 (-0.6) | 8.4 -> 8.2 (-0.2)
+    A written 350   21.7 -> 21.2 (-0.5) | 12.7 -> 12.6 (-0.1) | 39.1 -> 39.0 (-0.1) | 15.7 -> 15.2 (-0.5)
+    A written 400   22.9 -> 22.5 (-0.4) | 13.7 -> 13.5 (-0.2) | 40.4 -> 40.2 (-0.2) | 18.4 -> 17.8 (-0.6)
+    A written 500   22.9 -> 22.5 (-0.4) | 13.7 -> 13.5 (-0.2) | 40.4 -> 40.2 (-0.2) | 18.4 -> 17.8 (-0.6)
+    A written 600   24.8 -> 24.3 (-0.5) | 14.5 -> 14.4 (-0.1) | 40.7 -> 40.6 (-0.1) | 18.4 -> 17.9 (-0.5)
+    W written 100   5.7 -> 5.6 (-0.1) | 0.8 -> 0.8 (0.0) | 38.2 -> 37.6 (-0.6) | 5.7 -> 5.6 (-0.1)
+    W written 200   7.5 -> 7.4 (-0.1) | 1.9 -> 1.9 (0.0) | 40.6 -> 39.9 (-0.7) | 6.7 -> 6.6 (-0.1)
+    W written 250   8.7 -> 8.6 (-0.1) | 2.7 -> 2.8 (+0.1) | 41.5 -> 40.9 (-0.6) | 6.9 -> 6.7 (-0.2)
+    W written 300   23.7 -> 23.2 (-0.5) | 14.8 -> 14.7 (-0.1) | 39.8 -> 39.6 (-0.2) | 9.9 -> 9.7 (-0.2)
+    W written 350   23.7 -> 23.2 (-0.5) | 14.8 -> 14.7 (-0.1) | 39.8 -> 39.6 (-0.2) | 18.8 -> 18.3 (-0.5)
+    W written 400   23.9 -> 23.4 (-0.5) | 15.0 -> 14.8 (-0.2) | 40.4 -> 40.3 (-0.1) | 22.7 -> 22.3 (-0.4)
+    W written 500   35.8 -> 35.5 (-0.3) | 25.8 -> 25.9 (+0.1) | 38.4 -> 38.4 (0.0) | 23.1 -> 22.7 (-0.4)
+    W written 600   60.0 -> 60.0 (0.0) | 52.5 -> 52.7 (+0.2) | 27.1 -> 27.0 (-0.1) | 36.9 -> 36.7 (-0.2)
+    A factor  100   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.1 -> 37.4 (-0.7) | 5.6 -> 5.5 (-0.1)
+    A factor  200   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.1 -> 37.4 (-0.7) | 5.6 -> 5.5 (-0.1)
+    A factor  250   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.1 -> 37.4 (-0.7) | 5.6 -> 5.5 (-0.1)
+    A factor  300   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.2 -> 37.6 (-0.6) | 5.6 -> 5.5 (-0.1)
+    A factor  350   8.4 -> 8.2 (-0.2) | 2.4 -> 2.4 (0.0) | 40.6 -> 40.0 (-0.6) | 8.4 -> 8.2 (-0.2)
+    A factor  400   8.4 -> 8.2 (-0.2) | 2.4 -> 2.4 (0.0) | 41.0 -> 40.4 (-0.6) | 8.4 -> 8.2 (-0.2)
+    A factor  500   21.7 -> 21.3 (-0.4) | 12.8 -> 12.6 (-0.2) | 39.5 -> 39.3 (-0.2) | 15.7 -> 15.2 (-0.5)
+    A factor  600   22.9 -> 22.5 (-0.4) | 13.7 -> 13.5 (-0.2) | 40.4 -> 40.2 (-0.2) | 18.4 -> 17.8 (-0.6)
+    W factor  100   5.6 -> 5.5 (-0.1) | 0.8 -> 0.8 (0.0) | 38.1 -> 37.4 (-0.7) | 5.6 -> 5.5 (-0.1)
+    W factor  200   5.7 -> 5.6 (-0.1) | 0.8 -> 0.8 (0.0) | 38.2 -> 37.6 (-0.6) | 5.7 -> 5.6 (-0.1)
+    W factor  250   7.5 -> 7.4 (-0.1) | 1.9 -> 1.9 (0.0) | 40.6 -> 39.9 (-0.7) | 6.7 -> 6.6 (-0.1)
+    W factor  300   7.5 -> 7.4 (-0.1) | 1.9 -> 1.9 (0.0) | 40.6 -> 39.9 (-0.7) | 6.7 -> 6.6 (-0.1)
+    W factor  350   8.7 -> 8.6 (-0.1) | 2.7 -> 2.8 (+0.1) | 41.5 -> 40.9 (-0.6) | 6.9 -> 6.7 (-0.2)
+    W factor  400   23.7 -> 23.2 (-0.5) | 14.8 -> 14.7 (-0.1) | 39.8 -> 39.6 (-0.2) | 9.9 -> 9.7 (-0.2)
+    W factor  500   23.8 -> 23.4 (-0.4) | 15.0 -> 14.8 (-0.2) | 40.0 -> 39.9 (-0.1) | 22.7 -> 22.2 (-0.5)
+    W factor  600   32.0 -> 31.6 (-0.4) | 22.5 -> 22.4 (-0.1) | 40.1 -> 40.1 (0.0) | 23.0 -> 22.6 (-0.4)
+  the largest differences: necrotic -0.50 (abstract's rule, flows as written, 350 um of TF, necrotic); away from sides +0.20 (own-width rule, flows as written, 600 um of TF, away from sides); hypoxic -0.70 (abstract's rule, flows as written, 100 um of TF, hypoxic); clots alone -0.60 (abstract's rule, flows as written, 400 um of TF, clots alone)
+  128 of 128 figures of the four tables within the tolerance
+the end of the run
+  last line: 9 of 9 checks passed; 9 PASS lines and 0 FAIL lines
+besides, which decides nothing
+  the report as far as part 3 against the lines seen on cells of 2 um before the runs (grid2um/tumor1998_measured.txt): all 28 lines identical
+  section 3 of the note, the three sets solved on 2 um before the runs: 8 of 8 figures the same (note 4.96, 34.69, 0.73, 28.14, 5.5, 37.4, 8.2, 40.0; run 4.96, 34.69, 0.73, 28.14, 5.5, 37.4, 8.2, 40.0)
+  the report against itself (part 7 holds every row of part 5, the 'drawn' lines repeat the 350 um rows, the counts of sets agree): consistent
+RUN R2: 381 items checked, 381 hold, 0 miss
+
+=== RUN F1: Tumor_FaDu1012, default oxygen values, cells of 2.0 um ===
+  read from network3d_tumor_fadu1012.txt
+section 1 of the note, firm
+  part 1, the network: 7 of 7 lines read as given
+  the PASS lines of part 1: four, as given; largest imbalance 0.001%, as given
+  part 3, the grid and one vessel alone: 14 of 14 as given
+  part 5, the columns that do not depend on oxygen (four tables, eight TF lengths): 196 of 196 as given
+  part 6, other readings of the rule: 22 of 22 lines read as given
+  part 7 begins "the 60 distinct sets solved", as given
+section 2 of the note, expected from cells of 6 um: every necrotic figure within 2.0 points, every hypoxic figure within 2.5
+  every vessel open (note -> run): necrotic 0.0 -> 0.0 (0.0); hypoxic 0.0 -> 0.0 (0.0); away from the sides 0.0 -> 0.0 (0.0) and 0.0 -> 0.0 (0.0)
+  the rule (note -> run, difference):    necrotic | away from sides | hypoxic | clots alone
+    A written 100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 200   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 250   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 300   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 350   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 400   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 500   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.1 -> 0.1 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 600   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.2 -> 0.2 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 200   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 250   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 300   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 350   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 400   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 500   9.3 -> 9.2 (-0.1) | 7.5 -> 7.3 (-0.2) | 7.7 -> 7.7 (0.0) | 0.0 -> 0.0 (0.0)
+    W written 600   12.6 -> 12.4 (-0.2) | 8.4 -> 8.1 (-0.3) | 12.7 -> 12.6 (-0.1) | 0.0 -> 0.0 (0.0)
+    A factor  100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 0.2 -> 0.2 (0.0) | 0.0 -> 0.0 (0.0)
+    A factor  200   68.9 -> 68.2 (-0.7) | 69.2 -> 68.4 (-0.8) | 14.3 -> 14.8 (+0.5) | 2.2 -> 2.3 (+0.1)
+    A factor  250   76.2 -> 75.9 (-0.3) | 77.8 -> 77.5 (-0.3) | 9.7 -> 10.0 (+0.3) | 9.4 -> 9.2 (-0.2)
+    A factor  300   77.2 -> 77.0 (-0.2) | 78.8 -> 78.6 (-0.2) | 9.6 -> 9.9 (+0.3) | 15.7 -> 15.7 (0.0)
+    A factor  350   77.9 -> 77.6 (-0.3) | 79.5 -> 79.2 (-0.3) | 9.6 -> 9.8 (+0.2) | 20.8 -> 20.7 (-0.1)
+    A factor  400   77.9 -> 77.6 (-0.3) | 79.5 -> 79.2 (-0.3) | 9.6 -> 9.8 (+0.2) | 24.1 -> 24.1 (0.0)
+    A factor  500   84.7 -> 84.7 (0.0) | 85.9 -> 86.0 (+0.1) | 6.3 -> 6.4 (+0.1) | 39.7 -> 40.1 (+0.4)
+    A factor  600   87.5 -> 87.5 (0.0) | 88.5 -> 88.6 (+0.1) | 6.9 -> 7.0 (+0.1) | 46.9 -> 47.4 (+0.5)
+    W factor  100   17.1 -> 16.8 (-0.3) | 12.1 -> 11.6 (-0.5) | 14.2 -> 14.1 (-0.1) | 0.0 -> 0.0 (0.0)
+    W factor  200   83.7 -> 83.7 (0.0) | 85.0 -> 85.1 (+0.1) | 5.3 -> 5.3 (0.0) | 9.9 -> 10.6 (+0.7)
+    W factor  250   88.2 -> 88.2 (0.0) | 88.1 -> 88.1 (0.0) | 7.0 -> 7.0 (0.0) | 21.4 -> 21.7 (+0.3)
+    W factor  300   88.2 -> 88.2 (0.0) | 88.1 -> 88.1 (0.0) | 7.0 -> 7.0 (0.0) | 23.2 -> 23.7 (+0.5)
+    W factor  350   90.8 -> 90.8 (0.0) | 90.2 -> 90.2 (0.0) | 6.1 -> 6.1 (0.0) | 41.6 -> 42.0 (+0.4)
+    W factor  400   90.8 -> 90.8 (0.0) | 90.2 -> 90.2 (0.0) | 6.1 -> 6.1 (0.0) | 49.7 -> 50.0 (+0.3)
+    W factor  500   100.0 -> 100.0 (0.0) | 100.0 -> 100.0 (0.0) | 0.0 -> 0.0 (0.0) | 51.2 -> 51.9 (+0.7)
+    W factor  600   100.0 -> 100.0 (0.0) | 100.0 -> 100.0 (0.0) | 0.0 -> 0.0 (0.0) | 67.8 -> 68.9 (+1.1)
+  the largest differences: necrotic -0.70 (abstract's rule, flows times the factor, 200 um of TF, necrotic); away from sides -0.80 (abstract's rule, flows times the factor, 200 um of TF, away from sides); hypoxic +0.50 (abstract's rule, flows times the factor, 200 um of TF, hypoxic); clots alone +1.10 (own-width rule, flows times the factor, 600 um of TF, clots alone)
+  128 of 128 figures of the four tables within the tolerance
+the end of the run
+  last line: 9 of 9 checks passed; 9 PASS lines and 0 FAIL lines
+besides, which decides nothing
+  the report as far as part 3 against the lines seen on cells of 2 um before the runs (grid2um/tumor_fadu1012_default.txt): all 28 lines identical
+  the report against itself (part 7 holds every row of part 5, the 'drawn' lines repeat the 350 um rows, the counts of sets agree): consistent
+RUN F1: 381 items checked, 381 hold, 0 miss
+
+=== RUN F2: Tumor_FaDu1012, rat oxygen values, cells of 2.0 um ===
+  read from network3d_tumor_fadu1012_measured.txt
+section 1 of the note, firm
+  part 1, the network: 7 of 7 lines read as given
+  the PASS lines of part 1: four, as given; largest imbalance 0.001%, as given
+  part 3, the grid and one vessel alone: 14 of 14 as given
+  part 5, the columns that do not depend on oxygen (four tables, eight TF lengths): 196 of 196 as given
+  part 6, other readings of the rule: 22 of 22 lines read as given
+  part 7 begins "the 60 distinct sets solved", as given
+section 2 of the note, expected from cells of 5 um: every necrotic figure within 2.0 points, every hypoxic figure within 2.5
+  every vessel open (note -> run): necrotic 0.0 -> 0.0 (0.0); hypoxic 9.65 -> 9.64 (-0.01); away from the sides 0.0 -> 0.0 (0.0) and 7.69 -> 7.69 (0.00)
+  the rule (note -> run, difference):    necrotic | away from sides | hypoxic | clots alone
+    A written 100   0.0 -> 0.0 (0.0) | 0.0 -> 0.0 (0.0) | 10.9 -> 10.9 (0.0) | 0.0 -> 0.0 (0.0)
+    A written 200   0.5 -> 0.5 (0.0) | 0.0 -> 0.0 (0.0) | 15.7 -> 15.7 (0.0) | 0.1 -> 0.1 (0.0)
+    A written 250   0.5 -> 0.5 (0.0) | 0.0 -> 0.0 (0.0) | 18.1 -> 18.0 (-0.1) | 0.1 -> 0.1 (0.0)
+    A written 300   0.5 -> 0.5 (0.0) | 0.0 -> 0.0 (0.0) | 19.3 -> 19.3 (0.0) | 0.1 -> 0.1 (0.0)
+    A written 350   0.6 -> 0.6 (0.0) | 0.0 -> 0.0 (0.0) | 20.1 -> 20.0 (-0.1) | 0.1 -> 0.1 (0.0)
+    A written 400   2.3 -> 2.4 (+0.1) | 0.9 -> 0.9 (0.0) | 24.1 -> 24.0 (-0.1) | 0.5 -> 0.5 (0.0)
+    A written 500   8.0 -> 8.0 (0.0) | 5.6 -> 5.7 (+0.1) | 32.3 -> 32.2 (-0.1) | 1.2 -> 1.3 (+0.1)
+    A written 600   9.0 -> 9.1 (+0.1) | 6.6 -> 6.6 (0.0) | 34.6 -> 34.5 (-0.1) | 1.8 -> 1.9 (+0.1)
+    W written 100   0.3 -> 0.3 (0.0) | 0.0 -> 0.0 (0.0) | 12.6 -> 12.6 (0.0) | 0.1 -> 0.1 (0.0)
+    W written 200   1.0 -> 1.0 (0.0) | 0.0 -> 0.0 (0.0) | 16.3 -> 16.3 (0.0) | 0.3 -> 0.3 (0.0)
+    W written 250   1.7 -> 1.7 (0.0) | 0.1 -> 0.1 (0.0) | 19.6 -> 19.5 (-0.1) | 0.8 -> 0.8 (0.0)
+    W written 300   1.8 -> 1.7 (-0.1) | 0.1 -> 0.1 (0.0) | 19.9 -> 19.8 (-0.1) | 0.9 -> 0.9 (0.0)
+    W written 350   1.8 -> 1.8 (0.0) | 0.1 -> 0.1 (0.0) | 22.5 -> 22.5 (0.0) | 0.9 -> 0.9 (0.0)
+    W written 400   2.0 -> 1.9 (-0.1) | 0.1 -> 0.1 (0.0) | 25.4 -> 25.3 (-0.1) | 0.9 -> 0.9 (0.0)
+    W written 500   22.6 -> 22.5 (-0.1) | 19.4 -> 19.4 (0.0) | 28.2 -> 28.1 (-0.1) | 2.5 -> 2.6 (+0.1)
+    W written 600   33.8 -> 33.7 (-0.1) | 29.4 -> 29.3 (-0.1) | 31.6 -> 31.5 (-0.1) | 5.1 -> 5.4 (+0.3)
+    A factor  100   11.6 -> 11.5 (-0.1) | 9.7 -> 9.7 (0.0) | 43.6 -> 43.4 (-0.2) | 2.0 -> 2.1 (+0.1)
+    A factor  200   84.0 -> 83.8 (-0.2) | 84.7 -> 84.6 (-0.1) | 10.2 -> 10.3 (+0.1) | 29.9 -> 30.5 (+0.6)
+    A factor  250   87.3 -> 87.2 (-0.1) | 88.1 -> 88.0 (-0.1) | 8.0 -> 8.0 (0.0) | 44.4 -> 44.5 (+0.1)
+    A factor  300   88.4 -> 88.4 (0.0) | 89.0 -> 89.0 (0.0) | 7.8 -> 7.8 (0.0) | 51.3 -> 51.5 (+0.2)
+    A factor  350   89.1 -> 89.1 (0.0) | 89.4 -> 89.4 (0.0) | 7.7 -> 7.7 (0.0) | 56.9 -> 57.0 (+0.1)
+    A factor  400   89.1 -> 89.1 (0.0) | 89.4 -> 89.4 (0.0) | 7.7 -> 7.7 (0.0) | 61.8 -> 62.0 (+0.2)
+    A factor  500   92.8 -> 92.7 (-0.1) | 92.1 -> 92.1 (0.0) | 5.2 -> 5.2 (0.0) | 70.0 -> 70.2 (+0.2)
+    A factor  600   94.9 -> 94.9 (0.0) | 94.4 -> 94.4 (0.0) | 4.1 -> 4.1 (0.0) | 73.8 -> 74.1 (+0.3)
+    W factor  100   39.8 -> 39.7 (-0.1) | 34.3 -> 34.2 (-0.1) | 30.1 -> 30.1 (0.0) | 5.3 -> 5.5 (+0.2)
+    W factor  200   91.0 -> 91.1 (+0.1) | 91.3 -> 91.3 (0.0) | 6.1 -> 6.1 (0.0) | 44.9 -> 46.1 (+1.2)
+    W factor  250   95.3 -> 95.2 (-0.1) | 94.3 -> 94.2 (-0.1) | 3.6 -> 3.6 (0.0) | 55.4 -> 55.7 (+0.3)
+    W factor  300   95.3 -> 95.2 (-0.1) | 94.3 -> 94.2 (-0.1) | 3.6 -> 3.6 (0.0) | 60.2 -> 60.6 (+0.4)
+    W factor  350   96.7 -> 96.6 (-0.1) | 95.9 -> 95.8 (-0.1) | 2.8 -> 2.8 (0.0) | 70.5 -> 70.8 (+0.3)
+    W factor  400   96.7 -> 96.6 (-0.1) | 95.9 -> 95.8 (-0.1) | 2.8 -> 2.8 (0.0) | 76.3 -> 76.5 (+0.2)
+    W factor  500   100.0 -> 100.0 (0.0) | 100.0 -> 100.0 (0.0) | 0.0 -> 0.0 (0.0) | 78.8 -> 79.2 (+0.4)
+    W factor  600   100.0 -> 100.0 (0.0) | 100.0 -> 100.0 (0.0) | 0.0 -> 0.0 (0.0) | 84.9 -> 85.2 (+0.3)
+  the largest differences: necrotic -0.20 (abstract's rule, flows times the factor, 200 um of TF, necrotic); away from sides -0.10 (abstract's rule, flows times the factor, 200 um of TF, away from sides); hypoxic -0.20 (abstract's rule, flows times the factor, 100 um of TF, hypoxic); clots alone +1.20 (own-width rule, flows times the factor, 200 um of TF, clots alone)
+  128 of 128 figures of the four tables within the tolerance
+the end of the run
+  last line: 9 of 9 checks passed; 9 PASS lines and 0 FAIL lines
+besides, which decides nothing
+  the report as far as part 3 against the lines seen on cells of 2 um before the runs (grid2um/tumor_fadu1012_measured.txt): all 28 lines identical
+  the report against itself (part 7 holds every row of part 5, the 'drawn' lines repeat the 350 um rows, the counts of sets agree): consistent
+RUN F2: 381 items checked, 381 hold, 0 miss
+
+=== the runs together ===
+  RUNs R1 and R2, the same network: parts 1 and 6 identical, the oxygen-free columns of part 5 identical
+  RUNs F1 and F2, the same network: parts 1 and 6 identical, the oxygen-free columns of part 5 identical
+  with 350 um of TF and the abstract's rule (as the runs printed it):
+    run  network, oxygen values       flows (nl/min)             clotted       more left without blood   necrotic %   away from sides %   hypoxic %   every vessel open: necrotic %, hypoxic %
+    R1   rat network, default values  as written (30.0)          9 (14.8%)     2                         1.5          0.0                 9.1         0.0, 0.0
+    R1   rat network, default values  times the factor (40.0)    6 (9.8%)      0                         0.0          0.0                 0.0         0.0, 0.0
+    R2   rat network, rat values      as written (30.0)          9 (14.8%)     2                         21.2         12.6                39.0        4.96, 34.69
+    R2   rat network, rat values      times the factor (40.0)    6 (9.8%)      0                         8.2          2.4                 40.0        4.96, 34.69
+    F1   FaDu, default values         as written (230.37)        43 (14.6%)    20                        0.0          0.0                 0.0         0.0, 0.0
+    F1   FaDu, default values         times the factor (40.0)    232 (78.6%)   38                        77.6         79.2                9.8         0.0, 0.0
+    F2   FaDu, rat values             as written (230.37)        43 (14.6%)    20                        0.6          0.0                 20.0        0.0, 9.64
+    F2   FaDu, rat values             times the factor (40.0)    232 (78.6%)   38                        89.1         89.4                7.7         0.0, 9.64
+
+all reports: 1524 items checked, 1524 hold, 0 miss

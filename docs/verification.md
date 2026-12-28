@@ -85,6 +85,13 @@ whatever was changed after the review.
   `expected/`: the array at 78 µm with both sets of oxygen values, and the measured oxygen values on
   the draws of the more-draws runs. What each was expected to print had been committed before the
   run; set against those notes item by item, nothing misses. Each of the six rests on that one run.
+- **On 28 December 2026 the rule was run on two mapped tumour networks in three dimensions** on that
+  second machine (`rule_in_network3d.jl`, four runs, cells of 2 µm). What each was expected to print
+  had been committed before the runs; set against that note item by item, nothing misses. The
+  expected oxygen figures came from the same script on coarser cells, so this checks the cell size
+  and the second machine, not the model. The network files are not in the repository and no test
+  reruns these four; their reports are in `refs/network3d_working/runs/`. See
+  `refs/network3d_results.md`.
 - `scripts/aps_summary.jl` rebuilds every number of the APS abstract from the result files, so the whole
   set can be re-derived in seconds.
 

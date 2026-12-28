@@ -101,7 +101,7 @@ APS version's.
 - Martinez-Gonzalez A et al. Bull Math Biol 2012;74:2875-2896. doi:10.1007/s11538-012-9786-1
 - Rong Y et al. J Neuropathol Exp Neurol 2006;65:529-539. doi:10.1097/00005072-200606000-00001
 
-## Added after the submission: the commands for the necrosis table, its rows run again, and six more runs
+## Added after the submission: the commands for the necrosis table, its rows run again, six more runs, and two mapped networks
 
 Nothing in this section was in the abstract or in the methods of 1 December 2026. It is kept apart so
 that the sections above read as they did when they were written; the only change made to them is the
@@ -306,3 +306,20 @@ subsection. Each copy is the text its run printed, and the script writes those s
 file. None has been written on another machine, so each rests on one run. A later run is compared
 with these copies by `julia --project=. test/regress.jl check` followed by the six names without
 `expected/` and `.txt` (the whole line is in `RUN_ON_YOUR_MACHINE.md`).
+
+### The rule on two mapped tumor networks, in three dimensions (28 December 2026)
+
+Among the limits the methods state is that the array is not a flow network. On 28 December 2026 the
+author ran the same rule and the same oxygen equations on two networks that were mapped in living
+tumors, in three dimensions, with the flows that come with the maps (`scripts/rule_in_network3d.jl`,
+four runs on the second machine). These runs are not part of the abstract and change none of its
+numbers. What they were expected to print was committed and pushed before the runs
+(`refs/network3d_prediction.md`, commit 05e72fe). `refs/network3d_results.md` sets what they
+printed beside that note: all 1524 items hold.
+
+With 350 um of TF the abstract's rule closes 9 (14.8%) of the 61 vessels of the one network and
+43 (14.6%) of the 295 of the other at the flows as written, where the array closes about half of its
+vessels (50.7%) by construction. The tissue left necrotic there runs from 0.0% to 89.1% of the
+box with the network, the flow level and the oxygen values. Neither network is a glioblastoma: one
+is a rat mammary carcinoma and the other a human squamous carcinoma grown in a mouse. The limits of
+these runs are in the two notes.

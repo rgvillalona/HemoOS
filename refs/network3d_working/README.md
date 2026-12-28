@@ -1,7 +1,7 @@
-# Working material behind refs/network3d_prediction.md
+# Working material behind refs/network3d_prediction.md and refs/network3d_results.md
 
-Kept so that the prediction can be traced. None of this is part of HemoOS, no test runs it and
-nothing in HemoOS reads it. Nobody but its writer has reviewed it.
+Kept so that the prediction and the result can be traced. None of this is part of HemoOS, no test
+runs it and nothing in HemoOS reads it. Nobody but its writer has reviewed it.
 
 The network files themselves are not here; the prediction says where they come from. Nothing in
 this folder repeats their geometry: the files hold counts, shares and the script's reports.
@@ -33,6 +33,29 @@ this folder repeats their geometry: the files hold counts, shares and the script
   so that no table in it is typed by hand. From this folder:
 
       python3 -I check/n3d_note.py trials python grid2um <out.md>
+
+Added after the four runs of 28 December 2026:
+
+- `runs/` holds the four reports, as `scripts/rule_in_network3d.jl` writes them into `results/`.
+  They were cut out of the text the runs printed in the terminal by `check_runs.py --save`, which
+  sets aside the lines the script prints in the terminal only (the number of threads, and one line
+  for every oxygen solve) and keeps those in `runs/terminal_lines/` under the same names. The
+  tables (`.csv`, `_sets.csv`), the `_vessels.csv` and the figures of the runs are not here.
+  `runs/terminal_lines/second_copy/` holds the terminal lines of the second copy of the run on
+  FaDu with the default values, which was made twice at once (`refs/network3d_results.md` says
+  how). That copy's report was the same byte for byte and is not kept twice.
+- `check_runs.py` sets a report beside the prediction, item by item, and `check_runs.txt` is what
+  it printed for the four. It reads every expected figure and both tolerances from the prediction
+  and holds none of its own. From the top of the repository:
+
+      python3 -I refs/network3d_working/check_runs.py refs/network3d_prediction.md refs/network3d_working refs/network3d_working/runs/*.txt
+
+  What it compares was written, and tried on the trial reports and on reports altered to miss,
+  before any of the four outputs was seen. The altered reports are not kept.
+- `check/n3d_results.py` builds `refs/network3d_results.md` from `check/n3d_results_text.md`, the
+  four reports and the prediction, so that no table or figure in it is typed by hand:
+
+      python3 -I refs/network3d_working/check/n3d_results.py refs/network3d_prediction.md refs/network3d_working refs/network3d_working/runs refs/network3d_results.md
 
 The trial with Windows line endings is not kept: it was made on copies of the two network files
 with every line ending changed, and it wrote the same files as the trial on the files as fetched.
