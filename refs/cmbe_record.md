@@ -159,17 +159,18 @@ What was written down before the runs: the second and third rows of the methods'
 been in this file since its first version (13 December 2026), and the shares with every vessel open,
 which were put in the subsection above on 26 December 2026, before the runs with the measured values.
 
-What each run was compared with:
+What each run was compared with (the commits are named as they have been since 28 December 2026,
+when they were issued again with the author's name on them; no file, date or title changed):
 
-- 16 draws at 140 and 240 um (26 December, commit bfee833): the same, character for character, as
+- 16 draws at 140 and 240 um (26 December, commit a26bc58): the same, character for character, as
   `expected/step3_array_140_cv0.7.txt` and `expected/step3_array_240_cv0.7.txt` (`test/regress.jl
   compare`). The runs at 180 and 220 um were not made again.
-- More draws (26 and 27 December, commit f6c55df): the four means are the second row of the methods'
+- More draws (26 and 27 December, commit bb58396): the four means are the second row of the methods'
   table to the digit. The 160-draw output is byte-identical to one written on 17 December 2026 with
   Julia 1.10.4 on Linux by the script as it was then, changed only to take the draw count and to name
   its files after it (59 minutes, alone on a four-core machine). For the three 88-draw runs the
   repository held no earlier output, so each of those rests on this one run.
-- Measured oxygen values (26 December, commit f6c55df): the four means round to the third row of the
+- Measured oxygen values (26 December, commit bb58396): the four means round to the third row of the
   methods' table. That row is in whole per cent and the 34.5 printed at 140 um is itself rounded to
   one decimal, so the output does not say whether 34 or 35 is the nearer whole number. The shares
   with every vessel open are the ones written down before the runs.

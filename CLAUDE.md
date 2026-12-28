@@ -27,7 +27,19 @@ the first run whatever it says.
   it by hand and say why in the commit.
 - Tune the Hockin-Mann rate constants. They come from BIOMD0000000335 and are checked
   against it.
-- Push to `main`. Work on a `claude/<topic>` branch; the author merges.
+- Push, to any branch. The author makes every push (next section).
+
+## Commits and pushes
+
+The author makes every push. A session commits in its own copy, on a branch named for the
+work, puts the new commits into one file (`git bundle create <name>.bundle origin/main..<branch>`)
+and gives the author that file with the commands that load it and push it. A prediction is on
+record once the author has pushed it, and that push comes before the run.
+
+Commits carry the author's name and the GitHub no-reply address that is on the first commit
+of the repository. They are not signed in a session: a signature made there would not be the
+author's. A commit message says what changed and why and ends there, with no co-author line
+and no link to the session.
 
 ## When a number does move
 
