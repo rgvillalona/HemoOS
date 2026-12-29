@@ -706,9 +706,11 @@ Towards necrosis: three of five links are computed (chemistry, onset, oxygen), o
 model (blockage) and one is assumed (cell death). Towards a tumour: nothing is built yet. The
 next steps, in order: a second-order advection scheme, so that the switch can be used close to
 its threshold; test the fibrin part against the membrane experiment (section 9; done on 29
-December 2026, and it does not agree); platelets, or a published thrombus model in their
-place; cells with oxygen-dependent death and growth, which turns "below 0.7 mmHg" into
-necrosis over time; hypoxia raising TF, which closes the loop; then a vessel network.
+December 2026, and it does not agree; the slower gelation of section 5.5 is set against the
+same experiment next, as a calibration: `refs/fibrin_slower_prediction.md`); platelets, or a
+published thrombus model in their place; cells with oxygen-dependent death and growth, which
+turns "below 0.7 mmHg" into necrosis over time; hypoxia raising TF, which closes the loop;
+then a vessel network.
 
 ## 12. Reproduce
 
@@ -718,4 +720,5 @@ necrosis over time; hypoxia raising TF, which closes the loop; then a vessel net
     julia --project=. scripts\clot_try.jl 350 30 300   (one vessel of your choice and its playback page)
     julia --project=. scripts\fibrin_flux.jl 100 250 10 1e-12     (the membrane experiment; a few minutes)
     julia --project=. -t 4 scripts\fibrin_experiment.jl          (its twelve conditions; about 45 minutes on four cores)
+    julia --project=. -t 4 scripts\fibrin_experiment.jl slower=10   (the same with the slower gelation of 5.5; 10 to 15 minutes)
     start figures\step4_clot.html                    (plays the run back in the browser)

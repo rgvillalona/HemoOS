@@ -9,6 +9,10 @@ in section 4 of the note, and sets each beside the line the Julia script printed
 code with that script.
 
 Part B is not part of that rule. It reads the same twelve rows in a second way, after the fact.
+
+With a third argument, `counts`, it stops after the counts of the rule and leaves out what
+belongs to the first run alone (what the writer expected then, and Part B). That is for the
+report of a later run of the same twelve conditions, such as the one with `slower=10`.
 """
 import math
 import re
@@ -207,6 +211,10 @@ def main():
     line("ratios of the paper's 25 and 45 nM to the model's smallest and largest", (round(25 / lo, 2), round(45 / hi, 2)), (float(t[0]), float(t[1])))
     line("both within a factor of two", "yes" if 0.5 <= 25 / lo <= 2 and 0.5 <= 45 / hi <= 2 else "NO", t[2])
     print()
+
+    if len(sys.argv) > 3 and sys.argv[3] == "counts":
+        print(f"lines that differ from what the script printed: {differs}")
+        return 1 if differs else 0
 
     print("What the writer expected (section 7 of the note) beside what the run gave")
     expected = {k: True for k in keys}                      # True: a thick gel or a blocked channel was expected

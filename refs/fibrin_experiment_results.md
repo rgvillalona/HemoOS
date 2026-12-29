@@ -244,7 +244,9 @@ and one miss among the eight. It is not a result.
    shear rates, which is the slower model at the experiment's lowest release. With them the
    slower case can be read against all twelve conditions by the same marks. That would be a
    calibration, with its one number taken from the step 4 note, and no longer a test. It needs
-   its own note, written and pushed before those runs.
+   its own note, written and pushed before those runs. (That note was written the same day:
+   `refs/fibrin_slower_prediction.md`. It runs the slower model at all twelve conditions,
+   which gives the four missing ones and checks the step above in the experiment's channel.)
 2. **How far the blocking depends on the length computed** (section 3, point 1): the blocked
    runs again with a longer channel after the release stretch.
 3. **The csv file of this run.** It has the fibrin at the wall as a share of the fibrinogen,

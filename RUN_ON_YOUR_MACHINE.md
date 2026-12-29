@@ -971,6 +971,25 @@ Your report should be the same as the one kept from that run:
 julia --project=. test\regress.jl compare results\fibrin_experiment.txt refs\fibrin_experiment_working\runs\fibrin_experiment.txt
 ```
 
+### The same with fibrin forming ten times more slowly (about 10 to 15 minutes on four cores)
+
+```powershell
+julia --project=. -t 4 scripts\fibrin_experiment.jl slower=10
+```
+
+The same twelve conditions with one constant changed: thrombin makes fibrin ten times more
+slowly. This is a calibration, not a test, because the experiment had been seen when the case
+was picked. What is known of the run before it is made, and what may be said of it, is in
+`refs\fibrin_slower_prediction.md`; make the run only after that note and the first result are
+pushed. It writes `results\fibrin_experiment_slower10.txt` and `.csv` and leaves the files of
+the first run alone. The report expected was written down beforehand, so compare:
+
+```powershell
+julia --project=. test\regress.jl compare results\fibrin_experiment_slower10.txt refs\fibrin_experiment_working\slower10_expected.txt
+```
+
+`same: identical` means every line came out as expected.
+
 ### What research step 4 does and does not claim
 
 - In this model, in plasma, with 350 um of tissue factor in a 20 um vessel, a vessel whose

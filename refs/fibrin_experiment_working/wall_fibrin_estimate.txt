@@ -1,0 +1,91 @@
+Steady state with no gel, by marching along the channel. Not the model's code.
+grid: 200 cells across (0.25 um each), steps of 0.5 um along
+gel point: fibrin 1.8 uM in the cell at a wall (20% of the fibrinogen, 9.0 uM)
+
+Largest fibrin in the first um at the releasing wall, the model's constants (kcat 84 1/s):
+  shear  release   window 0-500 um     whole wall, to 750 um    opposite wall   a gel would start
+  1/s              uM     % of F0     uM     % of F0          uM
+  10.0   1e-14     0.47   5.2         0.51   5.6              0.16            no
+  25.0   1e-14     0.17   1.9         0.18   2.0              0.01            no
+  50.0   1e-14     0.08   0.9         0.09   0.9              0.00            no
+  100.0  1e-14     0.04   0.4         0.04   0.5              0.00            no
+  10.0   1e-13     4.10   45.5        4.38   48.7             1.56            yes, in the window
+  25.0   1e-13     1.65   18.4        1.72   19.1             0.07            no
+  50.0   1e-13     0.81   9.0         0.84   9.3              0.00            no
+  100.0  1e-13     0.40   4.4         0.41   4.5              0.00            no
+  10.0   1e-12     10.44  116.0       10.44  116.0            8.17            yes, in the window
+  25.0   1e-12     9.12   101.3       9.12   101.3            0.69            yes, in the window
+  50.0   1e-12     6.25   69.4        6.35   70.6             0.01            yes, in the window
+  100.0  1e-12     3.54   39.3        3.61   40.1             0.00            yes, in the window
+  10.0   1e-11     10.52  116.9       10.52  116.9            8.70            yes, in the window
+  25.0   1e-11     10.53  117.0       10.53  117.0            5.56            yes, in the window
+  50.0   1e-11     10.53  117.0       10.53  117.0            0.15            yes, in the window
+  100.0  1e-11     10.50  116.7       10.50  116.7            0.00            yes, in the window
+
+Checks against what the first run of the model printed
+  thrombin alone at the wall, largest over the release stretch, release 1e-13, nM: 30.2, 21.7, 17.0, 13.4; the model: 29.6, 21.4, 16.8, 13.2
+    largest difference: 1.9%
+  gel or no gel at the release 1e-13, as in the first run (gel at 10 1/s, none at 25, 50, 100): 4 of 4
+    at 25 1/s the estimate is close to the line: 92% of the gel point in the window, 96% at the end of the wall
+
+With a tenth of kcat (8.4 1/s), at ten times each release:
+  shear  release   window 0-500 um     whole wall, to 750 um    opposite wall   a gel would start
+  1/s              uM     % of F0     uM     % of F0          uM
+  10.0   1e-13     0.47   5.2         0.51   5.6              0.16            no
+  25.0   1e-13     0.17   1.9         0.18   2.0              0.01            no
+  50.0   1e-13     0.08   0.9         0.09   0.9              0.00            no
+  100.0  1e-13     0.04   0.4         0.04   0.5              0.00            no
+  10.0   1e-12     4.10   45.5        4.38   48.7             1.56            yes, in the window
+  25.0   1e-12     1.65   18.4        1.72   19.1             0.07            no
+  50.0   1e-12     0.81   9.0         0.84   9.3              0.00            no
+  100.0  1e-12     0.40   4.4         0.41   4.5              0.00            no
+  10.0   1e-11     10.44  116.0       10.44  116.0            8.17            yes, in the window
+  25.0   1e-11     9.12   101.3       9.12   101.3            0.69            yes, in the window
+  50.0   1e-11     6.25   69.4        6.35   70.6             0.01            yes, in the window
+  100.0  1e-11     3.54   39.3        3.61   40.1             0.00            yes, in the window
+  largest difference from the rows above at a tenth of the release: 3.6e-15 uM (a tenth of the rate is a tenth of the release here too)
+
+The one open row of the run with slower=10 (10 1/s, release 1e-13; here: the model's constants at 1e-14)
+  fibrin at the releasing wall: 0.47 uM in the window, 0.51 uM over the whole wall; the gel point is 1.8 uM
+  that is 28% of the gel point; a gel would need 3.5 times as much
+  expected: no gel
+
+What the csv files should show in the column wall_fibrin_percent_of_fibrinogen, if this estimate is right
+  (the column is the largest fibrin in the cells along the releasing wall, as a share of the fibrinogen; it means this only in runs with no gel)
+  first run, release 1e-13, at 25, 50, 100 1/s: 19.1, 9.3, 4.5
+  run with slower=10, release 1e-13, at 10, 25, 50, 100 1/s: 5.6, 2.0, 0.9, 0.5
+  run with slower=10, release 1e-12, at 25, 50, 100 1/s: the first run's three figures
+
+----- the same on the fine grid -----
+Steady state with no gel, by marching along the channel. Not the model's code.
+grid: 400 cells across (0.125 um each), steps of 0.25 um along   [the fine grid; two releases]
+gel point: fibrin 1.8 uM in the cell at a wall (20% of the fibrinogen, 9.0 uM)
+
+Largest fibrin in the first um at the releasing wall, the model's constants (kcat 84 1/s):
+  shear  release   window 0-500 um     whole wall, to 750 um    opposite wall   a gel would start
+  1/s              uM     % of F0     uM     % of F0          uM
+  10.0   1e-14     0.47   5.2         0.51   5.6              0.16            no
+  25.0   1e-14     0.17   1.9         0.18   2.0              0.01            no
+  50.0   1e-14     0.08   0.9         0.09   0.9              0.00            no
+  100.0  1e-14     0.04   0.4         0.04   0.5              0.00            no
+  10.0   1e-13     4.10   45.5        4.38   48.7             1.56            yes, in the window
+  25.0   1e-13     1.65   18.4        1.72   19.1             0.07            no
+  50.0   1e-13     0.81   9.0         0.84   9.3              0.00            no
+  100.0  1e-13     0.40   4.4         0.41   4.5              0.00            no
+
+Checks against what the first run of the model printed
+  thrombin alone at the wall, largest over the release stretch, release 1e-13, nM: 30.2, 21.7, 17.0, 13.4; the model: 29.6, 21.4, 16.8, 13.2
+    largest difference: 1.9%
+  gel or no gel at the release 1e-13, as in the first run (gel at 10 1/s, none at 25, 50, 100): 4 of 4
+    at 25 1/s the estimate is close to the line: 92% of the gel point in the window, 96% at the end of the wall
+
+The one open row of the run with slower=10 (10 1/s, release 1e-13; here: the model's constants at 1e-14)
+  fibrin at the releasing wall: 0.47 uM in the window, 0.51 uM over the whole wall; the gel point is 1.8 uM
+  that is 28% of the gel point; a gel would need 3.5 times as much
+  expected: no gel
+
+What the csv files should show in the column wall_fibrin_percent_of_fibrinogen, if this estimate is right
+  (the column is the largest fibrin in the cells along the releasing wall, as a share of the fibrinogen; it means this only in runs with no gel)
+  first run, release 1e-13, at 25, 50, 100 1/s: 19.1, 9.3, 4.5
+  run with slower=10, release 1e-13, at 10, 25, 50, 100 1/s: 5.6, 2.0, 0.9, 0.5
+  run with slower=10, release 1e-12, at 25, 50, 100 1/s: the first run's three figures

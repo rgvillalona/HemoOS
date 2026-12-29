@@ -1,4 +1,4 @@
-# Working files for the first run of the fibrin test
+# Working files for the fibrin test
 
 `refs/fibrin_experiment_prediction.md` is the rule, pushed before the run (commit f4177f2).
 `refs/fibrin_experiment_results.md` is what the first run gave. This folder holds what that
@@ -17,6 +17,26 @@ Run again from the top of the repository:
 
     python3 -I -B refs/fibrin_experiment_working/check_fibrin_run.py refs/fibrin_experiment_prediction.md refs/fibrin_experiment_working/runs/fibrin_experiment.txt
     julia --project=. refs/fibrin_experiment_working/tenth_rate_is_tenth_release.jl
+
+## For the run with fibrin forming ten times more slowly
+
+`refs/fibrin_slower_prediction.md` says what is known of that run before it is made. These
+files were written with it, before the run:
+
+| File | What it is |
+|---|---|
+| `slower10_expected.jl` | Puts together the report that `scripts/fibrin_experiment.jl slower=10` is expected to write. It runs no simulation: eight rows are the first run's rows one release lower, four are "no gel", and the script's own functions do the counting. It first rebuilds the first run's report from its own rows and stops if that differs from the saved file. |
+| `slower10_expected.txt` | That expected report. |
+| `wall_fibrin_estimate.py` | A separate estimate, in Python, of the fibrin at the walls with no gel (the steady state, marched along the channel). It is not the model's code. It is where "no gel" at the one open row comes from. |
+| `wall_fibrin_estimate.txt` | What it printed, with the two lowest releases repeated on a grid twice as fine. |
+| `check_slower_run.py` | Sets the report of the slower run beside the first run and the expected report, in the order of section 4 of the note. It takes its reading of a report's rows from `check_fibrin_run.py`. |
+| `slower10_expected_check.txt` | What `check_slower_run.py` and `check_fibrin_run.py ... counts` print for the expected report itself: every point holds and no line differs. After the run the same two commands are given the run's report. |
+
+    julia --project=. refs/fibrin_experiment_working/slower10_expected.jl
+    python3 -I -B refs/fibrin_experiment_working/wall_fibrin_estimate.py
+    python3 -I -B refs/fibrin_experiment_working/wall_fibrin_estimate.py fine
+    python3 -I -B refs/fibrin_experiment_working/check_slower_run.py refs/fibrin_experiment_working/runs/fibrin_experiment.txt results/fibrin_experiment_slower10.txt refs/fibrin_experiment_working/slower10_expected.txt
+    python3 -I -B refs/fibrin_experiment_working/check_fibrin_run.py refs/fibrin_experiment_prediction.md results/fibrin_experiment_slower10.txt counts
 
 The report on the machine that made the run can be set beside the copy here:
 

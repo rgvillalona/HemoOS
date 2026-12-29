@@ -1,6 +1,7 @@
 # The fibrin part of Step 4 against a published flow experiment, with nothing fitted.
 #
 #   julia --project=. -t 4 scripts/fibrin_experiment.jl
+#   julia --project=. -t 4 scripts/fibrin_experiment.jl slower=10
 #   julia --project=. scripts/fibrin_experiment.jl selftest
 #
 # The experiment. Neeves, Illing and Diamond (Biophys J 2010;98:1344-1352,
@@ -25,8 +26,15 @@
 # tables and counts once more on figures made up by hand, so that every branch of the script is
 # exercised. It is not the experiment.
 #
+# `slower=N` was added after the first run (refs/fibrin_experiment_results.md). It runs the same
+# twelve conditions with thrombin making fibrin N times more slowly: kcat divided by N and
+# nothing else changed. That is a calibration and no longer a test; what is known of it
+# beforehand and what may be said of it is in refs/fibrin_slower_prediction.md, written before
+# its run. Without `slower` the script does what it did in the first run.
+#
 # Writes results/fibrin_experiment.txt and results/fibrin_experiment.csv (with `selftest`:
-# fibrin_experiment_selftest.txt and .csv).
+# fibrin_experiment_selftest.txt and .csv; with `slower=10`: fibrin_experiment_slower10.txt and
+# .csv).
 using HemoOS
 
 const OUT = joinpath(@__DIR__, "..", "results")
@@ -80,6 +88,14 @@ const SELFTEST = (
 
 const THICK_UM = 2.0        # a gel thicker than this on the releasing wall is read as three-dimensional
 const THICK_ALSO_UM = 5.0   # the same counts are printed with this mark beside it
+const SLOWER = Ref(1.0)     # with `slower=N`: thrombin makes fibrin N times more slowly (kcat divided by N)
+
+"The fibrin model of a run: the constants of src/fibrin.jl, or with `slower=N` its kcat divided by N."
+fibrin_model(c) = SLOWER[] == 1 ? FibrinModel(F0 = c.fib_uM) : FibrinModel(F0 = c.fib_uM, kcat = FibrinModel().kcat / SLOWER[])
+"N of `slower=N` as text: 10, or 2.5."
+slower_text() = isinteger(SLOWER[]) ? string(Int(SLOWER[])) : string(SLOWER[])
+"What `slower=N` adds to the names of the files written: nothing without it, `_slower10` with slower=10."
+slower_tag() = SLOWER[] == 1 ? "" : string("_slower", replace(slower_text(), "." => "p"))
 
 "The resistors as a length of open channel in series (m): what `L_ext` takes."
 series_length(c) = c.res_mm * 1e-3 * (c.W_um * c.H_um^3) / (c.res_W_um * c.res_H_um^3)
@@ -87,7 +103,7 @@ series_length(c) = c.res_mm * 1e-3 * (c.W_um * c.H_um^3) / (c.res_W_um * c.res_H
 "One condition: thrombin alone first (no gel), then the run with the gel."
 function one(c, shear::Float64, flux_lit::Float64)
     flux = flux_lit * 1e9                                  # nM*m/s: 1 nM*m/s is 1e-9 nmol/um^2/s
-    m = FibrinModel(F0 = c.fib_uM)
+    m = fibrin_model(c)
     p = SurfaceClotting(kinh = 0.0)                        # purified fibrinogen: nothing inactivates thrombin
     dy = max(1e-6, c.H_um * um / 50)
     ch = clot_channel(c.L_um * um, shear; H = c.H_um * um, up = 100 * um, down = c.after_um * um, dy = dy)
@@ -271,11 +287,8 @@ function made_up()
          for (k, v) in rows)
 end
 
-function main()
-    self = length(ARGS) >= 1 && ARGS[1] == "selftest"
-    (isempty(ARGS) || self) || error("usage: julia --project=. -t 4 scripts/fibrin_experiment.jl [selftest]")
-    c = self ? SELFTEST : EXPERIMENT
-    println("(running on ", Threads.nthreads(), Threads.nthreads() == 1 ? " thread; start Julia with -t 4 to use four processor cores)" : " threads)")
+"The lines at the top of a report: what is run and how it is read."
+function head(say, c, self)
     say("HemoOS: the fibrin model against a published flow experiment", self ? "   *** SELF-TEST: made-up cases, not the experiment ***" : "")
     say(self ? "Made-up cases that exercise the script." :
         "Neeves, Illing and Diamond, Biophys J 2010;98:1344-1352: thrombin through a membrane into flowing fibrinogen.")
@@ -286,7 +299,34 @@ function main()
     say("blocked: the flow has fallen below 1% of its starting value")
     say("the gel is read on the wall that releases thrombin, over the release stretch and the ", c.L_um, " um after it;")
     say("more than ", THICK_UM, " um there, or a blocked channel, is read as a three-dimensional gel")
+    SLOWER[] == 1 || say("*** slower=", slower_text(), ": thrombin makes fibrin ", slower_text(), " times more slowly than in the model (kcat ",
+                         fibrin_model(c).kcat, " 1/s in place of ", FibrinModel().kcat, " 1/s). A calibration, not a test. ***")
     say("")
+end
+
+"The lines at the end of a report made with `slower=N`; nothing without it."
+function tail(say)
+    SLOWER[] == 1 && return
+    say("")
+    say("*** slower=", slower_text(), ": the counts above are for a model with one constant changed, set against an experiment already seen. ***")
+    say("*** They are a calibration, not a test. What was known of them before this run: refs/fibrin_slower_prediction.md ***")
+end
+
+function main()
+    usage = "usage: julia --project=. -t 4 scripts/fibrin_experiment.jl [selftest] [slower=N]"
+    self = "selftest" in ARGS
+    for a in ARGS
+        a == "selftest" && continue
+        startswith(a, "slower=") || error(usage)
+        n = tryparse(Float64, a[8:end])
+        (n !== nothing && isfinite(n) && n >= 1) || error(usage * "   (N is a number, 1 or more)")
+        SLOWER[] = n
+    end
+    (count(==("selftest"), ARGS) <= 1 && count(a -> startswith(a, "slower="), ARGS) <= 1) || error(usage)
+    c = self ? SELFTEST : EXPERIMENT
+    name = c.name * slower_tag()
+    println("(running on ", Threads.nthreads(), Threads.nthreads() == 1 ? " thread; start Julia with -t 4 to use four processor cores)" : " threads)")
+    head(say, c, self)
     jobs = [(s, f) for f in c.fluxes for s in c.shears]
     tasks = map(jobs) do (s, f)
         Threads.@spawn try
@@ -303,16 +343,17 @@ function main()
     end
     got = fetch.(tasks)
     res = Dict(k => r for (k, r) in zip(jobs, got) if r !== nothing)
-    write_csv(joinpath(OUT, c.name * ".csv"), c, res)       # first, so that the figures are kept whatever follows
+    write_csv(joinpath(OUT, name * ".csv"), c, res)         # first, so that the figures are kept whatever follows
     length(res) == length(jobs) ||
         error(string(length(jobs) - length(res), " of ", length(jobs), " conditions could not be computed (the lines marked FAILED above). ",
-                     "The figures of the others are in results/", c.name, ".csv. Nothing is counted until all are computed."))
+                     "The figures of the others are in results/", name, ".csv. Nothing is counted until all are computed."))
     say("")
     report(say, c, res)
-    open(joinpath(OUT, c.name * ".txt"), "w") do io
+    tail(say)
+    open(joinpath(OUT, name * ".txt"), "w") do io
         foreach(l -> println(io, l), LINES)
     end
-    println("wrote results/", c.name, ".txt and results/", c.name, ".csv")
+    println("wrote results/", name, ".txt and results/", name, ".csv")
     if self
         println()
         println("The same tables and counts once more, on figures made up by hand in the layout of the experiment.")
@@ -321,4 +362,6 @@ function main()
     end
 end
 
-main()
+# A file that sets FIBRIN_EXPERIMENT_NO_RUN before it includes this one gets the functions above
+# and runs nothing (refs/fibrin_experiment_working/slower10_expected.jl does that).
+(@isdefined FIBRIN_EXPERIMENT_NO_RUN) || main()

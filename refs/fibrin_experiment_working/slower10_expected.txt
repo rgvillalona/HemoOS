@@ -1,0 +1,64 @@
+HemoOS: the fibrin model against a published flow experiment
+Neeves, Illing and Diamond, Biophys J 2010;98:1344-1352: thrombin through a membrane into flowing fibrinogen.
+channel 50.0 um tall; thrombin enters over 250.0 um of one wall; 500.0 um computed after that stretch
+fibrinogen 9.0 uM; no inactivation of thrombin; each run 300 s, or until the flow is blocked
+flow driven by a fixed pressure head, with resistors in series that count as 185.2 mm of open channel (2.0 mm of resistor assumed);
+blocked: the flow has fallen below 1% of its starting value
+the gel is read on the wall that releases thrombin, over the release stretch and the 250.0 um after it;
+more than 2.0 um there, or a blocked channel, is read as a three-dimensional gel
+*** slower=10: thrombin makes fibrin 10 times more slowly than in the model (kcat 8.4 1/s in place of 84.0 1/s). A calibration, not a test. ***
+
+
+grid 170 by 50 cells of 5.0 by 1.0 um
+
+Table. What the experiment recorded and what the model gives (gel thickness in um)
+  shear  release    experiment   first    gel on the releasing wall     opposite  flow        flow at the   narrowest      model
+  1/s    nmol/um2s  (Table 1)    gel, s   stretch   stretch and after   wall      blocked, s  end, % start  opening, um    reads as
+  10.0   1e-13      Film         -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  10.0   1e-12      Gel          3.5      18.0      22.0                0.0       -           98.6          22.0 at 728    thick gel
+  10.0   1e-11      Gel          0.7      36.0      44.0                1.0       7.4         0.0           0.0 at 535     blocked
+  25.0   1e-13      Film         -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  25.0   1e-12      Mat          -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  25.0   1e-11      Gel          0.7      30.0      35.0                0.0       21.3        0.0           0.0 at 748     blocked
+  50.0   1e-13      Film         -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  50.0   1e-12      Mat          -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  50.0   1e-11      Gel          0.7      19.0      19.0                0.0       -           99.6          31.0 at 198    thick gel
+  100.0  1e-13      Film         -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  100.0  1e-12      Mat          -        0.0       0.0                 0.0       -           100.0         50.0           no gel
+  100.0  1e-11      Mat          0.8      8.0       8.0                 0.0       -           100.0         42.0 at 218    thick gel
+  ("at": um from the start of the release stretch. A run that was blocked is shown as it stood then.)
+
+Question 1. Where did a three-dimensional gel form?
+  the experiment has a gel at 4 conditions; the model has a thick gel or a blocked channel at 4 of those 4
+  the experiment has a film or a mat at 8 conditions; the model has no gel or a thin one at 7 of those 8
+  by the marks written down before the run (at least 3 of 4 and 7 of 8 agrees; at least 2 of 4 and 5 of 8 agrees in part): AGREES
+  misses: 1 where the model has a thick gel and the experiment a film or a mat (the model gels too easily), 0 where the experiment has a gel and the model none or a thin one (too hard)
+  the same two counts with the gel read over the release stretch alone: 4 of 4 and 7 of 8; with 5.0 um in place of 2.0 um: 4 of 4 and 7 of 8
+  open runs whose gel is within one cell of the 2.0 um mark, so that the grid could decide how they are read: 0
+
+Question 2. Did the channel block at the highest release (1e-11)?
+  10.0   1/s: the experiment blocked    ; the model blocked at 7.4 s
+  25.0   1/s: the experiment blocked    ; the model blocked at 21.3 s
+  50.0   1/s: the experiment blocked    ; the model stayed open (flow at the end 99.6% of the start)   <- differs
+  100.0  1/s: the experiment stayed open; the model stayed open (flow at the end 100.0% of the start)
+  the same at 3 of 4: HOLDS IN PART
+  at 25.0 1/s the experiment blocked within 120 to 180 s; the model blocked at 21.3 s (not within a factor of two)
+  at the lower releases, where the paper reports no blocked channel, the model was blocked at 0 of 8 conditions
+
+Question 3. Does the model's gel follow the experiment's trend?
+  not less gel with more thrombin at one shear rate: 8 of 8 neighbouring pairs
+  not more gel with more flow at one release: 9 of 9 neighbouring pairs
+  together 17 of 17
+
+Thrombin alone (no gel), the largest at the wall after 30 s, nM, at the lowest release (1e-13):
+  shear 10.0: 29.6   shear 25.0: 21.4   shear 50.0: 16.8   shear 100.0: 13.2
+  at the other releases it is in proportion to the release: yes (checked)
+  the paper's own simulation: between 25.0 and 45.0 nM, depending on wall shear rate; the model 13.2 to 29.6 nM
+  ratios paper to model at the two ends: 1.89 and 1.52; within a factor of two: yes
+
+Runs in which gel, or fibrin past the gel point or still rising, reaches the end of the computed channel: 11 of 12
+  shear 10.0, 1e-13; shear 25.0, 1e-13; shear 50.0, 1e-13; shear 100.0, 1e-13; shear 10.0, 1e-12; shear 25.0, 1e-12; shear 50.0, 1e-12; shear 100.0, 1e-12; shear 10.0, 1e-11; shear 25.0, 1e-11; shear 50.0, 1e-11
+  With no inactivation the fibrin goes on rising downstream, so whether such a run is blocked can depend on the length computed.
+
+*** slower=10: the counts above are for a model with one constant changed, set against an experiment already seen. ***
+*** They are a calibration, not a test. What was known of them before this run: refs/fibrin_slower_prediction.md ***
