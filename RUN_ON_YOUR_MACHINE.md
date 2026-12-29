@@ -123,7 +123,7 @@ D:\Projects\Simulators\HemoOS\
                 compare_dissolved_switch.jl  strip_vs_disc.jl  abstract_figure.jl
                 verify_components.jl  step3.jl  necrosis_chain.jl  rule_in_array.jl
                 array_figure.jl  cross_check.jl  lumen_reach.jl  time_rule.jl
-                step4.jl  grid_check.jl  fibrin_flux.jl  clot_try.jl
+                step4.jl  grid_check.jl  fibrin_flux.jl  fibrin_experiment.jl  clot_try.jl
                 step5.jl  cells_in_array.jl  cells_try.jl  step6.jl  loop_try.jl
                 step7.jl  network_try.jl
     refs\       step2_notes.md  step2_review.md  step2_targets.md  novelty_report.md
@@ -945,9 +945,22 @@ solution (1/s; zero by default, because purified fibrinogen has no antithrombin)
 channel to compute after the stretch (um). If the gel reaches the end of the computed channel
 the script prints a NOTE: the outcome then depends on that length, so run again with a longer
 one. Each run adds a line to `results\fibrin_flux_runs.csv`. The
-numbers in the example are placeholders: their channel has not been read yet. Notes, section
-9, lists what to read in the paper so that the 12 conditions of the experiment can be run and
-compared.
+numbers in the example are placeholders. The paper's conditions were read on 29 December 2026,
+and the script under the next heading runs the twelve of them.
+
+### The membrane experiment, all twelve conditions (a few minutes, perhaps twenty)
+
+```powershell
+julia --project=. -t 4 scripts\fibrin_experiment.jl
+```
+
+The twelve conditions of the experiment, with the channel, the solution and the flow as the
+paper gives them, and the model's gel set beside what the experiment recorded. What is compared
+and what counts as agreement was written down before the first run:
+`refs\fibrin_experiment_prediction.md`. The script prints a line as each run finishes, then a
+table and the counts, and writes `results\fibrin_experiment.txt` and
+`results\fibrin_experiment.csv`. With `selftest` after the script's name it runs four made-up
+cases in a few seconds, to show that the script works; that is not the experiment.
 
 ### What research step 4 does and does not claim
 
@@ -1719,6 +1732,7 @@ viewer.
 | `scripts\step4.jl` | Research step 4: where plasma passes the fibrin gel point, how much of the patch the switch turns on, whether the gel closes the vessel, what that depends on, and the pictures. |
 | `scripts\grid_check.jl` | What depends on the size of the grid's cells: the threshold (holds), the hysteresis and how much of a started patch is on (do not). |
 | `scripts\fibrin_flux.jl` | The fibrin part alone with a fixed thrombin release, as in a membrane flow experiment. |
+| `scripts\fibrin_experiment.jl` | The fibrin part against the twelve conditions of a published membrane flow experiment, read by a rule written down before the run. |
 | `scripts\clot_try.jl` | One vessel of your choice (tissue-factor length, shear rate, vessel length) with the step 4 model, and its playback page. |
 | `scripts\step5.jl` | Research step 5: checks of the cell solver, the published line between two vessels, how far from one working vessel cells survive, a cluster of blocked vessels followed for ten days, what the answer depends on, and the pictures. |
 | `scripts\cells_in_array.jl` | The vessel arrays of step 3 with the same vessels blocked, run forward with the cell model: how much of the tissue labelled "necrotic" dies, and how fast. |

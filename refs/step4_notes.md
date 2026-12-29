@@ -634,6 +634,12 @@ inactivates thrombin, how long each run lasted, the outcome at each of the 12 co
 how they define Da and Pe. Read them in the paper, run the 12 conditions, and compare "gel
 thicker than a few um" with their "three-dimensional gel".
 
+**29 December 2026.** The paper has been read. Its channel, its solution, its conditions and
+the outcome at each of the 12 are in `refs/fibrin_experiment_prediction.md`, with the rule by
+which the model will be read and the marks that count as agreement, written before any run.
+`scripts/fibrin_experiment.jl` runs the 12 conditions. The lowest release of the experiment,
+1e-13 nmol/um^2/s, is J_amp, the release most of section 5 uses.
+
 ## 10. What may and may not be said
 
 May be said: a first fibrin model has been added between the start of clotting and a blocked

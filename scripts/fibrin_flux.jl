@@ -23,10 +23,11 @@
 # a membrane let thrombin into flowing fibrinogen at 1e-13 to 1e-11 nmol/um^2/s, at wall shear
 # rates of 10 to 100 1/s, and they recorded whether a thin film, a mat of fibres or a
 # three-dimensional gel formed. That is a direct test of the fibrin part of this model, with
-# nothing fitted. THE GEOMETRY OF THEIR CHANNEL, THEIR FIBRINOGEN CONCENTRATION AND WHETHER THEIR
-# SOLUTION CONTAINED ANYTHING THAT INACTIVATES THROMBIN HAVE NOT BEEN READ (the paper is open
-# access: PMC2849060). Put the paper's values in the arguments; until then the output is not a
-# comparison with their data.
+# nothing fitted. The paper's conditions were read on 29 December 2026
+# (refs/fibrin_experiment_prediction.md), and scripts/fibrin_experiment.jl runs the twelve of
+# them, with the flow driven as in the experiment. This script remains for single runs with
+# inputs of your choice. It holds the flow rate fixed, which the experiment did not once its
+# channel was nearly shut.
 #
 # The flow rate is held fixed, as a pump does. The run stops five seconds after the flow path
 # has closed. Prints the result and adds a line to results/fibrin_flux_runs.csv.
