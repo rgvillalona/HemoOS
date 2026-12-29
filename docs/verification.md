@@ -158,6 +158,7 @@ Very little, and never by fitting.
 | Thrombosed vessel share in resected glioblastoma (Prayson 2009) | Used as a **calibration**, not a validation |
 | Agreement with another model's thresholds (Bouchnita 2023) | **Not an independent test**: that model was tuned to the same experiment |
 | The model's sizes beside published measurements in human glioblastoma (six papers, three read in full) | **A comparison of sizes after the fact**, not a test: `refs/tissue_side_by_side.md` |
+| The fibrin gel model against a published flow experiment at 12 conditions (Neeves 2010), by a rule committed before the run | **Does not agree.** A gel at all 4 conditions where the experiment had one, and also at 5 of the 8 where it had none: the model gels too easily, and blocks in seconds where the experiment took minutes. Which channels block at the highest release (4 of 4) and the trend (17 of 17 pairs) hold. `refs/fibrin_experiment_results.md` |
 
 **No prediction has been tested against glioblastoma tissue.** The two histology comparisons are
 both carcinomas, not glioma. On 29 December 2026 the model's sizes were set beside published
@@ -167,6 +168,13 @@ is above the largest share counted in living tumour (43%, from an abstract). The
 level at a vessel is above what was found beside most vessels in two of three tumours. One study
 saw no link between the number of clots and the necrotic share. That note also sets up one
 comparison of the arrays' geometry with a published figure that has not yet been looked at.
+
+**The one test against a flow experiment did not pass.** On 29 December 2026 the fibrin gel
+model, which stands between "clotting has started" and "the vessel is blocked", was run at the
+twelve conditions of a published experiment, with nothing fitted and a rule pushed before the
+run. It gels too easily and too fast (`refs/fibrin_experiment_results.md`). The published
+numbers do not use that model: they equate the start of clotting with blockage, which the
+abstract states as a limit.
 
 ## What has never been checked
 

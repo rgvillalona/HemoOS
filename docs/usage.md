@@ -137,7 +137,7 @@ that takes a few minutes, including all nine APS scripts.
 | `step4.jl` | Whether the gel closes the vessel | 5-30 min | `expected/step4.txt` |
 | `grid_check.jl [quick]` | Grid convergence for step 4 | 45-90 min (10-15 quick) | `expected/grid_check.txt` |
 | `fibrin_flux.jl <args>` | One gel run with chosen inputs | minutes per run | — |
-| `fibrin_experiment.jl [selftest]` | The fibrin part against the 12 conditions of a published flow experiment (`refs/fibrin_experiment_prediction.md`) | minutes | — |
+| `fibrin_experiment.jl [selftest]` | The fibrin part against the 12 conditions of a published flow experiment (`refs/fibrin_experiment_prediction.md`; the first run is in `refs/fibrin_experiment_results.md`) | about 45 min on four cores | `refs/fibrin_experiment_working/runs/fibrin_experiment.txt` |
 | `clot_try.jl <args>` | One clot run, with pictures | seconds to 2 min | — |
 
 ### Cells and the feedback loop (steps 5 and 6)

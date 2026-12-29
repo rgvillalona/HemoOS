@@ -132,8 +132,9 @@ tissue (%). The 78 um report has 16 draws, the others as in table 1.
 3. **Say that the vessel is small.** The vessels found clotted are 87 um across on average; the
    model's are 20 um, the smallest that were found clotted.
 4. **What is untested stays untested:** the distance at which necrosis begins, whether the
-   start of clotting blocks a vessel (step 4 and `refs/fibrin_experiment_prediction.md`), and
-   whether more clots mean more necrosis.
+   start of clotting blocks a vessel (step 4; its fibrin part was set against a flow experiment
+   the same day and gels too easily there, `refs/fibrin_experiment_results.md`), and whether
+   more clots mean more necrosis.
 
 May be said:
 

@@ -358,3 +358,19 @@ counted in living tumour, 42.9% (mean 10.7%; both from an abstract). With 10 to 
 blocked the same runs give no necrosis at 140 um and 6.2% at 240 um. And its 60 mmHg at the wall
 of a vessel is above what was found beside most vessels in two of three tumours. That note also
 fixes, before the look, how the geometry of the arrays will be compared with a published figure.
+
+### The fibrin model against a flow experiment (29 December 2026)
+
+The abstract's limits say that clotting onset is equated with blockage. Step 4 is the model's
+attempt to go beyond that: a fibrin gel that may or may not close the vessel. On 29 December
+2026 its fibrin part was run at the twelve conditions of a published flow experiment (Neeves,
+Illing and Diamond 2010), with nothing fitted. The rule by which the run would be read was
+committed and pushed before the run (`refs/fibrin_experiment_prediction.md`, commit f4177f2), and
+`refs/fibrin_experiment_results.md` sets the first run beside it. By that rule the fibrin part
+does not agree with the experiment: it has a gel at all 4 conditions where the experiment had
+one and also at 5 of the 8 where it had none, and it blocks a channel after 3.9 s where the
+experiment took 2 to 3 minutes. Which channels block at the highest release (4 of 4) and the
+trend with thrombin and with flow (17 of 17 neighbouring pairs) hold. No number of the abstract
+changes, because none uses the fibrin part. What changes is what may be shown from step 4: its
+bracket of 27% to 68% of started vessels closing rests on a gel rule that this experiment does
+not support, and must be shown with that.

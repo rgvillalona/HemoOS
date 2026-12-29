@@ -27,8 +27,9 @@ paper before quoting it.
   one step is exact, without gel the solver reproduces the step 2 solver, and at steady state
   what goes in comes out (18 of 18 script checks, 88 tests). For a fixed thrombin release an
   independent solver, written from a description of the model, gave the same numbers
-  (section 7). It has NOT been compared with an experiment; section 9 names one that could
-  test it and what must be read first.
+  (section 7). On 29 December 2026 the fibrin part was set against a flow experiment at 12
+  conditions, by a rule fixed before the run. It does NOT agree with it: the model gels too
+  easily (section 9).
 - **What it shows**, for a channel 20 um tall with 350 um of exposed TF (threshold 63.0 s^-1,
   so half the threshold is about 30 s^-1):
   1. *With the literature's kinetics fibrin forms fast.* If the patch is switched on along its
@@ -588,7 +589,8 @@ experiment of section 9.
 3. **The thrombin release is not pinned down** (section 3). It sets every distance in section 5.
 4. **The gel point is a threshold with no polymerisation time, and the model gels about ten
    times faster than clinical clotting times suggest** (section 3). With gelation ten times
-   slower the closing of section 5.3 does not happen in a vessel of ordinary length.
+   slower the closing of section 5.3 does not happen in a vessel of ordinary length. The flow
+   experiment of section 9 points the same way: set against it, the model gels too easily.
 5. **The step 2 switch is not resolved close to its threshold** (section 5.2). Above about
    30 s^-1 the model's own answer is known only as a bracket, and everything here is for one
    TF length, 350 um.
@@ -609,7 +611,8 @@ experiment of section 9.
    a round vessel.
 10. **Walls away from the patch are inert.** No thrombomodulin (step 3 notes, section 5.7).
 11. **Lubrication flow.** At a sharp step in the gel the true flow is not a local parabola.
-12. **Grade B sources**, and no comparison with an experiment yet (section 9).
+12. **Grade B sources.** The one comparison with an experiment (section 9, 29 December 2026)
+    did not agree.
 
 ## 9. An experiment that can test the fibrin part
 
@@ -640,6 +643,21 @@ which the model will be read and the marks that count as agreement, written befo
 `scripts/fibrin_experiment.jl` runs the 12 conditions. The lowest release of the experiment,
 1e-13 nmol/um^2/s, is J_amp, the release most of section 5 uses.
 
+**The result, 29 December 2026** (`refs/fibrin_experiment_results.md`; the rule was pushed
+before the run, and this is the first run). By that rule the fibrin part does not agree with
+the experiment on where a three-dimensional gel forms. It has a thick gel or a blocked channel
+at all 4 conditions where the experiment had a gel, and also at 5 of the 8 where the experiment
+had a film or a mat; every miss is of the kind "gels too easily". At the release this step
+uses it gels too easily at one of four shear rates (10 s^-1), and at ten times that release at
+three of four. It is also too fast: at 25 s^-1 and the highest release its channel is blocked
+after 3.9 s, where the experiment took 2 to 3 minutes. Two things hold: which channels are
+blocked at the highest release (4 of 4), and the trend with thrombin and with flow (17 of 17
+neighbouring pairs). So the closures of section 5 rest on a gel rule that this experiment does
+not support. Read after the fact, and not as a test, the misses fit fibrin that forms about ten
+times more slowly, which is the "slower gelation" case of section 5.5; with it a vessel of
+ordinary length does not close. That reading has its own section in the results note, with its
+limits.
+
 ## 10. What may and may not be said
 
 May be said: a first fibrin model has been added between the start of clotting and a blocked
@@ -656,15 +674,20 @@ were not computed on fine grids; that the outcome depends on the thrombin releas
 fibrin gels and on the length of the vessel, none of which the model pins down: with five times
 the release a vessel that ends 100 um after the TF closes at every shear rate up to the
 threshold, and with gelation ten times slower, which clinical clotting times suggest, a vessel
-of ordinary length does not close; that there are no platelets.
+of ordinary length does not close; that there are no platelets; and, from 29 December 2026,
+that the fibrin part was set against a published flow experiment by a rule fixed beforehand and
+gels too easily there, so that every closure named above rests on a gel rule that experiment
+does not support (section 9). Anything shown from this step must say so.
 
 Do not say: that the model shows tumour vessels are blocked; that "clotted vessels close in
 6 to 18 s" without the conditions; that a given share of started vessels closes (only the
-bracket of section 5.4 may be given, as a bracket, with its conditions); any number of the
-draft before the first review that used the switch at 0.8 or 0.95 of the threshold (gel point
-385 and 1997 um; 48 to 94%); that the fibrin model has been tested against an experiment (it
-has not); that the distances are measurements; that platelets would not change the answer
-(they would, towards more blockage).
+bracket of section 5.4 may be given, as a bracket, with its conditions and with the result of
+section 9); any number of the draft before the first review that used the switch at 0.8 or
+0.95 of the threshold (gel point 385 and 1997 um; 48 to 94%); that the fibrin model agrees
+with an experiment, or has been validated (set against one, it gels too easily: section 9);
+that the experiment shows tumour vessels stay open (it has no platelets and no plasma); that
+the distances are measurements; that platelets would not change the answer (they would,
+towards more blockage).
 
 ## 11. Where the project stands on the way from tissue factor to a tumour
 
@@ -672,7 +695,7 @@ has not); that the distances are measurements; that platelets would not change t
 |---|---|---|
 | Clotting chemistry (34 species) | built, verified against the published model | step 1 |
 | Clotting starts on a TF patch under flow (the rule) | built, one parameter fitted to one flow experiment; the threshold holds on finer grids to a few percent | step 2 |
-| The clot blocks the vessel | first model (this step): fibrin gel in plasma. Whether a started vessel closes depends on the thrombin release, on how fast fibrin gels and on the vessel's length; not tested against data; no platelets | step 4 |
+| The clot blocks the vessel | first model (this step): fibrin gel in plasma. Whether a started vessel closes depends on the thrombin release, on how fast fibrin gels and on the vessel's length; set against one flow experiment on 29 December 2026, where it gels too easily (section 9); no platelets | step 4 |
 | Oxygen falls in the tissue | built, verified against Krogh's cylinder | step 3 |
 | Low oxygen kills cells (necrosis) | assumed: a threshold, no cells, no time | not started |
 | Tumour cells that grow, die and move | not started | - |
@@ -682,10 +705,10 @@ has not); that the distances are measurements; that platelets would not change t
 Towards necrosis: three of five links are computed (chemistry, onset, oxygen), one has a first
 model (blockage) and one is assumed (cell death). Towards a tumour: nothing is built yet. The
 next steps, in order: a second-order advection scheme, so that the switch can be used close to
-its threshold; test the fibrin part against the membrane experiment (section 9); platelets, or
-a published thrombus model in their place; cells with oxygen-dependent death and growth, which
-turns "below 0.7 mmHg" into necrosis over time; hypoxia raising TF, which closes the loop; then
-a vessel network.
+its threshold; test the fibrin part against the membrane experiment (section 9; done on 29
+December 2026, and it does not agree); platelets, or a published thrombus model in their
+place; cells with oxygen-dependent death and growth, which turns "below 0.7 mmHg" into
+necrosis over time; hypoxia raising TF, which closes the loop; then a vessel network.
 
 ## 12. Reproduce
 
@@ -694,4 +717,5 @@ a vessel network.
     julia --project=. scripts\grid_check.jl          (about 45 to 90 minutes; what depends on the grid)
     julia --project=. scripts\clot_try.jl 350 30 300   (one vessel of your choice and its playback page)
     julia --project=. scripts\fibrin_flux.jl 100 250 10 1e-12     (the membrane experiment; a few minutes)
+    julia --project=. -t 4 scripts\fibrin_experiment.jl          (its twelve conditions; about 45 minutes on four cores)
     start figures\step4_clot.html                    (plays the run back in the browser)

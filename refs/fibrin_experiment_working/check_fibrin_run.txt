@@ -1,0 +1,104 @@
+Part A. The rule of section 4 of refs/fibrin_experiment_prediction.md, counted again
+
+The pass marks, as the note has them (each phrase is looked for in the note):
+  "at least 3 of the 4 gels and at least 7 of the 8 others": in the note
+  "at least 2 of the 4 gels and at least 5 of the 8 others": in the note
+  "thick gel: G above 2 um (more than two cells), or a blocked channel": in the note
+  "**holds** with 4": in the note
+  "counts as within a factor of two between 60 and 300 s": in the note
+
+The rows of the report:
+  what the experiment recorded, at 12 conditions, is the note's table: 12   [as the script printed]
+  how each run reads, by its figures, is what the report's last column says: 12   [as the script printed]
+  a run marked blocked ends with no flow and no opening, and no other run does: 12   [as the script printed]
+  the gel read over the stretch and after it is not less than over the stretch alone: 12   [as the script printed]
+
+Question 1, which decides. Where did a three-dimensional gel form?
+  gel in the experiment at 4 conditions; thick gel or blocked in the model at: 4   [as the script printed]
+  film or mat in the experiment at 8 conditions; no gel or a thin one in the model at: 3   [as the script printed]
+  by the marks: DOES NOT AGREE   [as the script printed]
+  misses where the model gels too easily: 5   [as the script printed]
+  misses where the model gels too hard: 0   [as the script printed]
+  the two counts with the gel read over the release stretch alone: (4, 3)   [as the script printed]
+  the two counts with 5 um in place of 2 um: (4, 3)   [as the script printed]
+  open runs within one cell of the 2 um mark: 0   [as the script printed]
+  blocked runs whose gel in the window is above the 2 um mark as well: 5 of 5 (the thinnest 35 um), so question 1 does not hang on whether a run was blocked
+  the misses, one by one:
+
+| Wall shear rate, 1/s | Release, nmol/um^2/s | Experiment | Model |
+|---|---|---|---|
+| 10 | 1e-13 | Film | a gel 22 um thick; flow at the end 98.6% of the start |
+| 25 | 1e-12 | Mat | blocked at 21.3 s, with 35 um of gel in the window |
+| 50 | 1e-12 | Mat | a gel 19 um thick; flow at the end 99.6% of the start |
+| 100 | 1e-12 | Mat | a gel 8 um thick; flow at the end 100.0% of the start |
+| 100 | 1e-11 | Mat | a gel 31 um thick; flow at the end 98.4% of the start |
+
+Question 2. Was the channel blocked at the highest release?
+  the same as the experiment at: 4   [as the script printed]
+  by the marks: HOLDS   [as the script printed]
+  at 25 1/s the model blocked at (s): 3.9   [as the script printed]
+  that is between 60 and 300 s: not within   [as the script printed]
+    the paper's 2 to 3 minutes are 31 to 46 times the model's 3.9 s
+  blocked in the model at the two lower releases, where the paper reports none: 2   [as the script printed]
+    shear 10 1/s, release 1e-12: blocked at 7.4 s (the experiment: a gel)
+    shear 25 1/s, release 1e-12: blocked at 21.3 s (the experiment: a mat)
+  where each blocked run was blocked, in um from the start of the release stretch
+  (thrombin enters from 0 to 250; question 1 reads 0 to 500; the computed channel ends at 750):
+    shear 10 1/s, release 1e-12: at 535 um, past the window
+    shear 10 1/s, release 1e-11: at 338 um, in the window after it
+    shear 25 1/s, release 1e-12: at 748 um, in the last cells of the computed channel
+    shear 25 1/s, release 1e-11: at 558 um, past the window
+    shear 50 1/s, release 1e-11: at 748 um, in the last cells of the computed channel
+
+Question 3. The trend
+  not less gel with more thrombin, of 8 pairs: 8   [as the script printed]
+  not more gel with more flow, of 9 pairs: 9   [as the script printed]
+  together, of 17: 17   [as the script printed]
+
+The transport alone (thrombin with no gel, lowest release)
+  ratios of the paper's 25 and 45 nM to the model's smallest and largest: (1.89, 1.52)   [as the script printed]
+  both within a factor of two: yes   [as the script printed]
+
+What the writer expected (section 7 of the note) beside what the run gave
+  expected: a gel at the lowest release at 10 and 25 1/s at least, and thick gels or blocked channels at the
+  two higher releases at every shear rate; in counts, 4 of the 4 gels and about 2 of the 8 others
+  the run: 4 of the 4 gels and 3 of the 8 others
+  conditions where the expectation was wrong: 1 (shear 25 1/s, release 1e-13: a gel was expected, the run has no gel)
+
+The twelve conditions, experiment / model:
+
+| Wall shear rate, 1/s | Release 1e-13 | Release 1e-12 | Release 1e-11 |
+|---|---|---|---|
+| 10 | Film / gel 22 um, open **(miss)** | Gel / blocked at 7.4 s | Gel / blocked at 3.8 s |
+| 25 | Film / no gel | Mat / blocked at 21.3 s **(miss)** | Gel / blocked at 3.9 s |
+| 50 | Film / no gel | Mat / gel 19 um, open **(miss)** | Gel / blocked at 4.8 s |
+| 100 | Film / no gel | Mat / gel 8 um, open **(miss)** | Mat / gel 31 um, open **(miss)** |
+
+Part B. Read after the run, and no part of the rule: the same table one release lower
+
+The lowest release at which each has a three-dimensional gel (the model: a thick gel or a blocked channel):
+
+| Wall shear rate, 1/s | Experiment | Model |
+|---|---|---|
+| 10 | 1e-12 | 1e-13 or lower |
+| 25 | 1e-11 | 1e-12 |
+| 50 | 1e-11 | 1e-12 |
+| 100 | none up to 1e-11 | 1e-12 |
+
+The model's figures at one release, set beside the experiment at ten times that release
+(which is what the model gives there if it forms fibrin ten times more slowly; see the note):
+
+| Wall shear rate, 1/s | 1e-12: experiment / model at 1e-13 | 1e-11: experiment / model at 1e-12 |
+|---|---|---|
+| 10 | Gel / gel 22 um, open | Gel / blocked at 7.4 s |
+| 25 | Mat / no gel | Gel / blocked at 21.3 s |
+| 50 | Mat / no gel | Gel / gel 19 um, open |
+| 100 | Mat / no gel | Mat / gel 8 um, open **(miss)** |
+
+  at these 8 conditions, read one release lower: 4 of the 4 gels and 3 of the 4 others
+  at the same 8 conditions as run: 4 of the 4 gels and 0 of the 4 others
+  blocked or open at the highest release as in the experiment, read one release lower: 3 of 4
+  at 25 1/s, read one release lower, the model is blocked at 21.3 s; the paper's 2 to 3 minutes are 5.6 to 8.5 times that
+  the four conditions at the lowest release are not covered: the model was not run at 1e-14
+
+lines of Part A that differ from what the script printed: 0

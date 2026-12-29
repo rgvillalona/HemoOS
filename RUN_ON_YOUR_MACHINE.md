@@ -948,7 +948,7 @@ one. Each run adds a line to `results\fibrin_flux_runs.csv`. The
 numbers in the example are placeholders. The paper's conditions were read on 29 December 2026,
 and the script under the next heading runs the twelve of them.
 
-### The membrane experiment, all twelve conditions (a few minutes, perhaps twenty)
+### The membrane experiment, all twelve conditions (about 45 minutes on four cores)
 
 ```powershell
 julia --project=. -t 4 scripts\fibrin_experiment.jl
@@ -961,6 +961,15 @@ and what counts as agreement was written down before the first run:
 table and the counts, and writes `results\fibrin_experiment.txt` and
 `results\fibrin_experiment.csv`. With `selftest` after the script's name it runs four made-up
 cases in a few seconds, to show that the script works; that is not the experiment.
+
+The first run was made on 29 December 2026 and is set beside the rule in
+`refs\fibrin_experiment_results.md`: by that rule the fibrin part does not agree with the
+experiment. It gels too easily. The longest of the twelve conditions took 42 minutes by itself.
+Your report should be the same as the one kept from that run:
+
+```powershell
+julia --project=. test\regress.jl compare results\fibrin_experiment.txt refs\fibrin_experiment_working\runs\fibrin_experiment.txt
+```
 
 ### What research step 4 does and does not claim
 
@@ -975,9 +984,11 @@ cases in a few seconds, to show that the script works; that is not the experimen
   fibrin gels. Neither is pinned down. With five times the release and the whole patch on the
   vessel closes on the spot. With gelation ten times slower, which is about what clinical
   clotting times suggest, a vessel of ordinary length does not close at all.
-- There are no platelets, and platelets build most of a clot under flow. The model has not
-  been compared with an experiment. It does not show that tumor vessels are blocked, or that
-  they are not.
+- There are no platelets, and platelets build most of a clot under flow. It does not show
+  that tumor vessels are blocked, or that they are not.
+- Set against a published flow experiment on 29 December 2026, by a rule fixed before the run,
+  the fibrin part does not agree: it forms a gel too easily and too fast
+  (`refs\fibrin_experiment_results.md`). Every closing named above rests on that gel rule.
 
 ## Research step 5 (first version): do the cells die, and how fast?
 
