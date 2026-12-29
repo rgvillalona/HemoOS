@@ -69,8 +69,9 @@ output byte for byte is a problem to explain, not to accept.
 
 ## What it is not
 
-- **Not validated against glioblastoma tissue.** Comparisons so far are with published measurements
-  in other tumours, and they are made without fitting.
+- **Not validated against glioblastoma tissue.** Tests so far are against published measurements
+  in other tumours, and they are made without fitting. Sizes have been set beside measurements in
+  human glioblastoma, after the fact (`refs/tissue_side_by_side.md`).
 - **Not a patient model.** Nothing in it is specific to a person. Vessel geometries are regular
   lattices with randomly drawn widths, not anyone's anatomy.
 - **Not complete physiology.** Red cells, platelets, vessel growth, immune response and time-dependent

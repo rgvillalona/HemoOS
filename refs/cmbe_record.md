@@ -345,3 +345,16 @@ vessels clotted: half is passed between 400 and 500 um of TF, where the second n
 that network most of the loss comes with the vessels the clots leave without blood, which the array
 does not have. The first network's rows from 500 um read 100% for a reason that lies in its file.
 The limits of these runs are in the two notes.
+
+### The model's sizes beside human glioblastoma tissue (29 December 2026)
+
+The abstract's limits say that nothing was compared with glioblastoma tissue. On 29 December 2026
+published measurements in human glioblastoma were set beside figures the model had already
+produced (`refs/tissue_side_by_side.md`). Nothing was run for it and no number of the abstract
+changes. It is a comparison of sizes after the fact, not a test. Three things in it bear on the
+abstract. Its arrays, 140 to 240 um apart, have 58.9 to 20.0 vessels per mm^2, inside the 11 to
+127 counted in three tumours. Its scenario of half the vessels clotted is above the largest share
+counted in living tumour, 42.9% (mean 10.7%; both from an abstract). With 10 to 20% of the vessels
+blocked the same runs give no necrosis at 140 um and 6.2% at 240 um. And its 60 mmHg at the wall
+of a vessel is above what was found beside most vessels in two of three tumours. That note also
+fixes, before the look, how the geometry of the arrays will be compared with a published figure.

@@ -157,9 +157,16 @@ Very little, and never by fitting.
 | Rim-to-critical-radius ratio (Thomlinson & Gray 1955) | Model 0.69-0.75 against about 0.6. Passed a band set in advance — which any diffusion-consumption model would pass |
 | Thrombosed vessel share in resected glioblastoma (Prayson 2009) | Used as a **calibration**, not a validation |
 | Agreement with another model's thresholds (Bouchnita 2023) | **Not an independent test**: that model was tuned to the same experiment |
+| The model's sizes beside published measurements in human glioblastoma (six papers, three read in full) | **A comparison of sizes after the fact**, not a test: `refs/tissue_side_by_side.md` |
 
-**Nothing has been compared with glioblastoma tissue.** The two histology comparisons are both
-carcinomas, not glioma.
+**No prediction has been tested against glioblastoma tissue.** The two histology comparisons are
+both carcinomas, not glioma. On 29 December 2026 the model's sizes were set beside published
+measurements in human glioblastoma (`refs/tissue_side_by_side.md`). The vessel spacings of the
+arrays are inside the range counted in three tumours. The scenario with half the vessels blocked
+is above the largest share counted in living tumour (43%, from an abstract). The default oxygen
+level at a vessel is above what was found beside most vessels in two of three tumours. One study
+saw no link between the number of clots and the necrotic share. That note also sets up one
+comparison of the arrays' geometry with a published figure that has not yet been looked at.
 
 ## What has never been checked
 

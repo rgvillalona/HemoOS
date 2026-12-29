@@ -1,0 +1,27 @@
+| Spacing (um) | ICD (um) | DLF80 (%) | DLF120 (%) | farthest point from a vessel wall (um) |
+|---|---|---|---|---|
+| 78 | 79.4 | 0.0 | 0.0 | 35.0 |
+| 140 | 145.6 | 0.0 | 0.0 | 70.8 |
+| 180 | 188.0 | 9.3 | 0.0 | 93.9 |
+| 220 | 230.1 | 39.3 | 0.0 | 117.0 |
+| 240 | 251.2 | 49.0 | 1.6 | 128.6 |
+largest difference between the formula and the grid count: 0.05 points of a percent
+
+Arrays at other spacings (not run), for turning a tissue value into a spacing:
+
+| Spacing, not run (um) | ICD (um) | DLF80 (%) | DLF120 (%) | farthest point from a vessel wall (um) |
+|---|---|---|---|---|
+| 60 | 59.7 | 0.0 | 0.0 | 24.6 |
+| 100 | 103.1 | 0.0 | 0.0 | 47.7 |
+| 120 | 124.4 | 0.0 | 0.0 | 59.3 |
+| 160 | 166.8 | 0.3 | 0.0 | 82.4 |
+| 200 | 209.1 | 26.5 | 0.0 | 105.5 |
+| 260 | 272.3 | 56.5 | 9.3 | 140.1 |
+| 280 | 293.3 | 62.5 | 21.8 | 151.7 |
+| 300 | 314.4 | 67.4 | 31.9 | 163.2 |
+| 350 | 367.0 | 76.0 | 50.0 | 192.1 |
+| 400 | 419.6 | 81.6 | 61.7 | 220.9 |
+largest difference there, on a coarser grid: 0.05 points of a percent
+
+A regular array has no tissue farther than 80 um from a vessel wall up to a spacing of 155.9 um,
+and none farther than 120 um up to 225.2 um.

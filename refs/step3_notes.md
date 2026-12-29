@@ -573,7 +573,7 @@ for 400 um at 40 s^-1).
 | Observation | Source | Model |
 |---|---|---|
 | Hypoxia in a human glioma xenograft: "The largest proportion of hypoxia was found at distances beyond 100 microm from perfused vessels" | Rijken et al. 2000, abstract (A) | below 7 mmHg from 80 um (50 to 107 um over the ranges below) |
-| The same data described as "beyond O2 diffusion distances larger than 60 to 80 um from the nearest perfused microvessels" | Mayer et al. 2012 (A); not reconciled with the abstract above | same |
+| The same data described as "beyond O2 diffusion distances larger than 60 to 80 um from the nearest perfused microvessels" | Mayer et al. 2012 (A). Read in full on 29 December 2026: their methods put the binding as rising beyond about 80 um and highest beyond 100 um, which agrees with the abstract above | same |
 | Necrosis beyond roughly 180 um from the blood supply in human lung tumours | Thomlinson and Gray 1955, as described in a search summary (B); the original was not read | below 0.7 mmHg from 145 um (83 to 193 um) |
 | "critical O2 supply conditions are to be expected when the intercapillary distance exceeds approximately 120 micrometer" (arterial oxygen, rat carcinosarcoma) | Pfluegers Arch 1977 abstract (A) | the array turns hypoxic between 240 and 260 um; **not reproduced**. That tumour's consumption rate was not available, and the abstract does not say what "critical" means. |
 | Necrotic core about 30 um and 60 um for vessels 300 and 400 um apart; pseudopalisade width up to about 200 um | Martinez-Gonzalez et al. 2012, a one-dimensional model with cells (A) | core 146 to 335 um wide for spacings of 240 to 300 um; different geometry, so only the order of magnitude can be compared |
@@ -613,9 +613,9 @@ chosen from the literature and not fitted to these distances. It is a plausibili
 4. **A slice.** Vessels are parallel and independent. A real clot closes a vessel along its
    length and everything downstream of it, which this geometry cannot represent; the effect of
    one occlusion is therefore probably underestimated.
-5. **A regular array.** Tumour vessels are irregular; glioblastomas reportedly show more varied
-   intercapillary distances than anaplastic astrocytomas (a search summary of Mayer et al. 2012;
-   that passage was not read).
+5. **A regular array.** Tumour vessels are irregular; glioblastomas show more varied distances
+   between capillaries than anaplastic astrocytomas (Mayer et al. 2012, p = 0.02; read on
+   29 December 2026, see `refs/tissue_side_by_side.md`, where section 6 sets up a comparison).
 6. **The shear rate is from melanoma**, not glioma, and half the vessels in that study had no
    flow at all.
 7. **No feedback yet.** Hypoxia does not raise TF, so there is no loop and no tipping point.

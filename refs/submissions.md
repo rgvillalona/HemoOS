@@ -66,8 +66,10 @@ proceedings and may not be cited as published.
 
 ## What is true of all three
 
-- **Nothing has been compared with glioblastoma tissue**, and nothing is specific to a patient. The
-  CMBE and APS work compares against published measurements in other tumours, without fitting.
+- **No prediction has been tested against glioblastoma tissue**, and nothing is specific to a
+  patient. The CMBE and APS work compares against published measurements in other tumours, without
+  fitting. Sizes were set beside measurements in human glioblastoma later, on 29 December 2026
+  (`refs/tissue_side_by_side.md`).
 - **Clotting onset is treated as blockage**, and tissue below 0.7 mmHg is labelled necrotic. Both are
   stated as limits in the abstracts.
 - **One parameter is fitted**, to one published flow experiment (Shen 2008). Everything else is taken

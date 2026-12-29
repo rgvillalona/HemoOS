@@ -525,7 +525,8 @@ the long scripts.
    with a measured oxygen use. The step 3 notes (section 6) list what was found so far:
    hypoxia beyond about 100 um from perfused vessels in a glioma xenograft (Rijken et al.
    2000, abstract), and necrosis beyond roughly 180 um in lung tumours (Thomlinson and Gray
-   1955, from a search summary, grade B).
+   1955, from a search summary, grade B). A short search on 29 December 2026 found no such
+   measurement for human glioblastoma (`refs/tissue_side_by_side.md`, sections 3 and 7).
 3. **How fast cells die without oxygen when glucose is there.** The 48 h. The cell-death
    papers found so far restrict glucose as well and give their numbers only in figures.
 
