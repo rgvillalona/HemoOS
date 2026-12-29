@@ -323,3 +323,25 @@ vessels (50.7%) by construction. The tissue left necrotic there runs from 0.0% t
 box with the network, the flow level and the oxygen values. Neither network is a glioblastoma: one
 is a rat mammary carcinoma and the other a human squamous carcinoma grown in a mouse. The limits of
 these runs are in the two notes.
+
+### The same two networks at the shear rate of the abstract's array (29 December 2026)
+
+On 28 December neither network was looked at near the shear rate the abstract assumes: the array's
+shear rates are drawn around 77 1/s. On 29 December 2026 the author ran the script four more times
+with `median=77`, which multiplies every flow of a network file by the one number that puts the
+median wall shear rate of its vessels at 77 1/s. These runs too are not part of the abstract and
+change none of its numbers. What they were expected to print was committed and pushed before the
+runs (`refs/network3d_median_prediction.md`, commit 29ea16d). `refs/network3d_median_results.md`
+sets what they printed beside that note: all 836 items hold.
+
+With 350 um of TF the abstract's rule closes 22 (36.1%) of the 61 vessels of the one network and 117
+(39.7%) of the 295 of the other, and the clots leave 14 and 69 more without blood. The tissue left
+necrotic is 3.5% and 3.6% of the box with the default oxygen values and 34.2% and 30.9% with the rat
+values. That the two networks read alike with 350 um is not agreement between them: with 300 um of
+TF they read 2.9% and 0.0% with the default values and 30.8% and 11.5% with the rat values, and with
+400 um 6.4% and 17.3%, and 47.8% and 50.9%. Nor is 350 um here the abstract's case of half the
+vessels clotted: half is passed between 400 and 500 um of TF, where the second network has 17.3% and
+53.7% of its tissue necrotic with the default values and 50.9% and 74.2% with the rat values. In
+that network most of the loss comes with the vessels the clots leave without blood, which the array
+does not have. The first network's rows from 500 um read 100% for a reason that lies in its file.
+The limits of these runs are in the two notes.

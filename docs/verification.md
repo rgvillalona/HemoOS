@@ -92,6 +92,13 @@ whatever was changed after the review.
   and the second machine, not the model. The network files are not in the repository and no test
   reruns these four; their reports are in `refs/network3d_working/runs/`. See
   `refs/network3d_results.md`.
+- **On 29 December 2026 the same two networks were run at the shear rate the abstract's array is drawn
+  around** on that second machine (`rule_in_network3d.jl` with `median=77`, four runs, cells of 2 µm).
+  What each was expected to print had been committed and pushed before the runs; set against that note
+  item by item, nothing misses. Some of the expected figures were fixed by the runs of 28 December and
+  the others came from the same script on coarser cells, so this checks that the script repeats itself
+  and the cell size, not the model. Their reports are in `refs/network3d_median_working/runs/`. See
+  `refs/network3d_median_results.md`.
 - `scripts/aps_summary.jl` rebuilds every number of the APS abstract from the result files, so the whole
   set can be re-derived in seconds.
 

@@ -717,12 +717,34 @@ julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor_FaDu1012\n
 julia --project=. -t 4 scripts\rule_in_network3d.jl ..\GreensV4\Tumor_FaDu1012\network.dat measured median=77
 ```
 
-What each is expected to print was written down and committed before any of them was run
-(`refs\network3d_median_prediction.md`); they had not been run when this was written. Each should
-end `9 of 9 checks passed`. The reports go into `results\` under new names that carry `_median77`,
-so the files of 28 December are not touched. Make each run once: a second run replaces the first
-output without a warning. From the runs of 28 December, expect about 10 to 55 minutes a run with
-`-t 4`.
+What each was expected to print was written down and committed before any of them was run
+(`refs\network3d_median_prediction.md`); `refs\network3d_median_results.md` sets what they printed
+on 29 December 2026 beside it. Each ends `9 of 9 checks passed`. In the first table of part 5 (the
+abstract's rule) the rows for a TF length of 350 um read, in the order of the commands:
+
+```
+    350         63.0        22 (36.1%)    36.6       14        22.1            58.7             3.5         0.7              12.8        2.2
+    350         63.0        22 (36.1%)    36.6       14        22.1            58.7             34.2        23.0             49.3        23.5
+    350         63.0        117 (39.7%)   41.6       69        27.8            69.4             3.6         1.5              15.0        0.0
+    350         63.0        117 (39.7%)   41.6       69        27.8            69.4             30.9        28.1             40.1        5.1
+```
+
+The columns are those of the rows of 28 December above. The reports go into `results\` under names
+that carry `_median77`, so the files of 28 December are not touched. A second run replaces the first
+output without a warning. On the Windows machine with `-t 4` the oxygen solves took about 40, 23, 66
+and 41 minutes, in the order of the commands, with the four runs going at once; the runs were not
+timed as a whole.
+
+To set a report beside its saved copy:
+
+```powershell
+julia --project=. test\regress.jl compare results\network3d_tumor1998_median77.txt refs\network3d_median_working\runs\network3d_tumor1998_median77.txt
+julia --project=. test\regress.jl compare results\network3d_tumor1998_measured_median77.txt refs\network3d_median_working\runs\network3d_tumor1998_measured_median77.txt
+julia --project=. test\regress.jl compare results\network3d_tumor_fadu1012_median77.txt refs\network3d_median_working\runs\network3d_tumor_fadu1012_median77.txt
+julia --project=. test\regress.jl compare results\network3d_tumor_fadu1012_measured_median77.txt refs\network3d_median_working\runs\network3d_tumor_fadu1012_measured_median77.txt
+```
+
+Expect `same: identical` each time.
 
 ### Cross-check against published numbers (about 5 to 15 minutes)
 

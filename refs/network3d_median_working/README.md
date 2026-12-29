@@ -1,7 +1,7 @@
-# Working material behind refs/network3d_median_prediction.md
+# Working material behind refs/network3d_median_prediction.md and refs/network3d_median_results.md
 
-Kept so that the prediction can be traced. None of this is part of HemoOS, no test runs it and
-nothing in HemoOS reads it. Nobody but its writer has reviewed it.
+Kept so that the prediction and the result can be traced. None of this is part of HemoOS, no test
+runs it and nothing in HemoOS reads it. Nobody but its writer has reviewed it.
 
 The network files themselves are not here; `refs/network3d_prediction.md` says where they come
 from. Nothing in this folder repeats their geometry: the files hold counts, shares and the
@@ -43,9 +43,26 @@ script's reports. It builds on `refs/network3d_working/`, the material of the fi
 
       python3 -I refs/network3d_median_working/check_median_runs.py refs/network3d_median_prediction.md refs/network3d_median_working <report> ...
 
+  With `--save <folder>` before the prediction it also writes each whole report it read into that
+  folder under the name the script gave it, and the lines the script prints in the terminal only
+  into `<folder>/terminal_lines/`. `check_median_runs.txt` is what it printed for the four
+  reports of 29 December 2026.
+
 - `try_check_median_runs.py` tried that check before any of the four outputs existed, and
   `check_median_runs_tried.txt` is what it printed. It makes a stand-in for each report (the
   finest trial, with the cell size, part 3, part 4 and the figures with a star put in from the
   runs of 28 December), which should hold, and alters the stand-in one thing at a time, which
   should miss there and nowhere else. The stand-ins are not kept: they say nothing about the
   runs.
+- `runs/` holds the four reports of 29 December 2026 as the script wrote them into `results/`,
+  cut out of the terminal text by `--save`, and `runs/terminal_lines/` the number of threads and
+  the line of every oxygen solve. Nothing else of the terminal text is kept, and the tables and
+  figures of the runs are not here.
+- `check/n3d_median_results.py` builds `refs/network3d_median_results.md` from
+  `check/n3d_median_results_text.md`, the four reports, their terminal lines, the reports of
+  28 December and the prediction, so that no table in it is typed by hand, and it tests the
+  sentences that say more than a figure. Both were written, and tried on stand-ins for the
+  reports, before any of the four outputs was seen. Two things were added after the reports had
+  been read, and the top of the script names them. From the top of the repository:
+
+      python3 -I refs/network3d_median_working/check/n3d_median_results.py refs/network3d_median_prediction.md refs/network3d_median_working refs/network3d_median_working/runs refs/network3d_working/runs refs/network3d_median_results.md
