@@ -99,6 +99,12 @@ whatever was changed after the review.
   the others came from the same script on coarser cells, so this checks that the script repeats itself
   and the cell size, not the model. Their reports are in `refs/network3d_median_working/runs/`. See
   `refs/network3d_median_results.md`.
+- **By 29 December 2026 steps 4, 5 and 6 had been run again on that second machine** (`step4.jl`,
+  `step5.jl` and `step6.jl`), each ending with all its checks passed (18, 20 and 15).
+  `test/regress.jl check` found the outputs of steps 4 and 5 the same as their saved copies, character
+  for character (line endings apart), and the text step 6 printed in the terminal is its saved copy
+  line for line (blanks at the ends of lines apart; `check` was not run on its output). Until then
+  the three had been checked on the Linux machine only.
 - `scripts/aps_summary.jl` rebuilds every number of the APS abstract from the result files, so the whole
   set can be re-derived in seconds.
 

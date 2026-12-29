@@ -262,7 +262,8 @@ copy yet. Anything else that fails is news -- most of those numbers have only ev
 one four-core Linux machine. The exception is the vessel arrays of step 3: from 26 to 28 December
 2026 sixteen of their eighteen runs were made on a Windows machine with a newer Julia (1.13.5 against
 1.10.4) -- all but the 16-draw runs with the default oxygen values at 180 and 220 um -- and the
-three of those sixteen that had a saved copy came out the same to the character.
+three of those sixteen that had a saved copy came out the same to the character. Steps 4, 5 and 6
+were run there too by 29 December 2026, and what each printed is the same as its saved copy.
 
 `published` reads files only, so it should say `355 of 355 stand` anywhere.
 
