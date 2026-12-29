@@ -158,6 +158,7 @@ Very little, and never by fitting.
 | Thrombosed vessel share in resected glioblastoma (Prayson 2009) | Used as a **calibration**, not a validation |
 | Agreement with another model's thresholds (Bouchnita 2023) | **Not an independent test**: that model was tuned to the same experiment |
 | The model's sizes beside published measurements in human glioblastoma (six papers, three read in full) | **A comparison of sizes after the fact**, not a test: `refs/tissue_side_by_side.md` |
+| The geometry of the abstract's regular arrays against one published figure of 11 glioblastomas (Mayer 2012), by a rule committed before the figure was looked at | **Like the tissue in part.** Going by the middle line of each box in the figure, the tissue falls inside the range of the arrays' spacings in its share of area more than 80 µm from a vessel. It is closer-set than the arrays in its mean distance between capillaries and wider-set in its share of area more than 120 µm from a vessel. A regular array cannot be all three. It compares what is put in, not what comes out. `refs/tissue_geometry_result.md` |
 | The fibrin gel model against a published flow experiment at 12 conditions (Neeves 2010), by a rule committed before the run | **Does not agree.** A gel at all 4 conditions where the experiment had one, and also at 5 of the 8 where it had none: the model gels too easily, and blocks in seconds where the experiment took minutes. Which channels block at the highest release (4 of 4) and the trend (17 of 17 pairs) hold. `refs/fibrin_experiment_results.md` |
 
 **No prediction has been tested against glioblastoma tissue.** The two histology comparisons are
@@ -166,8 +167,12 @@ measurements in human glioblastoma (`refs/tissue_side_by_side.md`). The vessel s
 arrays are inside the range counted in three tumours. The scenario with half the vessels blocked
 is above the largest share counted in living tumour (43%, from an abstract). The default oxygen
 level at a vessel is above what was found beside most vessels in two of three tumours. One study
-saw no link between the number of clots and the necrotic share. That note also sets up one
-comparison of the arrays' geometry with a published figure that has not yet been looked at.
+saw no link between the number of clots and the necrotic share. That note also set up one
+comparison of the arrays' geometry with a published figure, with its rule fixed before the look.
+It was made the same day (`refs/tissue_geometry_result.md`): the arrays are like glioblastoma
+tissue in part. By the mean distance between capillaries the tissue is closer-set than the
+arrays, and by its share of area far from any vessel it is as wide as them or wider. That
+compares the geometry that is put into the model. It tests no prediction of the model.
 
 **The one test against a flow experiment did not pass.** On 29 December 2026 the fibrin gel
 model, which stands between "clotting has started" and "the vessel is blocked", was run at the

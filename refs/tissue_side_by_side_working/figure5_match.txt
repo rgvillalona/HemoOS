@@ -1,0 +1,17 @@
+python3 -I -B refs/tissue_side_by_side_working/array_geometry.py match ICD 95.7 109.5 123.4 153.3 191.2 DLF80 7.8 16.2 22.3 34.2 40.3 DLF120 3.3 7.2 12.3 18.1 23.4
+
+ICD 95.7 um: a regular array 93.1 um apart
+ICD 109.5 um: a regular array 106.0 um apart
+ICD 123.4 um: a regular array 119.0 um apart
+ICD 153.3 um: a regular array 147.2 um apart
+ICD 191.2 um: a regular array 183.1 um apart
+DLF80 7.8%: a regular array 178.2 um apart
+DLF80 16.2%: a regular array 187.3 um apart
+DLF80 22.3%: a regular array 194.5 um apart
+DLF80 34.2%: a regular array 211.3 um apart
+DLF80 40.3%: a regular array 221.9 um apart
+DLF120 3.3%: a regular array 246.3 um apart
+DLF120 7.2%: a regular array 256.2 um apart
+DLF120 12.3%: a regular array 264.4 um apart
+DLF120 18.1%: a regular array 273.6 um apart
+DLF120 23.4%: a regular array 282.9 um apart

@@ -359,6 +359,17 @@ blocked the same runs give no necrosis at 140 um and 6.2% at 240 um. And its 60 
 of a vessel is above what was found beside most vessels in two of three tumours. That note also
 fixes, before the look, how the geometry of the arrays will be compared with a published figure.
 
+The look was made the same day, after that note was pushed (`refs/tissue_geometry_result.md`).
+By the rule the abstract's arrays are like glioblastoma tissue in part: the tissue falls inside
+their range in one measure of three. Going by the line in each box for 11 glioblastomas (Mayer
+et al. 2012, figure 5), the mean distance between capillaries is that of a regular array 119 um
+apart, closer-set than the abstract's 140 to 240 um. The share of the area more than 80 um from
+a vessel is that of an array 194 um apart, inside. The share more than 120 um from a vessel is
+that of an array 264 um apart, wider-set. No regular array is all three; tissue has crowded and
+empty places and a regular array has neither. Of the arrays that were run the one 180 um apart
+is nearest. This compares the geometry that is put in. It does not test the clotting rule, the
+oxygen values or the necrosis, and no number of the abstract changes.
+
 ### The fibrin model against a flow experiment (29 December 2026)
 
 The abstract's limits say that clotting onset is equated with blockage. Step 4 is the model's

@@ -3,6 +3,7 @@
 Written 29 December 2026. Published measurements in human glioblastoma are set beside figures the
 model had already produced. Nothing was run for this note, and nothing in `src/` or `scripts/`
 changes. One comparison, in section 6, is still to be made; its rule is written here first.
+(It was made later the same day, after this note was pushed: `refs/tissue_geometry_result.md`.)
 
 **In short.** What goes into the model (how wide its vessels are, how far apart, how many carry a
 clot, how much oxygen they bring) lies inside or at the edge of what was measured in human
@@ -253,6 +254,11 @@ the result will be rough.
 **Order.** This note is committed and pushed first. Then the figure is read, by eye, and the
 result is written into its own note whatever it says, with the values read, so that anyone can
 check them against the figure.
+
+(Added afterwards, nothing above changed: the figure was read on 29 December 2026 after the
+push. By the rule above the abstract's arrays are like glioblastoma tissue in part: the line is
+inside in one measure of three. The values read and the rest are in
+`refs/tissue_geometry_result.md`.)
 
 ## 7. Sources, and what was not read
 

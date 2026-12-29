@@ -1,0 +1,59 @@
+image: 770 by 417 pixels, sha256 d20c44769f72d7f31ac77656161c5a3e81814c2d082f510dc9b7e8f594197b75
+
+left axis: tick marks at rows 63.35, 121.54, 180.09, 238.54, 296.76, 355.39
+   they say 250, 200, 150, 100, 50, 0; rows between neighbours 58.19, 58.55, 58.45, 58.23, 58.63
+   one row is 0.856 units; the ticks lie on a straight line within 0.11 units
+right axis: tick marks at rows 63.36, 121.55, 180.09, 238.53, 296.77, 355.40
+   they say 50, 40, 30, 20, 10, 0; rows between neighbours 58.18, 58.55, 58.43, 58.25, 58.63
+   one row is 0.171 units; the ticks lie on a straight line within 0.02 units
+the two axes have their ticks at the same rows within 0.01 rows
+
+glioblastomas (grey boxes): rows, then values
+ICD-M (columns 150 to 182, read on the left axis)
+   whisker ends: upper columns 157 to 175, middle 166.0; lower columns 157 to 174, middle 165.5
+   another line above the upper whisker end: rows 119 to 120, columns 112 to 167: not centred on the box, the bracket of the test
+   dark pixels beyond the whisker ends, apart from that bracket: row 114, columns 150
+   highest          row  131.96 (line 2.3 rows thick)     191.2 um
+   box, upper end   row  176.26 (line 2.2 rows thick)     153.3 um
+   line in the box  row  211.14 (line 2.2 rows thick)     123.4 um
+   box, lower end   row  227.38 (line 2.1 rows thick)     109.5 um
+   lowest           row  243.51 (line 2.2 rows thick)      95.7 um
+ICD-SD (columns 310 to 341, read on the left axis)
+   whisker ends: upper columns 317 to 334, middle 325.5; lower columns 317 to 334, middle 325.5
+   another line above the upper whisker end: rows 92 to 93, columns 271 to 325: not centred on the box, the bracket of the test
+   dark pixels beyond the whisker ends, apart from that bracket: none
+   highest          row  105.82 (line 2.3 rows thick)     213.6 um
+   box, upper end   row  139.40 (line 2.1 rows thick)     184.8 um
+   line in the box  row  199.00 (line 2.3 rows thick)     133.8 um
+   box, lower end   row  215.31 (line 2.2 rows thick)     119.8 um
+   lowest           row  241.56 (line 2.2 rows thick)      97.4 um
+DLF80 (columns 490 to 521, read on the right axis)
+   whisker ends: upper columns 497 to 514, middle 505.5; lower columns 497 to 514, middle 505.5
+   another line above the upper whisker end: rows 106 to 108, columns 452 to 506: not centred on the box, the bracket of the test
+   dark pixels beyond the whisker ends, apart from that bracket: none
+   highest          row  119.83 (line 2.2 rows thick)      40.3 %
+   box, upper end   row  155.80 (line 2.2 rows thick)      34.2 %
+   line in the box  row  225.18 (line 2.2 rows thick)      22.3 %
+   box, lower end   row  260.55 (line 2.1 rows thick)      16.2 %
+   lowest           row  309.67 (line 2.2 rows thick)       7.8 %
+DLF120 (columns 649 to 681, read on the right axis)
+   whisker ends: upper columns 656 to 674, middle 665.0; lower columns 656 to 674, middle 665.0
+   another line above the upper whisker end: rows 205 to 206, columns 611 to 666: not centred on the box, the bracket of the test
+   dark pixels beyond the whisker ends, apart from that bracket: none
+   highest          row  218.51 (line 2.2 rows thick)      23.4 %
+   box, upper end   row  249.34 (line 2.1 rows thick)      18.1 %
+   line in the box  row  283.58 (line 2.1 rows thick)      12.3 %
+   box, lower end   row  313.06 (line 2.3 rows thick)       7.2 %
+   lowest           row  335.76 (line 2.3 rows thick)       3.3 %
+
+| Measure | lowest drawn | box, lower end | line in the box | box, upper end | highest drawn |
+|---|---|---|---|---|---|
+| ICD-M (um) | 95.7 | 109.5 | 123.4 | 153.3 | 191.2 |
+| ICD-SD (um) | 97.4 | 119.8 | 133.8 | 184.8 | 213.6 |
+| DLF80 (%) | 7.8 | 16.2 | 22.3 | 34.2 | 40.3 |
+| DLF120 (%) | 3.3 | 7.2 | 12.3 | 18.1 | 23.4 |
+
+one row of the image is 0.86 um on the left axis and 0.17 points on the right axis
+
+for array_geometry.py match (ICD-SD is not a measure of the rule):
+   ICD 95.7 109.5 123.4 153.3 191.2 DLF80 7.8 16.2 22.3 34.2 40.3 DLF120 3.3 7.2 12.3 18.1 23.4

@@ -615,7 +615,7 @@ chosen from the literature and not fitted to these distances. It is a plausibili
    one occlusion is therefore probably underestimated.
 5. **A regular array.** Tumour vessels are irregular; glioblastomas show more varied distances
    between capillaries than anaplastic astrocytomas (Mayer et al. 2012, p = 0.02; read on
-   29 December 2026, see `refs/tissue_side_by_side.md`, where section 6 sets up a comparison).
+   29 December 2026, `refs/tissue_side_by_side.md`; compared in `refs/tissue_geometry_result.md`).
 6. **The shear rate is from melanoma**, not glioma, and half the vessels in that study had no
    flow at all.
 7. **No feedback yet.** Hypoxia does not raise TF, so there is no loop and no tipping point.

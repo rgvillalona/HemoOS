@@ -1,0 +1,56 @@
+Table A. Read from the figure, glioblastomas (n = 11).
+
+| Measure | lowest drawn | box, lower end | line in the box | box, upper end | highest drawn |
+|---|---|---|---|---|---|
+| ICD (um), measured | 95.7 | 109.5 | 123.4 | 153.3 | 191.2 |
+| ICD (um), by eye first | 95 | 110 | 123 | 153 | 191 |
+| DLF80 (%), measured | 7.8 | 16.2 | 22.3 | 34.2 | 40.3 |
+| DLF80 (%), by eye first | 8 | 16 | 22 | 34 | 40 |
+| DLF120 (%), measured | 3.3 | 7.2 | 12.3 | 18.1 | 23.4 |
+| DLF120 (%), by eye first | 3 | 7 | 12 | 18 | 23 |
+
+largest difference between the two readings: 0.7 um (ICD), 0.4 points (the two shares)
+
+Table B. The spacing of the regular array that has each value (um).
+
+| Measure | lowest drawn | box, lower end | line in the box | box, upper end | highest drawn |
+|---|---|---|---|---|---|
+| ICD | 93.1 | 106.0 | 119.0 | 147.2 | 183.1 |
+| DLF80 | 178.2 | 187.3 | 194.5 | 211.3 | 221.9 |
+| DLF120 | 246.3 | 256.2 | 264.4 | 273.6 | 282.9 |
+
+the same from the reading by eye: ICD 92.5, 106.5, 118.7, 146.9, 182.9; DLF80 178.5, 187.0, 194.1, 211.0, 221.3; DLF120 245.3, 255.8, 263.9, 273.4, 282.2
+largest difference between the two in a spacing: 1.0 um
+
+Table C. The rule, by the line in the box.
+
+| Measure | Line in the box | A regular array with that value | By the rule |
+|---|---|---|---|
+| ICD | 123.4 um | 119.0 um apart | closer-set than the abstract's arrays |
+| DLF80 | 22.3% | 194.5 um apart | inside the abstract's arrays; nearest is the 180 um array |
+| DLF120 | 12.3% | 264.4 um apart | wider-set than the abstract's arrays |
+
+inside in 1 of the 3 measures: the abstract's arrays are like it in part
+the reading by eye gives the same class in each measure
+the three lines fit arrays 119.0, 194.5 and 264.4 um apart: the widest is 2.2 times the closest
+
+What the writer expected for the line in the box, and what came:
+   ICD: expected 70 to 140 um (closer-set); came 123.4 um: inside the expected range
+   DLF80: expected 5 to 30% (inside); came 22.3%: inside the expected range
+   DLF120: expected 1 to 15% (at the upper edge or above it); came 12.3%: inside the expected range
+   the 78 um array inside the range of the tumours by ICD: expected yes; its ICD is 79.4 um and the
+   lowest value drawn is 95.7 um: NO
+
+Table D. Each array of the saved runs beside the values drawn (its own value; where that lies).
+
+| Spacing (um) | ICD: own value / beside the values drawn | DLF80: own value / beside the values drawn | DLF120: own value / beside the values drawn | inside the range drawn |
+|---|---|---|---|---|
+| 78 | 79.4 um / below the lowest | 0.0% / below the lowest | 0.0% / below the lowest | in 0 of 3 measures |
+| 140 | 145.6 um / inside the box | 0.0% / below the lowest | 0.0% / below the lowest | in 1 of 3 measures |
+| 180 | 188.0 um / inside the range, outside the box | 9.3% / inside the range, outside the box | 0.0% / below the lowest | in 2 of 3 measures |
+| 220 | 230.1 um / above the highest | 39.3% / inside the range, outside the box | 0.0% / below the lowest | in 1 of 3 measures |
+| 240 | 251.2 um / above the highest | 49.0% / above the highest | 1.6% / below the lowest | in 0 of 3 measures |
+
+Outside the rule: the spread of the distances within a tumour (ICD-SD, um):
+   lowest 97.4, box 119.8 to 184.8, line 133.8, highest 213.6; the line is 1.08 times the line of the mean
+   in a regular array every distance is the same and this spread is zero

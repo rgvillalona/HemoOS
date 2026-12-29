@@ -71,7 +71,9 @@ output byte for byte is a problem to explain, not to accept.
 
 - **Not validated against glioblastoma tissue.** Tests so far are against published measurements
   in other tumours, and they are made without fitting. Sizes have been set beside measurements in
-  human glioblastoma, after the fact (`refs/tissue_side_by_side.md`).
+  human glioblastoma, after the fact (`refs/tissue_side_by_side.md`). The geometry of the regular
+  arrays was compared with one published figure by a rule fixed before the look, and is like the
+  tissue in part (`refs/tissue_geometry_result.md`).
 - **Not shown that a clot blocks the vessel.** The published numbers treat the start of clotting as
   blockage. The fibrin gel model that goes further was set against a flow experiment and forms its
   gel too easily there (`refs/fibrin_experiment_results.md`).
