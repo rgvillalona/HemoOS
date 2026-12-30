@@ -13,6 +13,13 @@
 # measured in a rat carcinoma) and poster_necrosis_both.svg (the two side by side), and prints every
 # number drawn with the file it was read from.
 #
+# A second figure, figures/poster_distances.svg, sets three distances between tissue and its nearest
+# vessel side by side: as measured in sections of 11 glioblastomas (the reading of the published
+# figure in refs/tissue_side_by_side_working/), in the regular arrays of the runs (the same folder),
+# and in random layouts of vessels without and with vessel-free gaps (refs/layout_working/). It needs
+# no run of scripts/rule_in_layout.jl: the layouts are fixed by that script's seed, and the tables
+# read here were made before any run. It is not written with "forecast".
+#
 # The drawing follows a few fixed choices: one hue from light to dark as the vessels get farther
 # apart (the spacings are an ordered scale), a second hue for the layouts, every line named at its
 # end, names and numbers in text ink and never in the colour of a line, a hairline grid. The colours
@@ -144,6 +151,7 @@ const XMAX = 82.0
 
 esc(s) = replace(replace(replace(String(s), "&" => "&amp;"), "<" => "&lt;"), ">" => "&gt;")
 p1(v) = string(round(v, digits = 1))
+p2(v) = string(round(v, digits = 2))
 
 # The width of a text in Arial, near enough to keep names and numbers clear of the lines (em per character).
 const EM = Dict('i' => 0.22, 'j' => 0.22, 'l' => 0.22, 'f' => 0.28, 't' => 0.28, 'r' => 0.33, 'm' => 0.83, 'w' => 0.72,
@@ -372,3 +380,262 @@ const suffix = forecast ? "_forecast" : ""
 figure(joinpath(FIG, string("poster_necrosis", suffix, ".svg")), 1)
 figure(joinpath(FIG, string("poster_necrosis_rat", suffix, ".svg")), 2)
 figure(joinpath(FIG, string("poster_necrosis_both", suffix, ".svg")), 0)
+
+# ================================================================ the second figure: three distances
+# How far tissue lies from its vessels, by the three measures of Mayer et al. (Int J Oncol 2012,
+# figure 5; sections of 11 glioblastomas), beside the same three in the regular arrays of the runs
+# and in two kinds of random layout: vessels at random, and vessels at random outside a few
+# vessel-free discs (the layouts of scripts/rule_in_layout.jl). Every number is read from a file
+# that was saved when it was worked out:
+#   refs/tissue_side_by_side_working/read_figure5.txt     the box plot of the tumours, read off the figure
+#   refs/tissue_side_by_side_working/array_geometry.txt   the regular arrays
+#   refs/tissue_side_by_side_working/figure5_match.txt    the regular array that has each value of the tumours
+#   refs/layout_working/layouts_julia.txt                 the 12 layouts of the run, as rule_in_layout.jl builds them
+#   refs/layout_working/no_discs.txt                      the same without the vessel-free discs (second program)
+# Writes figures/poster_distances.svg. A third hue names the layouts without gaps; every row is named
+# at its left, so no colour has to be told from another.
+const TISSUE = joinpath(ROOT, "refs", "tissue_side_by_side_working")
+const AQUA = "#00b894"
+const BOXGREY = "#b3b3b3"
+
+struct Measure
+    key::String                # as the saved files call it
+    heading::String            # above its plot
+    under::String              # under the heading: what the numbers are
+    unit::String               # after a number
+    box::Vector{Float64}       # the 11 tumours: lowest drawn, lower end of the box, its line, upper end, highest drawn
+    top::Float64               # the right end of the axis
+    step::Int                  # between tick marks
+    spacing::Vector{Float64}   # for each of the five values: how far apart the vessels of the regular array are that has it
+end
+
+struct Row
+    label::Vector{String}      # one or two lines at the left
+    colour::String
+    value::Vector{Float64}     # by measure: an array's own value, or the mean of the layouts
+    low::Vector{Float64}       # the lowest and the highest of the layouts; the value itself for an array
+    high::Vector{Float64}
+    each::Vector{Vector{Float64}}   # every layout, by measure; empty for an array
+    source::String
+end
+
+bars(l) = String[strip(c) for c in split(l, '|') if !isempty(strip(c))]
+
+function tumour_box(name)
+    L = readlines(joinpath(TISSUE, "read_figure5.txt"))
+    k = findfirst(l -> startswith(l, string("| ", name, " |")), L)
+    k === nothing && error("read_figure5.txt has no row for ", name)
+    v = parse.(Float64, bars(L[k])[2:6])
+    issorted(v) || error("read_figure5.txt, ", name, ": the five values are not in order")
+    v
+end
+
+function matching_spacing(key, value)
+    for l in eachline(joinpath(TISSUE, "figure5_match.txt"))
+        m = match(r"^(\w+) ([\d.]+)(?: um|%): a regular array ([\d.]+) um apart$", l)
+        m !== nothing && m[1] == key && parse(Float64, m[2]) == value && return parse(Float64, m[3])
+    end
+    error("figure5_match.txt has no line for ", key, " ", value)
+end
+
+const measures = let icd = tumour_box("ICD-M (um)"), f80 = tumour_box("DLF80 (%)"), f120 = tumour_box("DLF120 (%)")
+    (Measure("ICD", "Distance between vessels", "mean, µm", " µm", icd, 260.0, 50, [matching_spacing("ICD", v) for v in icd]),
+     Measure("DLF80", "Farther than 80 µm from a vessel", "% of the area", "%", f80, 50.0, 10, [matching_spacing("DLF80", v) for v in f80]),
+     Measure("DLF120", "Farther than 120 µm from a vessel", "% of the area", "%", f120, 50.0, 10, [matching_spacing("DLF120", v) for v in f120]))
+end
+# No regular array lies between the whiskers in the first measure and in the third: the widest array
+# that has the tumours' distance between vessels is closer-set than the closest that has their
+# tissue beyond 120 um. The title of the figure says so, and this line holds it to that.
+measures[1].spacing[5] < measures[3].spacing[1] || error("a regular array could now lie between the whiskers in the first and the third measure: the figure's title no longer holds")
+const tumour_spread = tumour_box("ICD-SD (um)")[3]         # the spread of the distance inside a tumour: not matched by any layout here
+
+function array_rows()
+    file = joinpath(TISSUE, "array_geometry.txt")
+    L = readlines(file)
+    startswith(L[1], "| Spacing (um) | ICD (um) | DLF80 (%) | DLF120 (%) |") || error("array_geometry.txt does not start with the table of the five arrays")
+    rows = Row[]
+    for (k, l) in enumerate(L[3:7])
+        v = parse.(Float64, bars(l)[1:4])
+        v[1] == (78, 140, 180, 220, 240)[k] || error("array_geometry.txt: the arrays are not 78, 140, 180, 220 and 240 um apart")
+        push!(rows, Row([string(round(Int, v[1]), k == 1 ? " µm apart" : " µm")], BLUES[k], v[2:4], v[2:4], v[2:4], Vector{Float64}[], relpath(file, ROOT)))
+    end
+    rows
+end
+
+"""
+The layouts of one table: for each, the distance between vessels (um) and the area farther than 80
+and than 120 um from a vessel (%), with the means as the table prints them, the mean spread of the
+distance and the mean number of vessels per mm2. `ncols` numbers stand in a row of a layout, the
+area beyond 80 um at place `at` and the vessels per mm2 just before it.
+"""
+function layout_table(lines, ncols, at)
+    each = Vector{Float64}[]; means = Float64[]; sd = NaN; density = NaN; densities = Float64[]
+    for l in lines
+        t = split(l)
+        isempty(t) && continue
+        if length(t) == ncols && all(x -> tryparse(Float64, x) !== nothing, t)
+            v = parse.(Float64, t)
+            v[1] == length(each) + 1 || error("the rows of the layouts are not in order: ", l)
+            push!(each, [v[at + 2], v[at], v[at + 1]])
+            push!(densities, v[at - 1])
+        elseif t[1] == "mean" && length(t) == 6
+            v = parse.(Float64, t[2:6])
+            means = [v[4], v[2], v[3]]; sd = v[5]; density = v[1]
+        end
+    end
+    (length(each) == 12 && length(means) == 3) || error("expected 12 layouts and a row of means, found ", length(each), " layouts")
+    for k in 1:3                                            # the row of means is the mean of the rows, to the last digit printed
+        abs(sum(e[k] for e in each) / 12 - means[k]) <= 0.051 || error("the row of means is not the mean of the 12 rows")
+    end
+    abs(sum(densities) / 12 - density) <= 0.051 || error("the mean number of vessels per mm2 is not the mean of the 12 rows")
+    (each = each, means = means, sd = sd, density = density)
+end
+
+function random_rows()
+    # without discs: of the numbers of vessels tried, the one whose distance between vessels is nearest the tumours'
+    file = joinpath(LAYOUT, "no_discs.txt")
+    blocks = Vector{String}[]
+    for l in eachline(file)
+        startswith(l, "no vessel-free discs,") && push!(blocks, String[])
+        isempty(blocks) || push!(blocks[end], l)
+    end
+    tables = [layout_table(b, 10, 6) for b in blocks]
+    pick = argmin([abs(t.means[1] - measures[1].box[3]) for t in tables])
+    plain = tables[pick]
+    said = match(r"^no vessel-free discs, (\d+) vessel draws", blocks[pick][1])[1]
+    file2 = joinpath(LAYOUT, "layouts_julia.txt")
+    L = readlines(file2)
+    from = findfirst(l -> startswith(l, "Part 1."), L)
+    from === nothing && error("layouts_julia.txt has no Part 1")
+    gaps = layout_table(L[from:end], 8, 5)
+    span(t, f) = [f(e[k] for e in t.each) for k in 1:3]
+    (rows = [Row(["without gaps"], AQUA, plain.means, span(plain, minimum), span(plain, maximum), plain.each,
+                 string(relpath(file, ROOT), ", the table for ", said, " vessel draws")),
+             Row(["with vessel-free gaps", "the glioblastoma-like layouts"], ORANGE, gaps.means, span(gaps, minimum), span(gaps, maximum), gaps.each,
+                 relpath(file2, ROOT))],
+     spread = gaps.sd, density = (plain.density, gaps.density))        # vessels per mm2 of scored tissue: without gaps, with gaps
+end
+
+const array_part = array_rows()
+const random_part = random_rows()
+inside(v, m::Measure) = m.box[1] <= v <= m.box[5]         # between the ends of the whiskers: "inside the range drawn"
+within(r::Row) = count(inside(r.value[k], measures[k]) for k in 1:3)
+const every_gap_layout_inside = all(inside(e[k], measures[k]) for e in random_part.rows[2].each, k in 1:3)
+
+println()
+println("three distances: the 11 tumours, the regular arrays, the random layouts")
+for m in measures
+    println("  ", rpad(m.key, 7), "tumours: lowest ", m.box[1], ", box ", m.box[2], " to ", m.box[4], ", line ", m.box[3], ", highest ", m.box[5],
+            "; regular arrays with these values have vessels ", join(m.spacing, ", "), " um apart")
+end
+println("  (", relpath(joinpath(TISSUE, "read_figure5.txt"), ROOT), ", ", relpath(joinpath(TISSUE, "figure5_match.txt"), ROOT), ")")
+for r in vcat(array_part, random_part.rows)
+    println("  ", rpad(replace(join(r.label, ": "), "µm" => "um"), 54), join((string(r.value[k], isempty(r.each) ? "" : string(" (", r.low[k], "-", r.high[k], ")")) for k in 1:3), ", "),
+            "; inside the range drawn for the tumours in ", within(r), " of 3")
+    println("  ", " "^54, "(", r.source, ")")
+end
+println("  every one of the 12 layouts with gaps lies inside the range drawn in all three measures: ", every_gap_layout_inside ? "yes" : "no")
+println("  the spread of the distance between vessels: ", tumour_spread, " um at the line of the tumours' box, ", random_part.spread, " um in the layouts with gaps")
+
+function distances_figure(path)
+    W = 1752.0
+    pw, gap, left, pad, pitch = 390.0, 40.0, 316.0, 14.0, 38.0
+    under = wrap(string("Three measures of how far tissue lies from its nearest vessel, from sections of 11 glioblastomas (Mayer et al. 2012), in the regular arrays of the model and in random layouts. ",
+                        "By their distance between vessels the tumours are like regular arrays ", measures[1].spacing[1], " to ", measures[1].spacing[5],
+                        " µm apart, by their tissue beyond 120 µm like arrays ", measures[3].spacing[1], " to ", measures[3].spacing[5],
+                        " µm apart: no regular array is both. The layouts with gaps were built to have all three distances."), 16, W - 48)
+    top = 46.0 + 22 * length(under) + 84
+    y(s) = top + 40 + pitch * s                             # the lines of the plot, from the top: 0 the tumours, 2 to 6 the arrays, 8 and 9 the layouts
+    bottom = y(9) + 30
+    slots = vcat([(k + 1, r) for (k, r) in enumerate(array_part)], [(k + 7, r) for (k, r) in enumerate(random_part.rows)])
+
+    notes = String["Tumours: the box plot of figure 5 of Mayer et al. 2012, measured on whole sections with gross necrosis left out and read here off the published figure: the box, its line, and whiskers to the lowest and the highest value drawn (the range drawn). The bands carry the box and the whiskers down the plot.",
+                   "Distance between vessels: the diameter of the circle with the area of the tissue nearest to one vessel, as in that paper.",
+                   "Regular arrays: the hexagonal arrays of the runs, vessels of radius 10 µm.",
+                   "Random layouts: squares of tissue 2 mm on a side, vessels of radius 10 µm with centres at least 40 µm apart; the dot is the mean of 12 layouts and the line runs from the lowest to the highest of them.",
+                   string("Without gaps: ", p1(random_part.density[1]), " vessels per mm² on average, of the numbers of vessels tried the one that brings the distance between vessels nearest the tumours'."),
+                   string("With gaps: ", p1(random_part.density[2]), " vessels per mm² on average and five vessel-free discs of radius 260 µm in each layout; the number and the size of the discs were chosen so that the three distances come out.")]
+    every_gap_layout_inside && push!(notes, "Each of the 12 lies inside the range drawn in all three.")
+    push!(notes, string("Not matched: the spread of the distance between vessels inside a tumour (its standard deviation), ", tumour_spread, " µm at the line of the box in the same figure and ", random_part.spread, " µm in the layouts with gaps."))
+    push!(notes, "A section shows only the vessels that cross it, so tissue can look farther from a vessel than it is.")
+    foot = wrap(join(notes, " "), 13, W - 48)
+    H = bottom + 62 + 18 * length(foot) + 10
+
+    io = IOBuffer()
+    println(io, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+    println(io, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"", p1(W), "\" height=\"", p1(H), "\" viewBox=\"0 0 ", p1(W), " ", p1(H),
+            "\" font-family=\"Arial, Helvetica, sans-serif\">")
+    println(io, "<rect width=\"", p1(W), "\" height=\"", p1(H), "\" fill=\"#ffffff\"/>")
+    text!(io, 24, 40, "Regular arrays cannot have the three vessel distances measured in glioblastoma tissue; layouts with vessel-free gaps can"; size = 25, fill = INK, weight = "bold")
+    for (k, line) in enumerate(under)
+        text!(io, 24, 46 + 22 * k, line; size = 16)
+    end
+
+    # at the left: what each line of the plot is
+    text!(io, 24, y(0) - 2, "Glioblastoma tissue"; fill = INK, weight = "bold")
+    text!(io, 24, y(0) + 15, "sections of 11 tumours"; size = 13)
+    text!(io, 24, y(1) + 5.5, "Regular arrays"; fill = INK, weight = "bold")
+    text!(io, 24, y(7) + 5.5, "Random layouts"; fill = INK, weight = "bold")
+    text!(io, 24 + width("Random layouts", 16; bold = true) + 10, y(7) + 5.5, "mean and range of 12"; size = 13)
+    for (s, r) in slots
+        if length(r.label) == 1
+            text!(io, 40, y(s) + 5.5, r.label[1]; fill = INK)
+        else
+            text!(io, 40, y(s) - 2, r.label[1]; fill = INK)
+            text!(io, 40, y(s) + 15, r.label[2]; size = 13)
+        end
+    end
+    # at the right: in how many of the three measures a row lies inside the range drawn for the tumours
+    text!(io, W - 24, y(0) - 2, "inside the range drawn"; size = 13, anchor = "end")
+    text!(io, W - 24, y(0) + 14, "for the tumours, in"; size = 13, anchor = "end")
+    for (s, r) in slots
+        text!(io, W - 24, y(s) + 6, string(within(r), " of 3"); size = 17, fill = INK, weight = "bold", anchor = "end")
+    end
+
+    for (k, m) in enumerate(measures)
+        ox = left + (k - 1) * (pw + gap)
+        sx(v) = ox + pad + v / m.top * (pw - 2 * pad)
+        text!(io, ox, top - 30, m.heading; size = 17, fill = INK, weight = "bold")
+        text!(io, ox, top - 10, m.under; size = 14)
+        # the tumours, carried down the plot: from whisker to whisker, and the box
+        println(io, "<rect x=\"", p2(sx(m.box[1])), "\" y=\"", p2(top), "\" width=\"", p2(sx(m.box[5]) - sx(m.box[1])), "\" height=\"", p2(bottom - top),
+                "\" fill=\"", INK, "\" fill-opacity=\"0.04\"/>")
+        println(io, "<rect x=\"", p2(sx(m.box[2])), "\" y=\"", p2(top), "\" width=\"", p2(sx(m.box[4]) - sx(m.box[2])), "\" height=\"", p2(bottom - top),
+                "\" fill=\"", INK, "\" fill-opacity=\"0.07\"/>")
+        for (s, _) in slots                                 # a hairline for every row of dots
+            println(io, "<line x1=\"", p2(ox), "\" y1=\"", p2(y(s)), "\" x2=\"", p2(ox + pw), "\" y2=\"", p2(y(s)), "\" stroke=\"", GRID, "\" stroke-width=\"1\"/>")
+        end
+        println(io, "<line x1=\"", p2(ox), "\" y1=\"", p2(bottom), "\" x2=\"", p2(ox + pw), "\" y2=\"", p2(bottom), "\" stroke=\"", AXIS, "\" stroke-width=\"1\"/>")
+        for t in 0:m.step:floor(Int, m.top)
+            println(io, "<line x1=\"", p2(sx(t)), "\" y1=\"", p2(bottom), "\" x2=\"", p2(sx(t)), "\" y2=\"", p2(bottom + 6), "\" stroke=\"", AXIS, "\" stroke-width=\"1\"/>")
+            text!(io, sx(t), bottom + 25, string(t); anchor = "middle")
+        end
+        println(io, "<line x1=\"", p2(sx(m.box[3])), "\" y1=\"", p2(y(0) + 13), "\" x2=\"", p2(sx(m.box[3])), "\" y2=\"", p2(bottom), "\" stroke=\"", INK2,
+                "\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/>")
+        # the box plot itself, in the first line
+        println(io, "<line x1=\"", p2(sx(m.box[1])), "\" y1=\"", p2(y(0)), "\" x2=\"", p2(sx(m.box[5])), "\" y2=\"", p2(y(0)), "\" stroke=\"", INK2, "\" stroke-width=\"1.5\"/>")
+        for v in (m.box[1], m.box[5])
+            println(io, "<line x1=\"", p2(sx(v)), "\" y1=\"", p2(y(0) - 6), "\" x2=\"", p2(sx(v)), "\" y2=\"", p2(y(0) + 6), "\" stroke=\"", INK2, "\" stroke-width=\"1.5\"/>")
+        end
+        println(io, "<rect x=\"", p2(sx(m.box[2])), "\" y=\"", p2(y(0) - 10), "\" width=\"", p2(sx(m.box[4]) - sx(m.box[2])), "\" height=\"20\" fill=\"", BOXGREY, "\"/>")
+        println(io, "<line x1=\"", p2(sx(m.box[3])), "\" y1=\"", p2(y(0) - 13), "\" x2=\"", p2(sx(m.box[3])), "\" y2=\"", p2(y(0) + 13), "\" stroke=\"", INK, "\" stroke-width=\"2.5\"/>")
+        text!(io, sx(m.box[3]), y(0) - 20, string(p1(m.box[3]), m.unit); size = 15, fill = INK, weight = "bold", anchor = "middle")
+        # the rows: a dot for an array; for 12 layouts a line from the lowest to the highest and a dot at the mean, with its number
+        for (s, r) in slots
+            if !isempty(r.each)
+                println(io, "<line x1=\"", p2(sx(r.low[k])), "\" y1=\"", p2(y(s)), "\" x2=\"", p2(sx(r.high[k])), "\" y2=\"", p2(y(s)), "\" stroke=\"", r.colour,
+                        "\" stroke-width=\"3\" stroke-linecap=\"round\"/>")
+            end
+            println(io, "<circle cx=\"", p2(sx(r.value[k])), "\" cy=\"", p2(y(s)), "\" r=\"6\" fill=\"", r.colour, "\" stroke=\"#ffffff\" stroke-width=\"2\"/>")
+            isempty(r.each) || text!(io, max(sx(r.high[k]) + 5, sx(r.value[k]) + 9) + 5, y(s) + 5.5, string(p1(r.value[k]), m.unit); size = 15, fill = INK, weight = "bold")
+        end
+    end
+    for (k, line) in enumerate(foot)
+        text!(io, 24, bottom + 62 + 18 * k, line; size = 13)
+    end
+    println(io, "</svg>")
+    write(path, take!(io))
+    println("wrote ", relpath(path, ROOT))
+end
+
+forecast || distances_figure(joinpath(FIG, "poster_distances.svg"))

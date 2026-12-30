@@ -590,9 +590,22 @@ start figures\poster_necrosis_both.svg
 It writes `poster_necrosis.svg` (default values), `poster_necrosis_rat.svg` (rat values) and
 `poster_necrosis_both.svg` (the two side by side) into `figures\`, and prints every number it
 draws with the file it was read from. Once the two runs of `scripts\rule_in_layout.jl` are saved
-in `refs\layout_working\runs\`, their line is drawn too. A check written in Python reads the
-three files back, point by point, and sets them beside the tables (it should end
-`465 of 465 items as drawn` while there is no line of the layouts):
+in `refs\layout_working\runs\`, their line is drawn too.
+
+The same command writes a second figure, `poster_distances.svg`: three distances between tissue
+and its nearest vessel (the mean distance between vessels, and the share of the area farther
+than 80 um and farther than 120 um from a vessel), as measured in sections of 11 glioblastomas,
+in the five regular arrays, and in random layouts of vessels without and with vessel-free gaps.
+It shows why the layouts of `scripts\rule_in_layout.jl` were built: no regular array has all
+three distances of the tissue, and the layouts with gaps were made to have them. It needs no run
+either, because the layouts are fixed by the seed of that script:
+
+```powershell
+start figures\poster_distances.svg
+```
+
+A check written in Python reads the four files back, mark by mark, and sets them beside the
+saved tables (it should end `691 of 691 items as drawn` while no run of the layouts is saved):
 
 ```powershell
 python -I -B refs\poster_working\check_figures.py .
@@ -1712,7 +1725,7 @@ Every script writes its pictures into `figures\` and its tables into `results\`.
 | 3, oxygen | `scripts\step3.jl` | `step3_map_open.svg`, `step3_map_closed.svg`, `step3_krogh.svg`, `step3_spacing.svg` |
 | 3, the chain | `scripts\necrosis_chain.jl` | `step3_chain_rule.svg`, `step3_chain_map.svg` |
 | 3, the vessel array | `scripts\rule_in_array.jl`, then `scripts\array_figure.jl` | `step3_array_map.svg`, `step3_array_share.svg`, `abstract_panel_C.svg` |
-| 3, the vessel array, for the poster | `scripts\poster_figures.jl` (reads `expected\`; no run needed) | `poster_necrosis.svg`, `poster_necrosis_rat.svg`, `poster_necrosis_both.svg` |
+| 3, the vessel array, for the poster | `scripts\poster_figures.jl` (reads `expected\` and `refs\`; no run needed) | `poster_necrosis.svg`, `poster_necrosis_rat.svg`, `poster_necrosis_both.svg`, `poster_distances.svg` |
 | 3, slices of tissue with the distances of glioblastoma | `scripts\rule_in_layout.jl` | `step3_layout_map_open.svg`, `step3_layout_map_150.svg`, `step3_layout_map_350.svg`, `step3_layout_share.svg`, `step3_layout_curve.svg` |
 | 4, fibrin gel | `scripts\step4.jl` | `step4_clot.html` (plays the run), `step4_closed.svg`, `step4_flow.svg` |
 | 4, one vessel of your own | `scripts\clot_try.jl 350 30 300` | `clot_try.html` (plays the run), `clot_try.svg` |
@@ -1830,7 +1843,7 @@ viewer.
 | `scripts\necrosis_chain.jl` | The chain: research step 2 decides whether a vessel clots, research step 3 computes the oxygen and the necrotic core. |
 | `scripts\rule_in_array.jl` | The rule applied to every vessel of an array, each with its own shear rate; the necrosis that follows, by TF length, by share of vessels clotted and by number of clotted neighbours. |
 | `scripts\array_figure.jl` | One figure panel from the array runs: necrosis against the share of vessels clotted, one curve per vessel spacing. |
-| `scripts\poster_figures.jl` | The poster's version of that panel, drawn from the saved outputs in `expected\` and from the saved runs of `rule_in_layout.jl`: five spacings, both sets of oxygen values, the clot counts of glioblastoma marked. `refs\poster_working\check_figures.py` checks the drawing against the tables. |
+| `scripts\poster_figures.jl` | The poster's version of that panel, drawn from the saved outputs in `expected\` and from the saved runs of `rule_in_layout.jl`: five spacings, both sets of oxygen values, the clot counts of glioblastoma marked. With it a second figure: three vessel distances measured in glioblastoma tissue beside those of the regular arrays and of the random layouts. `refs\poster_working\check_figures.py` checks both drawings against the tables. |
 | `scripts\rule_in_layout.jl` | The rule applied to every vessel of slices of tissue that have the distances measured in glioblastoma sections (vessels at random around vessel-free gaps); the necrosis and the hypoxia that follow, by TF length and by distance from a vessel. |
 | `scripts\time_rule.jl` | Times one simulated clotting decision against the rule. |
 | `scripts\cross_check.jl` | The model's thresholds at 100, 200 and 300 um beside a published model of the same experiment and the numbers reported for the experiment. |
