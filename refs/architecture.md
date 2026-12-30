@@ -89,7 +89,7 @@ leaves out, and where its equations come from.
 | Folder | What is in it |
 | --- | --- |
 | `test/runtests.jl` | 724 tests in one file, with a small harness instead of the Test standard library. Exits non-zero on any failure |
-| `scripts/` | 39 study scripts, one per result: `step1.jl` to `step7.jl`, the `aps_*.jl` set, the figure scripts, the cross-checks, `rule_in_network3d.jl` and `rule_in_layout.jl` |
+| `scripts/` | 40 study scripts, one per result: `step1.jl` to `step7.jl`, the `aps_*.jl` set, the figure scripts, the cross-checks, `rule_in_network3d.jl` and `rule_in_layout.jl` |
 | `expected/` | The saved output of each script. A rerun should match byte for byte |
 | `refs/` | The notes for each step, the submission records, and the BioModels file |
 | `results/`, `figures/` | Written by the scripts; not tracked by git |
