@@ -121,7 +121,7 @@ D:\Projects\Simulators\HemoOS\
     test\       runtests.jl  fixtures\ (two .xml files)
     scripts\    step1.jl  check_sbml.jl  step2.jl  calibrate_step2.jl  validate_step2.jl
                 compare_dissolved_switch.jl  strip_vs_disc.jl  abstract_figure.jl
-                verify_components.jl  step3.jl  necrosis_chain.jl  rule_in_array.jl
+                verify_components.jl  step3.jl  necrosis_chain.jl  rule_in_array.jl  rule_in_layout.jl
                 array_figure.jl  cross_check.jl  lumen_reach.jl  time_rule.jl
                 step4.jl  grid_check.jl  fibrin_flux.jl  fibrin_experiment.jl  clot_try.jl
                 step5.jl  cells_in_array.jl  cells_try.jl  step6.jl  loop_try.jl
@@ -746,6 +746,42 @@ julia --project=. test\regress.jl compare results\network3d_tumor_fadu1012_measu
 ```
 
 Expect `same: identical` each time.
+
+### The rule on slices of tissue with the distances of glioblastoma (two runs; about 15 and 11 minutes on four threads, estimated)
+
+The arrays above are regular: every vessel has six neighbours at one distance. In sections of
+glioblastoma the vessels are not. Measured there are the distance between vessels and the share of
+the tissue farther than 80 um and than 120 um from the nearest vessel, and no regular array has
+all three (`refs\tissue_geometry_result.md`). `scripts\rule_in_layout.jl` builds 12 slices of
+tissue that have them on average: vessels placed at random around a few vessel-free gaps. Every
+vessel gets a shear rate as in the arrays, and the rule and the oxygen model are the same.
+
+```powershell
+julia --project=. -t 4 scripts\rule_in_layout.jl
+julia --project=. -t 4 scripts\rule_in_layout.jl measured
+```
+
+The first uses the default oxygen values, the second the values measured in a rat carcinoma. The
+two can run at the same time in two windows. Each prints four parts (the layouts beside the
+distances of the tissue; every vessel open; the rule at nine TF lengths; what a section cannot
+show, and where clotting kills) and ends `10 of 10 checks passed`. The reports go to
+`results\step3_layout.txt` and `results\step3_layout_measured.txt`, with three tables each
+(`step3_layout*.csv`, `step3_layout_cases*.csv`, `step3_layout_vessels*.csv`), and five figures
+each go to `figures\`: `step3_layout_map_open`, `step3_layout_map_150`, `step3_layout_map_350`,
+`step3_layout_share` and `step3_layout_curve`. A second run replaces the first output without a
+warning.
+
+What the two are expected to print was written down and committed before either was made
+(`refs\layout_prediction.md`). The times above are estimates from single solves; the runs had not
+been made when this was written, and they are not part of `test\regress.jl check`.
+
+To see the layouts alone (a few seconds, nothing is solved), or to try the script on two other
+layouts with larger cells (about two minutes; these are not the layouts of the run):
+
+```powershell
+julia --project=. scripts\rule_in_layout.jl default 12 layouts
+julia --project=. -t 4 scripts\rule_in_layout.jl default 2 quick
+```
 
 ### Cross-check against published numbers (about 5 to 15 minutes)
 
@@ -1654,6 +1690,7 @@ Every script writes its pictures into `figures\` and its tables into `results\`.
 | 3, oxygen | `scripts\step3.jl` | `step3_map_open.svg`, `step3_map_closed.svg`, `step3_krogh.svg`, `step3_spacing.svg` |
 | 3, the chain | `scripts\necrosis_chain.jl` | `step3_chain_rule.svg`, `step3_chain_map.svg` |
 | 3, the vessel array | `scripts\rule_in_array.jl`, then `scripts\array_figure.jl` | `step3_array_map.svg`, `step3_array_share.svg`, `abstract_panel_C.svg` |
+| 3, slices of tissue with the distances of glioblastoma | `scripts\rule_in_layout.jl` | `step3_layout_map_open.svg`, `step3_layout_map_150.svg`, `step3_layout_map_350.svg`, `step3_layout_share.svg`, `step3_layout_curve.svg` |
 | 4, fibrin gel | `scripts\step4.jl` | `step4_clot.html` (plays the run), `step4_closed.svg`, `step4_flow.svg` |
 | 4, one vessel of your own | `scripts\clot_try.jl 350 30 300` | `clot_try.html` (plays the run), `clot_try.svg` |
 | 5, cells | `scripts\step5.jl` | `step5_cells.html` (plays the run), `step5_dead.svg`, `step5_cells_day10.svg`, `step5_cells_day10_C.svg`, `step5_lowoxygen_day1.svg` |
@@ -1770,6 +1807,7 @@ viewer.
 | `scripts\necrosis_chain.jl` | The chain: research step 2 decides whether a vessel clots, research step 3 computes the oxygen and the necrotic core. |
 | `scripts\rule_in_array.jl` | The rule applied to every vessel of an array, each with its own shear rate; the necrosis that follows, by TF length, by share of vessels clotted and by number of clotted neighbours. |
 | `scripts\array_figure.jl` | One figure panel from the array runs: necrosis against the share of vessels clotted, one curve per vessel spacing. |
+| `scripts\rule_in_layout.jl` | The rule applied to every vessel of slices of tissue that have the distances measured in glioblastoma sections (vessels at random around vessel-free gaps); the necrosis and the hypoxia that follow, by TF length and by distance from a vessel. |
 | `scripts\time_rule.jl` | Times one simulated clotting decision against the rule. |
 | `scripts\cross_check.jl` | The model's thresholds at 100, 200 and 300 um beside a published model of the same experiment and the numbers reported for the experiment. |
 | `scripts\lumen_reach.jl` | Once coagulation has started: how far across the vessel thrombin exceeds the initiation level, in a 20 um channel and in the 200 um channel of the experiment. |

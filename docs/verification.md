@@ -69,7 +69,7 @@ whatever was changed after the review.
 
 ## Reproducibility
 
-- Eighteen of the 37 study scripts have their output saved in `expected/` — every script behind a
+- Eighteen of the 39 study scripts have their output saved in `expected/` — every script behind a
   published number. Reruns are compared byte for byte.
 - **Checked on 13 December 2026**, after the pulsatile work was added: `cross_check.jl`,
   `rule_in_array.jl 140` and `rule_in_array.jl 240` reproduced their saved outputs **byte for byte**.

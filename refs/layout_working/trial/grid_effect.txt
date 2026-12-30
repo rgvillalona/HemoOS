@@ -1,0 +1,25 @@
+python_2um_default.csv against python_cases.csv
+  layout 1 TF    0 | necrotic 1.16 / 1.15 | hypoxic 5.68 / 5.67 | added 0.00 / 0.00 | beyond 80 of open 18.66 / 18.62 | beyond 120 of open 8.49 / 8.49
+  layout 1 TF  150 | necrotic 1.40 / 1.39 | hypoxic 5.96 / 5.95 | added 0.24 / 0.24 | beyond 80 of open 21.15 / 21.11 | beyond 120 of open 8.91 / 8.92
+  layout 1 TF  350 | necrotic 3.38 / 3.36 | hypoxic 9.43 / 9.39 | added 2.22 / 2.21 | beyond 80 of open 34.91 / 34.85 | beyond 120 of open 13.64 / 13.66
+  layout 1 TF  600 | necrotic 16.71 / 16.56 | hypoxic 38.13 / 37.97 | added 15.55 / 15.41 | beyond 80 of open 64.32 / 64.26 | beyond 120 of open 37.03 / 37.06
+python_2um_measured.csv against python_4um_measured.csv
+  layout 1 TF    0 | necrotic 12.52 / 12.49 | hypoxic 23.30 / 23.19 | added 0.00 / 0.00 | beyond 80 of open 18.66 / 18.62 | beyond 120 of open 8.49 / 8.49
+  layout 1 TF  150 | necrotic 13.69 / 13.66 | hypoxic 28.98 / 28.84 | added 1.17 / 1.17 | beyond 80 of open 21.15 / 21.11 | beyond 120 of open 8.91 / 8.92
+  layout 1 TF  350 | necrotic 26.14 / 25.97 | hypoxic 44.03 / 43.98 | added 13.62 / 13.49 | beyond 80 of open 34.91 / 34.85 | beyond 120 of open 13.64 / 13.66
+  layout 1 TF  600 | necrotic 61.96 / 61.78 | hypoxic 28.45 / 28.63 | added 49.44 / 49.30 | beyond 80 of open 64.32 / 64.26 | beyond 120 of open 37.03 / 37.06
+largest difference between the two cell sizes, in points:
+  necrotic               0.18
+  hypoxic                0.18
+  added                  0.15
+  beyond 80 of open      0.07
+  beyond 120 of open     0.03
+  necrotic beyond 120    0.31
+  hypoxic beyond 120     0.30
+  necrotic 80 to 120     0.36
+  hypoxic 80 to 120      0.35
+  necrotic within 80     0.22
+  hypoxic within 80      0.23
+  added: share beyond 120 0.31
+  added: share 80 to 120 0.88
+  added: share within 80 0.88

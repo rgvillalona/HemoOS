@@ -1,0 +1,32 @@
+rows: 20 in the run, 20 expected
+exact items (10 columns in 20 rows): 0 differ
+tissue necrotic    each case: largest difference 0.00 points (layout 1, TF 0: 1.15 against 1.15); allowed 0.5
+tissue hypoxic     each case: largest difference 0.00 points (layout 1, TF 0: 5.67 against 5.67); allowed 0.5
+added by clotting  each case: largest difference 0.00 points (layout 1, TF 0: 0.00 against 0.00); allowed 0.5
+means over the layouts, run against expected (TF 0: every vessel open):
+  TF     necrotic          hypoxic           added
+  0       1.12 /  1.12      5.53 /  5.53      0.00 /  0.00
+  100     1.19 /  1.19      5.60 /  5.60      0.07 /  0.07
+  150     1.36 /  1.36      5.84 /  5.84      0.24 /  0.24
+  200     1.81 /  1.81      6.43 /  6.43      0.70 /  0.70
+  250     2.11 /  2.11      6.83 /  6.83      0.99 /  0.99
+  300     3.04 /  3.04      8.60 /  8.60      1.92 /  1.92
+  350     3.67 /  3.67     11.71 / 11.71      2.55 /  2.55
+  400     5.19 /  5.19     16.04 / 16.04      4.07 /  4.07
+  500    13.32 / 13.32     27.04 / 27.04     12.20 / 12.20
+  600    22.78 / 22.78     33.26 / 33.26     21.66 / 21.66
+every vessel open, % of the tissue in each distance class (all layouts together), run against expected:
+  necrotic  within 80 um 0.00 / 0.00; 80 to 120 um 0.00 / 0.00; beyond 120 um 13.57 / 13.57; allowed 1.0
+  hypoxic   within 80 um 0.00 / 0.00; 80 to 120 um 1.49 / 1.49; beyond 120 um 65.35 / 65.35; allowed 1.0
+of the tissue killed by clotting, the share in each distance class (all layouts together), run against expected:
+  TF 100    0.0 /   0.0     0.0 /   0.0   100.0 / 100.0   (not judged: too little added)
+  TF 150    0.0 /   0.0     0.0 /   0.0   100.0 / 100.0   (not judged: too little added)
+  TF 200    0.0 /   0.0     0.0 /   0.0   100.0 / 100.0   allowed 2.5
+  TF 250    0.0 /   0.0     0.0 /   0.0   100.0 / 100.0   allowed 2.5
+  TF 300    0.0 /   0.0     6.0 /   6.0    94.0 /  94.0   allowed 2.5
+  TF 350    1.4 /   1.4     8.5 /   8.5    90.1 /  90.1   allowed 2.5
+  TF 400    8.1 /   8.1    16.6 /  16.6    75.3 /  75.3   allowed 2.5
+  TF 500   42.5 /  42.5    19.8 /  19.8    37.7 /  37.7   allowed 2.5
+  TF 600   58.2 /  58.2    16.1 /  16.1    25.7 /  25.7   allowed 2.5
+
+318 of 318 items as expected

@@ -1,0 +1,31 @@
+HemoOS: the clotting rule on vessel layouts with the distances measured in glioblastoma tissue
+slice: 2000 um square on cells of 2 um; the tissue within 200 um of its edge is a buffer and is not scored
+layouts: 12; in each, 5 vessel-free discs of radius 260 um and 400 vessel draws; vessels of radius 10 um, no two closer than 40 um
+wall shear rates: log-normal, mean 77.0 1/s, coefficient of variation 0.7, one per vessel
+(running on 1 threads)
+
+Part 1. The layouts, and the same distances measured in tissue
+  layout  vessels  scored  per mm2  area beyond 80 um   area beyond 120 um   distance between vessels, um
+                                    of a vessel, %      of a vessel, %       mean      SD
+  1       286      195     76.2     25.7                14.7                 121.2     43.7
+  2       277      165     64.5     24.9                13.3                 134.0     40.5
+  3       288      167     65.2     29.4                16.1                 129.4     42.8
+  4       292      184     71.9     23.6                13.1                 122.5     37.8
+  5       286      189     73.8     19.7                9.9                  121.5     35.7
+  6       282      182     71.1     22.4                11.8                 127.2     36.5
+  7       292      208     81.2     21.0                11.7                 118.0     39.0
+  8       295      211     82.4     15.4                6.8                  118.9     33.8
+  9       297      201     78.5     16.6                7.4                  119.9     37.2
+  10      297      190     74.2     20.9                11.4                 122.1     36.9
+  11      286      180     70.3     26.9                15.3                 125.2     44.1
+  12      268      159     62.1     28.0                15.8                 133.6     47.6
+  mean                     72.6     22.9                12.3                 124.5     39.6
+  lowest                   62.1     15.4                6.8                  118.0     33.8
+  highest                  82.4     29.4                16.1                 134.0     47.6
+  tissue                            22.3                12.3                 123.4     133.8
+  (tissue: the line of the box in figure 5 of Mayer et al. 2012, 11 glioblastomas; boxes 16.2 to 34.2, 7.2 to 18.1, 109.5 to 153.3)
+PASS  every vessel is the same set of grid cells
+PASS  no two vessels are closer than 40 um and none lies in a vessel-free disc
+the 3446 shear rates drawn: mean 77.1 1/s, coefficient of variation 0.71, range 6.9 to 633.7 1/s; 2231 of the vessels are scored
+
+layouts only: nothing was solved and nothing was written

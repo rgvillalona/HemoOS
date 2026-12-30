@@ -1,0 +1,86 @@
+HemoOS: the clotting rule on vessel layouts with the distances measured in glioblastoma tissue
+slice: 2000 um square on cells of 4 um; the tissue within 200 um of its edge is a buffer and is not scored
+layouts: 2 (a trial: these are not the layouts of the run); in each, 5 vessel-free discs of radius 260 um and 400 vessel draws; vessels of radius 10 um, no two closer than 40 um
+wall shear rates: log-normal, mean 77.0 1/s, coefficient of variation 0.7, one per vessel
+
+Part 1. The layouts, and the same distances measured in tissue
+  layout  vessels  scored  per mm2  area beyond 80 um   area beyond 120 um   distance between vessels, um
+                                    of a vessel, %      of a vessel, %       mean      SD
+  1       298      193     75.4     18.6                8.5                  125.3     37.9
+  2       302      211     82.4     16.5                7.5                  119.6     38.8
+  mean                     78.9     17.6                8.0                  122.5     38.4
+  lowest                   75.4     16.5                7.5                  119.6     37.9
+  highest                  82.4     18.6                8.5                  125.3     38.8
+  tissue                            22.3                12.3                 123.4     133.8
+  (tissue: the line of the box in figure 5 of Mayer et al. 2012, 11 glioblastomas; boxes 16.2 to 34.2, 7.2 to 18.1, 109.5 to 153.3)
+PASS  every vessel is the same set of grid cells
+PASS  no two vessels are closer than 40 um and none lies in a vessel-free disc
+the 600 shear rates drawn: mean 79.1 1/s, coefficient of variation 0.69, range 13.2 to 442.9 1/s; 404 of the vessels are scored
+
+the rule (Step 2 surface model, channel 20.0 um tall): coagulation starts below
+  TF length 100  um: 19.4 1/s
+  TF length 200  um: 37.0 1/s
+  TF length 400  um: 71.7 1/s
+  TF length 800  um: 140.1 1/s
+PASS  the threshold is found at every TF length and rises with it
+
+Part 2. Every vessel open
+  layout  tissue necrotic  tissue hypoxic   necrotic, % of the tissue that lies               hypoxic, % of the same
+          %                %                within 80 um   80 to 120 um   beyond 120 um       within 80 um   80 to 120 um   beyond 120 um
+                                            of a vessel
+  1       1.1              5.7              0.0            0.0            13.1                0.0            1.5            63.2
+  2       1.1              5.4              0.0            0.0            14.1                0.0            1.5            67.7
+  all     1.1 (1.1-1.1)    5.5 (5.4-5.7)
+  the layouts taken together:               0.0            0.0            13.6                0.0            1.5            65.4
+with every vessel open, 1.1% of the scored tissue is necrotic (below 0.7 mmHg) and 5.5% hypoxic (from 0.7 to 7.0 mmHg), on average over the layouts
+
+Part 3. The rule applied to every vessel: mean over the 2 layouts (lowest-highest)
+  TF length  threshold  expected share   vessels blocked        tissue necrotic        of it, added           tissue hypoxic
+  um         1/s        below it, %      % of those scored      % of scored tissue     by clotting            %
+  100        19.4       3.1              2.0 (1.6-2.4)          1.2 (1.1-1.2)          0.1 (0.0-0.1)          5.6 (5.5-5.7)
+  150        28.2       10.1             8.4 (7.8-9.0)          1.4 (1.3-1.4)          0.2 (0.2-0.2)          5.8 (5.7-5.9)
+  200        37.0       19.9             19.5 (18.1-20.9)       1.8 (1.6-2.0)          0.7 (0.4-1.0)          6.4 (6.3-6.6)
+  250        45.6       30.4             28.7 (28.5-28.9)       2.1 (2.1-2.2)          1.0 (0.9-1.1)          6.8 (6.8-6.9)
+  300        54.3       40.7             39.6 (38.9-40.3)       3.0 (3.0-3.1)          1.9 (1.9-2.0)          8.6 (7.9-9.3)
+  350        63.0       49.9             48.5 (47.7-49.3)       3.7 (3.4-4.0)          2.6 (2.2-2.9)          11.7 (9.4-14.0)
+  400        71.7       58.0             57.7 (57.5-57.8)       5.2 (4.6-5.8)          4.1 (3.5-4.6)          16.0 (14.8-17.3)
+  500        88.8       70.6             70.7 (69.4-72.0)       13.3 (11.3-15.3)       12.2 (10.2-14.2)       27.0 (26.2-27.9)
+  600        105.9      79.4             79.6 (78.2-81.0)       22.8 (16.6-29.0)       21.7 (15.4-27.9)       33.3 (28.5-38.0)
+  (with every vessel open: tissue necrotic 1.1 (1.1-1.1), tissue hypoxic 5.5 (5.4-5.7))
+
+layout by layout: vessels blocked, % of those scored
+  layout  100    150    200    250    300    350    400    500    600
+  1       1.6    7.8    18.1   28.5   38.9   47.7   57.5   69.4   78.2
+  2       2.4    9.0    20.9   28.9   40.3   49.3   57.8   72.0   81.0
+layout by layout: tissue necrotic, % of the scored tissue
+  layout  open   100    150    200    250    300    350    400    500    600
+  1       1.1    1.1    1.4    1.6    2.1    3.1    3.4    5.8    11.3   16.6
+  2       1.1    1.2    1.3    2.0    2.2    3.0    4.0    4.6    15.3   29.0
+
+Part 4. What a section cannot show, and where clotting kills
+A section shows every vessel, clotted or not. The area farther than 80 um and than 120 um from a vessel that is OPEN:
+  TF length  vessels blocked   area beyond 80 um of      area beyond 120 um of     of the tissue killed by clotting, the share that lay
+  um         %                 an open vessel, %         an open vessel, %         within 80 um   80 to 120 um   beyond 120 um   of a vessel, %
+  none       0.0               17.6 (16.5-18.6)          8.0 (7.5-8.5)
+  100        2.0               18.2 (17.5-19.0)          8.1 (7.6-8.5)             0.0            0.0            100.0
+  150        8.4               19.6 (18.2-21.1)          8.3 (7.7-8.9)             0.0            0.0            100.0
+  200        19.5              22.9 (22.5-23.4)          9.4 (9.3-9.5)             0.0            0.0            100.0
+  250        28.7              25.2 (24.5-25.8)          9.9 (9.6-10.1)            0.0            0.0            100.0
+  300        39.6              31.7 (29.8-33.6)          13.1 (11.8-14.5)          0.0            6.0            94.0
+  350        48.5              36.7 (34.8-38.5)          15.3 (13.7-17.0)          1.4            8.5            90.1
+  400        57.7              43.0 (42.9-43.1)          18.7 (18.6-18.8)          8.1            16.6           75.3
+  500        70.7              56.3 (54.9-57.6)          31.3 (28.6-33.9)          42.5           19.8           37.7
+  600        79.6              65.8 (64.3-67.3)          41.4 (37.1-45.7)          58.2           16.1           25.7
+PASS  every oxygen solve converged
+PASS  the oxygen leaving the vessels is the oxygen consumed, to one part in a million
+PASS  every open vessel supplies from the same number of grid cells
+PASS  a longer TF patch never blocks fewer vessels
+PASS  blocking more vessels never reduces necrosis
+PASS  with every vessel open the area beyond 80 and 120 um of an open vessel is the area of Part 1
+PASS  the clotted share of the scored vessels agrees with the distribution at every TF length
+
+maps: layout 1, with every vessel open (1.1% of the scored tissue necrotic), at a TF length of 150 um (15 of the 193 scored vessels blocked, 1.4%) and of 350 um (92 blocked, 3.4%)
+wrote results/step3_layout_n2_quick.txt, step3_layout_n2_quick.csv, step3_layout_cases_n2_quick.csv, step3_layout_vessels_n2_quick.csv
+wrote figures/step3_layout_curve_n2_quick.svg, step3_layout_share_n2_quick.svg, step3_layout_map_open_n2_quick.svg, step3_layout_map_150_n2_quick.svg, step3_layout_map_350_n2_quick.svg
+
+10 of 10 checks passed
