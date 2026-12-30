@@ -10,3 +10,6 @@ Manifest.toml
 Thumbs.db
 *.swp
 .vscode/
+# Kept beside the code on one machine and never committed: bundle files, local notes
+/local/
+*.bundle

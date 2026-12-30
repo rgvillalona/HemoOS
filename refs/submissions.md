@@ -6,13 +6,13 @@ index: the status of each, what it claims, what backs the claim, and what is sti
 | | CMBE 2027 | APS 2027 | FEDSM 2027 |
 | --- | --- | --- | --- |
 | **Side** | One vessel: when clotting starts | Networks: clots reroute flow | The pulse: a beating flow |
-| **Meeting** | Computational Methods in Biomechanics and Biomedical Engineering | American Physiology Summit, Denver | ASME Fluids Engineering Division Summer Meeting, Orlando |
+| **Meeting** | BMES Cellular and Molecular Bioengineering Conference (CMBE), San Diego | American Physiology Summit, Denver | ASME Fluids Engineering Division Summer Meeting, Orlando |
 | **When** | Poster, early January 2027 | 1-3 April 2027 | 1-4 August 2027 |
 | **Submitted** | 16 November 2026 | 2 December 2026 | 8 December 2026 (finalized 9 December) |
 | **Reference** | - | - | FEDSM2027-208583, Track 4, Topic 4.4 |
 | **Kind** | Abstract (and poster) | Abstract | Technical Paper Publication: a full paper of at most 10 pages is required |
 | **Limit** | 250 words | 3,200 characters with the title | 200-650 words |
-| **Status** | Submitted; poster to build | Submitted | Submitted; acceptance notice 22 December 2026 |
+| **Status** | Accepted as a poster; poster to build | Submitted | Abstract accepted; full paper due 2 February 2027 |
 | **Results exist?** | Yes, all computed before submitting | Yes, all computed before submitting | **No.** The abstract describes planned work |
 | **Record** | `refs/cmbe_record.md` | `refs/aps_record.md` | `refs/fedsm_notes.md` |
 | **Research notes** | `refs/step2_notes.md`, `step3_notes.md`, `step4_notes.md` | `refs/aps_notes.md` | `refs/fedsm_notes.md` |
