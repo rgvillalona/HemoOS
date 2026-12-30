@@ -158,8 +158,8 @@ so the discrete flow field is divergence-free in every cell.
 the patch, the gel closes between **27% and 68%** of the vessels in which clotting starts — and the
 range is strongly condition-dependent: 27-50% at 50 µm of vessel beyond the patch, 45-100% at 1000 µm.
 Under plausible changes to its inputs the answer runs from none to all. Results that used the step 2
-switch close to its threshold **depended on the grid and were withdrawn** before submission. **Set
-against a flow experiment the gel forms too easily** (`refs/fibrin_experiment_results.md`).
+switch close to its threshold **depended on the grid and were withdrawn** before submission. **Set against a flow experiment the gel forms too easily**
+(`refs/fibrin_experiment_results.md`). With fibrin ten times slower, as a calibration, it fits 11 of 12 conditions (`refs/fibrin_slower_results.md`).
 
 **A provenance note from the step 4 notes, quoted because it applies to this whole section:** every
 literature value used there was seen only in search-engine excerpts of the papers, not in the papers

@@ -1,0 +1,83 @@
+The csv files of the two fibrin runs, read after the run with slower=10
+
+A. Each csv file is the run of its report
+  the first run: rows whose reading is the report's and whose figures round to the report's eight: 12 of 12; thrombin alone at the lowest release rounds to the report's: 4 of 4
+  the run with slower=10: rows whose reading is the report's and whose figures round to the report's eight: 12 of 12; thrombin alone at the lowest release rounds to the report's: 4 of 4
+
+B. The eight rows in full figures: the slower run against the first run one release lower
+
+| Wall shear rate, 1/s | Release | First run's row at | Of 12 figures, the same to the last digit | Largest difference in the others |
+|---|---|---|---|---|
+| 10 | 1e-12 | 1e-13 | 11 | 2.4e-16 of the figure, in `wall_fibrin_percent_of_fibrinogen` |
+| 10 | 1e-11 | 1e-12 | 11 | 5.0e-16 of the figure, in `wall_fibrin_percent_of_fibrinogen` |
+| 25 | 1e-12 | 1e-13 | 11 | 1.5e-15 of the figure, in `wall_fibrin_percent_of_fibrinogen` |
+| 25 | 1e-11 | 1e-12 | 11 | 1.8e-15 of the figure, in `wall_fibrin_percent_of_fibrinogen` |
+| 50 | 1e-12 | 1e-13 | 12 | none differ |
+| 50 | 1e-11 | 1e-12 | 11 | 6.5e-16 of the figure, in `wall_fibrin_percent_of_fibrinogen` |
+| 100 | 1e-12 | 1e-13 | 12 | none differ |
+| 100 | 1e-11 | 1e-12 | 11 | 6.5e-16 of the figure, in `wall_fibrin_percent_of_fibrinogen` |
+
+  figures the same to the last digit of the csv: 90 of 96
+  largest difference in the others: 1.8e-15 of the figure, in `wall_fibrin_percent_of_fibrinogen`
+  the same reading: 8 of 8; the same mark for reaching the end of the computed channel: 8 of 8
+  thrombin alone, which the rate of fibrin formation does not touch: the same as the first run's at the same release, to the last digit, at 12 of 12
+  and in proportion to the release: within 5e-15 of ten and a hundred times the lowest release's
+
+C. The four rows the slower run adds: the lowest release
+
+| Wall shear rate, 1/s | Reads as | Gel cells, either wall, anywhere | Flow at the end, % of the start | Largest fibrin at the releasing wall, % of the fibrinogen | The same, % of what a gel needs |
+|---|---|---|---|---|---|
+| 10 | no gel | none | 100.0 | 5.65 | 28 |
+| 25 | no gel | none | 100.0 | 2.01 | 10 |
+| 50 | no gel | none | 100.0 | 0.95 | 5 |
+| 100 | no gel | none | 100.0 | 0.46 | 2 |
+
+  a gel starts where the fibrin in a cell at a wall reaches 20% of the fibrinogen
+
+D. Every run with no gel: how far from a gel (the column means this only in runs with no gel)
+
+| Run | Wall shear rate, 1/s | Release | Largest fibrin at the releasing wall, % of the fibrinogen | % of what a gel needs | Marked by the script as reaching the end of the computed channel |
+|---|---|---|---|---|---|
+| first | 25 | 1e-13 | 19.14 | 95.7 | yes |
+| first | 50 | 1e-13 | 9.30 | 46.5 | yes |
+| first | 100 | 1e-13 | 4.52 | 22.6 | yes |
+| slower=10 | 10 | 1e-13 | 5.65 | 28.3 | yes |
+| slower=10 | 25 | 1e-13 | 2.01 | 10.0 | yes |
+| slower=10 | 50 | 1e-13 | 0.95 | 4.8 | yes |
+| slower=10 | 100 | 1e-13 | 0.46 | 2.3 | yes |
+| slower=10 | 25 | 1e-12 | 19.14 | 95.7 | yes |
+| slower=10 | 50 | 1e-12 | 9.30 | 46.5 | yes |
+| slower=10 | 100 | 1e-12 | 4.52 | 22.6 | yes |
+
+  nearest to a gel in the first run: 25 1/s at 1e-13, at 95.7% of what a gel needs
+  nearest to a gel in the run with slower=10: 25 1/s at 1e-12, at 95.7% of what a gel needs
+
+E. The separate estimate against the model's own figure (no mark was set on this before the run)
+
+| Run | Wall shear rate, 1/s | Release | Estimate, as written before the run | The same calculation, more digits | Where along the wall the estimate has it, um | The model, from the csv | Estimate against the model |
+|---|---|---|---|---|---|---|---|
+| first | 25 | 1e-13 | 19.1 | 19.129 | 750 | 19.140 | -0.06% |
+| first | 50 | 1e-13 | 9.3 | 9.291 | 750 | 9.297 | -0.07% |
+| first | 100 | 1e-13 | 4.5 | 4.512 | 750 | 4.516 | -0.09% |
+| slower=10 | 10 | 1e-13 | 5.6 | 5.646 | 750 | 5.655 | -0.15% |
+| slower=10 | 25 | 1e-13 | 2.0 | 2.007 | 750 | 2.008 | -0.07% |
+| slower=10 | 50 | 1e-13 | 0.9 | 0.950 | 750 | 0.951 | -0.08% |
+| slower=10 | 100 | 1e-13 | 0.5 | 0.456 | 750 | 0.456 | -0.09% |
+
+  the model's figure, rounded to the one decimal the estimate was written with, is the estimate's: 5 of 7; the same or one step of that digit away: 7 of 7
+  with more digits the estimate is within 0.15% of the model at all seven
+  in the estimate the fibrin at the wall is largest at the end of the computed channel, 750 um from the start of the release stretch, at: 7 of 7
+
+F. The two runs side by side, in the counts their own reports print
+
+| | The model as it is built: the test | Fibrin forming ten times more slowly: the calibration |
+|---|---|---|
+| Thick gel or blocked, where the experiment had a gel | 4 of 4 | 4 of 4 |
+| No gel or a thin one, where the experiment had a film or a mat | 3 of 8 | 7 of 8 |
+| Question 1, by the marks of the first rule | does not agree | agrees |
+| Blocked or open at the highest release as in the experiment | 4 of 4: holds | 3 of 4: holds in part |
+| Blocked at 25 1/s and the highest release after (the experiment: 2 to 3 minutes) | 3.9 s | 21.3 s |
+| Blocked at the two lower releases, where the paper reports no blocked channel | 2 of 8 | 0 of 8 |
+| The trend, neighbouring pairs that hold | 17 of 17 | 17 of 17 |
+
+No figure of the two reports is contradicted by the csv files.

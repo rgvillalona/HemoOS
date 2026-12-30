@@ -385,3 +385,20 @@ trend with thrombin and with flow (17 of 17 neighbouring pairs) hold. No number 
 changes, because none uses the fibrin part. What changes is what may be shown from step 4: its
 bracket of 27% to 68% of started vessels closing rests on a gel rule that this experiment does
 not support, and must be shown with that.
+
+### The same experiment with fibrin forming ten times more slowly (30 December 2026)
+
+The step 4 note had worked out one other case on 15 November, from clinical clotting times:
+fibrin that forms ten times more slowly. After the first run pointed to it, that case was run
+at the same twelve conditions. This is a calibration and not a test, and it was written down as
+one before the run (`refs/fibrin_slower_prediction.md`, commit 81a5d4a, pushed before the run).
+`refs/fibrin_slower_results.md` sets the run beside it. The report came out as written
+beforehand, line for line. With the slower rate the model's gel and no gel are the experiment's
+at 11 of the 12 conditions: 4 of 4 where the experiment had a gel, 7 of 8 where it had none. It
+is still wrong about time and about blocking: blocked after 21.3 s where the experiment took 2
+to 3 minutes, and open at 50 1/s where the experiment's channel was blocked. One of the eleven
+readings is 4.3% short of a gel where the computed channel ends. Shown anywhere, this goes with
+the first result: the model as built does not agree. For the abstract it means that its stated
+limit stays a limit. In the case this experiment goes with, fibrin alone does not close a
+vessel of ordinary length at the model's own thrombin release, so the step from the start of
+clotting to a blocked vessel is still an assumption. No number of the abstract changes.

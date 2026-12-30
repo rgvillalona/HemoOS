@@ -76,7 +76,10 @@ output byte for byte is a problem to explain, not to accept.
   tissue in part (`refs/tissue_geometry_result.md`).
 - **Not shown that a clot blocks the vessel.** The published numbers treat the start of clotting as
   blockage. The fibrin gel model that goes further was set against a flow experiment and forms its
-  gel too easily there (`refs/fibrin_experiment_results.md`).
+  gel too easily there (`refs/fibrin_experiment_results.md`). With fibrin forming ten times more
+  slowly, which is a calibration and not a test, it fits that experiment at 11 of 12 conditions,
+  and then fibrin alone does not close a vessel of ordinary length at the model's own thrombin
+  release (`refs/fibrin_slower_results.md`).
 - **Not a patient model.** Nothing in it is specific to a person. Vessel geometries are regular
   lattices with randomly drawn widths, not anyone's anatomy.
 - **Not complete physiology.** Red cells, platelets, vessel growth, immune response and time-dependent

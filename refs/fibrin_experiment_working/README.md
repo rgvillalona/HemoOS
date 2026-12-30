@@ -42,4 +42,23 @@ The report on the machine that made the run can be set beside the copy here:
 
     julia --project=. test/regress.jl compare results/fibrin_experiment.txt refs/fibrin_experiment_working/runs/fibrin_experiment.txt
 
-The script also wrote `results/fibrin_experiment.csv` on that machine. It is not here.
+The script also wrote `results/fibrin_experiment.csv` on that machine. It was first seen on 30
+December 2026 and is in `runs/` now (next section).
+
+## The run with fibrin forming ten times more slowly, 30 December 2026
+
+`refs/fibrin_slower_results.md` is what that run gave. It rests on these:
+
+| File | What it is |
+|---|---|
+| `runs/fibrin_experiment_slower10.txt` | The report of the run, cut out of the text the run printed in the author's terminal. It is `slower10_expected.txt` byte for byte. |
+| `runs/terminal_lines_slower10.txt` | The fourteen lines the terminal had and the report has not, as for the first run. |
+| `runs/fibrin_experiment_slower10.csv` | The figures of each condition in full, as the script wrote them into `results/` and the author printed them in the terminal. |
+| `runs/fibrin_experiment.csv` | The same for the first run, printed at the same time. |
+| `slower10_run_check.txt` | What `check_slower_run.py` and `check_fibrin_run.py ... counts` print for the run's report. It differs from `slower10_expected_check.txt` in the heading between its two parts and in nothing else. |
+| `check_slower_csv.py` | Written after the run. It reads the two csv files: whether each is the run of its report, whether the eight rows are the same in full figures, how far each run with no gel was from a gel, and how the separate estimate did against the model's own figure. It takes the estimate's functions from `wall_fibrin_estimate.py` and the reading of a report's rows from `check_fibrin_run.py`. |
+| `check_slower_csv.txt` | What it printed. |
+
+    python3 -I -B refs/fibrin_experiment_working/check_slower_run.py refs/fibrin_experiment_working/runs/fibrin_experiment.txt refs/fibrin_experiment_working/runs/fibrin_experiment_slower10.txt refs/fibrin_experiment_working/slower10_expected.txt
+    python3 -I -B refs/fibrin_experiment_working/check_fibrin_run.py refs/fibrin_experiment_prediction.md refs/fibrin_experiment_working/runs/fibrin_experiment_slower10.txt counts
+    python3 -I -B refs/fibrin_experiment_working/check_slower_csv.py

@@ -990,6 +990,14 @@ julia --project=. test\regress.jl compare results\fibrin_experiment_slower10.txt
 
 `same: identical` means every line came out as expected.
 
+The run was made on 30 December 2026 and is set beside that note in
+`refs\fibrin_slower_results.md`. It came out as expected, line for line. With fibrin forming
+ten times more slowly the model's gel and no gel are the experiment's at 11 of the 12
+conditions. That is a calibration, and the first result stands beside it: the model as built
+does not agree. The longest of the twelve conditions took 7 minutes. The report kept from that
+run is `refs\fibrin_experiment_working\runs\fibrin_experiment_slower10.txt`, and it is the
+expected one byte for byte.
+
 ### What research step 4 does and does not claim
 
 - In this model, in plasma, with 350 um of tissue factor in a 20 um vessel, a vessel whose
@@ -1008,6 +1016,12 @@ julia --project=. test\regress.jl compare results\fibrin_experiment_slower10.txt
 - Set against a published flow experiment on 29 December 2026, by a rule fixed before the run,
   the fibrin part does not agree: it forms a gel too easily and too fast
   (`refs\fibrin_experiment_results.md`). Every closing named above rests on that gel rule.
+- Run there once more on 30 December 2026 with gelation ten times slower, its gel and no gel
+  are that experiment's at 11 of 12 conditions (`refs\fibrin_slower_results.md`). That is a
+  calibration, not a test: the factor was set against the experiment after the first run
+  pointed to it. The slower model still blocks after 21 s where the experiment took 2 to 3
+  minutes. Of the cases above it is the one this experiment goes with, and in it a vessel of
+  ordinary length does not close.
 
 ## Research step 5 (first version): do the cells die, and how fast?
 

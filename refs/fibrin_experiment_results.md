@@ -6,6 +6,10 @@ run beside it. Every count below was worked out a second time, from the table of
 `refs/fibrin_experiment_working/check_fibrin_run.py`, which shares no code with the script. The
 tables below are printed by it; none is typed.
 
+Added on 30 December 2026: the run with fibrin forming ten times more slowly has been made, as
+a calibration. It is in `refs/fibrin_slower_results.md`. Nothing in this note is changed by it;
+three places below point to it, each marked.
+
 ## In short
 
 **By the rule written before the run, the fibrin part does not agree with the experiment on
@@ -37,7 +41,9 @@ writes it into `results/`. It was cut out of the terminal text, which is the rep
 fourteen lines more: the number of threads, one line for each condition as it finished, and the
 line that names the files written. Those fourteen are in `runs/terminal_lines.txt`. The script
 also wrote `results/fibrin_experiment.csv`, with the figures of each run in full. That file is
-on the machine that made the run and has not been seen here.
+on the machine that made the run and has not been seen here. (Added on 30 December 2026: the
+author printed the file, and it is in `runs/fibrin_experiment.csv` now. At every row it is the
+run of this report: `refs/fibrin_slower_results.md`, section 4.1.)
 
 A report in `results/` on the machine that made it can be set beside the copy here, and should
 give `same: identical`:
@@ -246,11 +252,16 @@ and one miss among the eight. It is not a result.
    calibration, with its one number taken from the step 4 note, and no longer a test. It needs
    its own note, written and pushed before those runs. (That note was written the same day:
    `refs/fibrin_slower_prediction.md`. It runs the slower model at all twelve conditions,
-   which gives the four missing ones and checks the step above in the experiment's channel.)
+   which gives the four missing ones and checks the step above in the experiment's channel.
+   Added on 30 December 2026: that run has been made. The four conditions have no gel, and the
+   step holds: `refs/fibrin_slower_results.md`.)
 2. **How far the blocking depends on the length computed** (section 3, point 1): the blocked
    runs again with a longer channel after the release stretch.
 3. **The csv file of this run.** It has the fibrin at the wall as a share of the fibrinogen,
-   which says how far the three runs with no gel were from the gel point.
+   which says how far the three runs with no gel were from the gel point. (Added on 30
+   December 2026: 19.14%, 9.30% and 4.52% of the fibrinogen at 25, 50 and 100 1/s, where a gel
+   needs 20%. The first is 95.7% of the way there: `refs/fibrin_slower_results.md`,
+   section 4.2.)
 4. **What would settle the factor**: the paper's figures and supporting material, read by a
    person.
 

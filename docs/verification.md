@@ -160,6 +160,7 @@ Very little, and never by fitting.
 | The model's sizes beside published measurements in human glioblastoma (six papers, three read in full) | **A comparison of sizes after the fact**, not a test: `refs/tissue_side_by_side.md` |
 | The geometry of the abstract's regular arrays against one published figure of 11 glioblastomas (Mayer 2012), by a rule committed before the figure was looked at | **Like the tissue in part.** Going by the middle line of each box in the figure, the tissue falls inside the range of the arrays' spacings in its share of area more than 80 µm from a vessel. It is closer-set than the arrays in its mean distance between capillaries and wider-set in its share of area more than 120 µm from a vessel. A regular array cannot be all three. It compares what is put in, not what comes out. `refs/tissue_geometry_result.md` |
 | The fibrin gel model against a published flow experiment at 12 conditions (Neeves 2010), by a rule committed before the run | **Does not agree.** A gel at all 4 conditions where the experiment had one, and also at 5 of the 8 where it had none: the model gels too easily, and blocks in seconds where the experiment took minutes. Which channels block at the highest release (4 of 4) and the trend (17 of 17 pairs) hold. `refs/fibrin_experiment_results.md` |
+| The same experiment with fibrin forming ten times more slowly, run after the first result pointed to that case; what was known of the run was committed before it | **A calibration, not a test.** The report came out as written beforehand, line for line. The model's gel and no gel are then the experiment's at 11 of 12 conditions (4 of 4 and 7 of 8). It still blocks after 21 s where the experiment took 2 to 3 minutes, and stays open at 50 /s where the experiment's channel blocked. One of the eleven is 4.3% short of a gel where the computed channel ends. `refs/fibrin_slower_results.md` |
 
 **No prediction has been tested against glioblastoma tissue.** The two histology comparisons are
 both carcinomas, not glioma. On 29 December 2026 the model's sizes were set beside published
@@ -179,7 +180,14 @@ model, which stands between "clotting has started" and "the vessel is blocked", 
 twelve conditions of a published experiment, with nothing fitted and a rule pushed before the
 run. It gels too easily and too fast (`refs/fibrin_experiment_results.md`). The published
 numbers do not use that model: they equate the start of clotting with blockage, which the
-abstract states as a limit.
+abstract states as a limit. On 30 December the same twelve conditions were run with fibrin
+forming ten times more slowly, a case the step 4 notes had worked out from clinical clotting
+times. The model's gel and no gel are then the experiment's at 11 of 12 conditions. **That is a
+calibration, not a test:** the factor was set against this experiment only after the first run
+pointed to it, and eleven of the twelve readings were known before the run. The slower model is
+still wrong about time and about blocking, and in that case fibrin alone does not close a vessel
+of ordinary length at the model's own thrombin release (`refs/fibrin_slower_results.md`). So the
+limit stays a limit.
 
 ## What has never been checked
 

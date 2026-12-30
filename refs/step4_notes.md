@@ -29,7 +29,9 @@ paper before quoting it.
   independent solver, written from a description of the model, gave the same numbers
   (section 7). On 29 December 2026 the fibrin part was set against a flow experiment at 12
   conditions, by a rule fixed before the run. It does NOT agree with it: the model gels too
-  easily (section 9).
+  easily (section 9). On 30 December it was run there once more with fibrin forming ten times
+  more slowly, as a calibration and not a test: its gel and no gel are then the experiment's
+  at 11 of the 12 conditions (section 9).
 - **What it shows**, for a channel 20 um tall with 350 um of exposed TF (threshold 63.0 s^-1,
   so half the threshold is about 30 s^-1):
   1. *With the literature's kinetics fibrin forms fast.* If the patch is switched on along its
@@ -658,6 +660,24 @@ times more slowly, which is the "slower gelation" case of section 5.5; with it a
 ordinary length does not close. That reading has its own section in the results note, with its
 limits.
 
+**The slower case, 30 December 2026** (`refs/fibrin_slower_results.md`; what was known of the
+run was pushed before it, in `refs/fibrin_slower_prediction.md`). The twelve conditions were run
+once more with thrombin making fibrin ten times more slowly, the case of section 5.5. This is a
+calibration and not a test: the factor was set against this experiment only after the first run
+pointed to it, and eleven of the twelve readings were known before the run. The report came out
+as written beforehand, line for line. With the slower rate the model has a thick gel or a
+blocked channel at 4 of the 4 conditions where the experiment had a gel, and no gel at 7 of the
+8 where it had a film or a mat. It is still wrong about time and about blocking: at 25 s^-1 and
+the highest release it is blocked after 21.3 s where the experiment took 2 to 3 minutes, at
+50 s^-1 its channel stays open where the experiment's was blocked, and at 100 s^-1 it has a gel
+8 um thick where the experiment had a mat. One of the eleven is close to the line: at 25 s^-1
+and the middle release the fibrin at the wall is 4.3% short of a gel where the computed channel
+ends, and still rising. The run also showed, in the experiment's channel, that a tenth of the
+rate is a tenth of the release, figure for figure. So of the cases section 5.5 lays out, the
+slower one is the one this experiment goes with, and in it fibrin alone does not close a vessel
+of ordinary length at this step's thrombin release. The first result stands beside this one
+every time it is shown.
+
 ## 10. What may and may not be said
 
 May be said: a first fibrin model has been added between the start of clotting and a blocked
@@ -677,17 +697,23 @@ threshold, and with gelation ten times slower, which clinical clotting times sug
 of ordinary length does not close; that there are no platelets; and, from 29 December 2026,
 that the fibrin part was set against a published flow experiment by a rule fixed beforehand and
 gels too easily there, so that every closure named above rests on a gel rule that experiment
-does not support (section 9). Anything shown from this step must say so.
+does not support (section 9); and, from 30 December 2026, that with fibrin forming ten times
+more slowly its gel and no gel are that experiment's at 11 of the 12 conditions, said as a
+calibration and with the first result beside it, and that in that case fibrin alone does not
+close a vessel of ordinary length at this step's thrombin release (section 9). Anything shown
+from this step must say so.
 
 Do not say: that the model shows tumour vessels are blocked; that "clotted vessels close in
 6 to 18 s" without the conditions; that a given share of started vessels closes (only the
 bracket of section 5.4 may be given, as a bracket, with its conditions and with the result of
 section 9); any number of the draft before the first review that used the switch at 0.8 or
 0.95 of the threshold (gel point 385 and 1997 um; 48 to 94%); that the fibrin model agrees
-with an experiment, or has been validated (set against one, it gels too easily: section 9);
-that the experiment shows tumour vessels stay open (it has no platelets and no plasma); that
-the distances are measurements; that platelets would not change the answer (they would,
-towards more blockage).
+with an experiment, or has been validated (set against one, it gels too easily, and the
+slower case that fits it is a calibration: section 9); that fibrin forms ten times more slowly
+than the literature's rate (one factor was run, and a tenth of the thrombin would give the
+same table); that the experiment shows tumour vessels stay open (it has no platelets and no
+plasma); that the distances are measurements; that platelets would not change the answer (they
+would, towards more blockage).
 
 ## 11. Where the project stands on the way from tissue factor to a tumour
 
@@ -695,7 +721,7 @@ towards more blockage).
 |---|---|---|
 | Clotting chemistry (34 species) | built, verified against the published model | step 1 |
 | Clotting starts on a TF patch under flow (the rule) | built, one parameter fitted to one flow experiment; the threshold holds on finer grids to a few percent | step 2 |
-| The clot blocks the vessel | first model (this step): fibrin gel in plasma. Whether a started vessel closes depends on the thrombin release, on how fast fibrin gels and on the vessel's length; set against one flow experiment on 29 December 2026, where it gels too easily (section 9); no platelets | step 4 |
+| The clot blocks the vessel | first model (this step): fibrin gel in plasma. Whether a started vessel closes depends on the thrombin release, on how fast fibrin gels and on the vessel's length; set against one flow experiment on 29 December 2026, where it gels too easily; with fibrin forming ten times more slowly, a calibration, it fits that experiment at 11 of 12 conditions, and then fibrin alone does not close a vessel of ordinary length at this step's thrombin release (section 9); no platelets | step 4 |
 | Oxygen falls in the tissue | built, verified against Krogh's cylinder | step 3 |
 | Low oxygen kills cells (necrosis) | assumed: a threshold, no cells, no time | not started |
 | Tumour cells that grow, die and move | not started | - |
@@ -706,9 +732,9 @@ Towards necrosis: three of five links are computed (chemistry, onset, oxygen), o
 model (blockage) and one is assumed (cell death). Towards a tumour: nothing is built yet. The
 next steps, in order: a second-order advection scheme, so that the switch can be used close to
 its threshold; test the fibrin part against the membrane experiment (section 9; done on 29
-December 2026, and it does not agree; the slower gelation of section 5.5 is set against the
-same experiment next, as a calibration: `refs/fibrin_slower_prediction.md`); platelets, or a
-published thrombus model in their place; cells with oxygen-dependent death and growth, which
+December 2026, and it does not agree; the slower gelation of section 5.5 was set against the
+same experiment on 30 December, as a calibration: `refs/fibrin_slower_results.md`); platelets,
+or a published thrombus model in their place; cells with oxygen-dependent death and growth, which
 turns "below 0.7 mmHg" into necrosis over time; hypoxia raising TF, which closes the loop;
 then a vessel network.
 
