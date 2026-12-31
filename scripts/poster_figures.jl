@@ -3,10 +3,11 @@
 #   julia --project=. scripts/poster_figures.jl            (the figures)
 #   julia --project=. scripts/poster_figures.jl forecast   (a look ahead: the layout line from the forecast, marked as one)
 #
-# Reads the reports of scripts/rule_in_array.jl that are kept in expected/ and, once the two runs of
-# scripts/rule_in_layout.jl have been saved in refs/layout_working/runs/, their tables of cases. Until
-# then the line of the layouts is left out. "forecast" draws it from the second solver's forecast
-# (refs/layout_working/forecast/), dashed and named as a forecast, to see where it will lie; those
+# Reads the reports of scripts/rule_in_array.jl that are kept in expected/ and the tables of cases of
+# the two runs of scripts/rule_in_layout.jl that are saved in refs/layout_working/runs/. Where such a
+# table is missing the line of the layouts is left out. "forecast" draws that line from the second
+# solver's forecast instead (refs/layout_working/forecast/), dashed and named as a forecast, whether
+# or not a run is saved: the look that was taken before the runs at where the line would lie. Those
 # files are written with "_forecast" in the name and are not for the poster.
 #
 # Writes figures/poster_necrosis.svg (default oxygen values), poster_necrosis_rat.svg (the values
@@ -117,12 +118,13 @@ const rat_files = ("step3_array_78_cv0.7_measured.txt", "step3_array_140_cv0.7_n
                    "step3_array_220_cv0.7_n88_measured.txt", "step3_array_240_cv0.7_n88_measured.txt")
 
 function layouts_for(tag)
+    if forecast                # the forecast is drawn as a forecast even when a run is saved
+        kind = tag == "" ? "default" : "measured"
+        files = [joinpath(LAYOUT, "forecast", string(kind, "_", r, ".csv")) for r in ("1_3", "4_6", "7_9", "10_12")]
+        return layout_curve(files, ORANGE, "layouts (a forecast, | not a run)", true)
+    end
     run = joinpath(LAYOUT, "runs", string("step3_layout_cases", tag, ".csv"))
-    isfile(run) && return layout_curve([run], ORANGE, "glioblastoma-like | layouts", false)
-    forecast || return nothing
-    kind = tag == "" ? "default" : "measured"
-    files = [joinpath(LAYOUT, "forecast", string(kind, "_", r, ".csv")) for r in ("1_3", "4_6", "7_9", "10_12")]
-    layout_curve(files, ORANGE, "layouts (a forecast, | not a run)", true)
+    isfile(run) ? layout_curve([run], ORANGE, "glioblastoma-like | layouts", false) : nothing
 end
 
 const sets = (
