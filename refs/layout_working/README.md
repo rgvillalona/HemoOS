@@ -1,8 +1,9 @@
-# Working material for refs/layout_prediction.md
+# Working material for refs/layout_prediction.md and refs/layout_results.md
 
-Kept so that the prediction can be traced. None of this is part of HemoOS: the package and its
-scripts do not read these files, and the Python here does not read the package. The Python needs
-numpy and nothing else. Run it from this folder with `python3 -I -B`.
+Kept so that the prediction and the result can be traced. None of this is part of HemoOS: the
+package does not read these files, and the Python here does not read the package. One script
+reads from here: `scripts/poster_figures.jl`, which only draws. The Python needs numpy and
+nothing else. Run it from this folder with `python3 -I -B`.
 
 ## The layouts, built twice
 
@@ -49,6 +50,24 @@ nothing of the layouts of the run.
 | `trial/geometry_4um.csv`, `trial/check_trial.txt` | `check_runs.py` tried on the trial: the columns that need no oxygen for the two trial layouts (`python3 -I -B geometry_cases.py 1 2 4 trial/geometry_4um.csv`), and what the check prints when HemoOS's trial is set beside the second solver's (`python3 -I -B check_runs.py trial/julia_quick_cases.csv trial/geometry_4um.csv trial/python_cases.csv`): 318 of 318 items as expected. |
 | `grid_effect.py`, `trial/grid_effect.txt` | What the size of the cells changes there: at most 0.18 points in the necrotic and the hypoxic share of the tissue, 0.36 within a distance class, 0.88 in the shares of the tissue killed by clotting. The tolerances of the prediction (0.5, 1.0 and 2.5) were set from this file. |
 
+## The two runs, and what was made after them
+
+Everything above was committed and pushed before the runs. The author made the two runs on
+30 December 2026. Everything in this section came after them; `refs/layout_results.md` sets it
+beside the prediction.
+
+| File | What it is |
+|---|---|
+| `runs/step3_layout.txt`, `runs/step3_layout_measured.txt` | The reports of the two runs, as the script writes them into `results/`. Cut out of the text of the author's terminals. |
+| `runs/step3_layout_cases.csv`, `runs/step3_layout_cases_measured.csv` | The tables of cases of the two runs, as the runs wrote them. `scripts/poster_figures.jl` draws its line for the layouts from these. |
+| `runs/check_runs_default.txt`, `runs/check_runs_measured.txt` | What `check_runs.py`, written before the runs, prints on those tables. |
+| `report_beside_forecast.py`, `runs/report_beside_forecast_default.txt`, `runs/report_beside_forecast_measured.txt` | The two reports beside the forecast, number by number as printed. Written when the reports were at hand and the tables of cases were not yet. A first reading; the check is `check_runs.py`. |
+| `after/open_2um_default.csv`, `after/open_2um_measured.csv` | The second solver with every vessel open on cells of 2 um, the cells of the run, for the 12 layouts (`python3 -I -B oxygen.py 20261230 12 2 default 1 3 <file> - 999` and the same for layouts 4 to 6, 7 to 9 and 10 to 12, joined; then with `measured`). Made after the reports had been read, to look into one number. |
+| `after/compare_default.txt`, `after/compare_measured.txt` | `compare_cases.py` on the tables of the runs and those files: the 12 cases they share, count by count. |
+| `results_text.md`, `record_text.md`, `results_note.py` | The text of `refs/layout_results.md` and of its section in `refs/cmbe_record.md`, and the script that puts every table and figure into them from the files above and tests their sentences on the way (`python3 -I -B results_note.py check`). |
+
 ## What is not here
 
-The layouts of the run have not been solved by HemoOS. The first such solve is the run.
+The other files of the two runs: the table by TF length (`step3_layout*.csv`), the layouts
+(`step3_layout_vessels*.csv`) and the figures. They are on the machine that made the runs. The
+second solver has not been run on cells of 2 um for the cases with clots.

@@ -589,8 +589,8 @@ start figures\poster_necrosis_both.svg
 
 It writes `poster_necrosis.svg` (default values), `poster_necrosis_rat.svg` (rat values) and
 `poster_necrosis_both.svg` (the two side by side) into `figures\`, and prints every number it
-draws with the file it was read from. Once the two runs of `scripts\rule_in_layout.jl` are saved
-in `refs\layout_working\runs\`, their line is drawn too.
+draws with the file it was read from. The line of the layouts is drawn from the two runs of
+`scripts\rule_in_layout.jl` that are saved in `refs\layout_working\runs\`.
 
 The same command writes a second figure, `poster_distances.svg`: three distances between tissue
 and its nearest vessel (the mean distance between vessels, and the share of the area farther
@@ -806,9 +806,21 @@ each go to `figures\`: `step3_layout_map_open`, `step3_layout_map_150`, `step3_l
 `step3_layout_share` and `step3_layout_curve`. A second run replaces the first output without a
 warning.
 
-What the two are expected to print was written down and committed before either was made
-(`refs\layout_prediction.md`). The times above are estimates from single solves; the runs had not
-been made when this was written, and they are not part of `test\regress.jl check`.
+What the two were expected to print was written down, committed and pushed before either was
+made (`refs\layout_prediction.md`). Both were made on 30 December 2026 on a second machine, and
+`refs\layout_results.md` sets the first output of each beside that note. Their reports and their
+tables of cases are saved in `refs\layout_working\runs\`. The times above are still estimates
+from single solves: how long the two runs took was not recorded. They are not part of
+`test\regress.jl check`. To set your own output beside the saved one:
+
+```powershell
+julia --project=. test\regress.jl compare results\step3_layout.txt refs\layout_working\runs\step3_layout.txt
+julia --project=. test\regress.jl compare results\step3_layout_measured.txt refs\layout_working\runs\step3_layout_measured.txt
+julia --project=. test\regress.jl compare results\step3_layout_cases.csv refs\layout_working\runs\step3_layout_cases.csv
+julia --project=. test\regress.jl compare results\step3_layout_cases_measured.csv refs\layout_working\runs\step3_layout_cases_measured.csv
+```
+
+On the machine that made the runs each prints `same: identical`.
 
 To see the layouts alone (a few seconds, nothing is solved), or to try the script on two other
 layouts with larger cells (about two minutes; these are not the layouts of the run):

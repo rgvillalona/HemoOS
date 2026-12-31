@@ -12,9 +12,10 @@ From the top of the repository:
     julia --project=. scripts/poster_figures.jl
     python3 -I -B refs/poster_working/check_figures.py .
 
-The check ends `691 of 691 items as drawn` while no run of `scripts/rule_in_layout.jl` is saved in
-`refs/layout_working/runs/`. With the two runs saved, their line is drawn in the first figure, the
-check reads their tables of cases and Part 1 of their reports as well, and the count rises.
+The check ends `807 of 807 items as drawn`. The line of the layouts in the first figure is drawn
+from the two runs of `scripts/rule_in_layout.jl` saved in `refs/layout_working/runs/`, and the
+check reads their tables of cases and Part 1 of their reports as well. Before those runs were
+saved the line was left out and the check ended `691 of 691`.
 
 ## The first figure: necrosis against the share of vessels clotted
 
@@ -29,9 +30,10 @@ sentence under the title.
 
 With `forecast` after both commands, the line of the layouts is drawn from the forecast of the
 second solver (`refs/layout_working/forecast/`), dashed, named a forecast on the figure itself and
-written to files with `_forecast` in the name. That is a look ahead at where the line will lie. It
-is not a result and not for the poster. The check then ends `579 of 579 items as drawn`: the
-second figure is not written or checked with `forecast`.
+written to files with `_forecast` in the name, whether or not a run is saved. That is the look
+that was taken before the runs at where the line would lie. It is not a result and not for the
+poster. The check then ends `579 of 579 items as drawn`: the second figure is not written or
+checked with `forecast`.
 
 ## The second figure: three distances
 

@@ -1,0 +1,24 @@
+rows: 120 and 12
+cases in both: 12
+  layout                     largest difference      0 cells
+  tf_length_um               largest difference      0 cells
+  vessels                    largest difference      0 cells
+  scored_vessels             largest difference      0 cells
+  blocked                    largest difference      0 cells
+  blocked_scored             largest difference      0 cells
+  scored_cells               largest difference      0 cells
+  beyond80_of_open_cells     largest difference      0 cells
+  beyond120_of_open_cells    largest difference      0 cells
+  tissue_within80            largest difference      0 cells
+  tissue_80to120             largest difference      0 cells
+  tissue_beyond120           largest difference      0 cells
+  necrotic_within80          largest difference      0 cells
+  necrotic_80to120           largest difference      0 cells
+  necrotic_beyond120         largest difference      0 cells
+  hypoxic_within80           largest difference      0 cells
+  hypoxic_80to120            largest difference      0 cells
+  hypoxic_beyond120          largest difference      0 cells
+  added_within80             largest difference      0 cells
+  added_80to120              largest difference      0 cells
+  added_beyond120            largest difference      0 cells
+tissue necrotic, %: largest difference 0.0000 points; tissue hypoxic, %: 0.0000 points

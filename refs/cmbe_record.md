@@ -402,3 +402,28 @@ the first result: the model as built does not agree. For the abstract it means t
 limit stays a limit. In the case this experiment goes with, fibrin alone does not close a
 vessel of ordinary length at the model's own thrombin release, so the step from the start of
 clotting to a blocked vessel is still an assumption. No number of the abstract changes.
+
+### The rule on vessel layouts with the distances of glioblastoma tissue (30 December 2026)
+
+The abstract's arrays are regular, and no regular array has the three vessel distances read from
+sections of glioblastoma (`refs/tissue_geometry_result.md`). `scripts/rule_in_layout.jl` builds 12
+random layouts of vessels that have all three, by leaving vessel-free gaps, and applies the rule to
+every vessel, once with the default oxygen values and once with those measured in a rat carcinoma.
+What the two runs would print was forecast with a second solver on cells twice the size, and the
+forecast was committed and pushed before the runs (`refs/layout_prediction.md`, commit d4e93c5).
+`refs/layout_results.md` sets the first output of each run beside it. Both came out as written: 1621
+of 1621 and 1624 of 1624 items of the check written beforehand, with no necrotic or hypoxic share of
+the tissue more than 0.19 points from the forecast where 0.5 was allowed. One number that the check
+does not judge is 0.005 points past the margin a sentence of the prediction gives it; the second
+solver on the cells of the run gives the run's number there. With every vessel open the layouts
+already have 2.3% of their tissue necrotic and 8.5% hypoxic with the default values, where the
+regular arrays have none, and 17.1% and 23.4% with the rat values. The mean share of clotted vessels
+counted in glioblastoma is 10.7% (Prayson et al. 2009, read as an abstract). In the row that blocks
+10.7% of the vessels the rule adds 0.7 points of necrosis with the default values and 1.9 with the
+rat values. With half the vessels clotted, the case of the abstract, 8.7% of the tissue is necrotic
+with the default values and 35.9% with the rat values; the regular arrays give 1.4% at a spacing of
+140 um and 39.9% at 240 um with the default values, 32.9% and 76.5% with the rat values. What the
+runs tested is the oxygen solver against a second code. They did not test the clotting rule, and
+nothing was compared with necrosis or clots seen in a tumour: the layouts were made to have the
+three distances, and a vessel in which coagulation starts is still treated as blocked. This may not
+be used as a prediction for a tumour or a patient. No number of the abstract changes.
