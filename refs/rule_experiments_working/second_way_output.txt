@@ -1,0 +1,85 @@
+PART 1. The questions of the note, worked a second way
+A1, normal pooled plasma, not built in: 11 of 11 right (rule starts where the experiment had none: 0; the reverse: 0)
+A1, not built in and not seen before: 11 of 11 right (rule starts where the experiment had none: 0; the reverse: 0)
+A1, patch lengths other than 200 um: 4 of 4 right (rule starts where the experiment had none: 0; the reverse: 0)
+A1, built in: 7 of 7 right (rule starts where the experiment had none: 0; the reverse: 0)
+A2, threshold point 200 um at 25 1/s: 0.14 L / g = 1.120
+A2, threshold point 400 um at 40 1/s: 0.14 L / g = 1.400
+    power through the two points: 0.678
+A3, the power of the length in normal pooled plasma: above 0.208 and below 3.106
+A1, prp: 5 of 9 right (rule starts where the experiment had none: 0; the reverse: 4); power of the length: above no limit and below no limit
+A1, whole blood: 1 of 2 right (rule starts where the experiment had none: 0; the reverse: 1); power of the length: above no limit and below no limit
+A1, whole blood without citrate: 1 of 2 right (rule starts where the experiment had none: 0; the reverse: 1); power of the length: above no limit and below no limit
+Part B, thrombin where given, fibrin otherwise: 17 bead-spot conditions, 3 planar
+  B0, bead spots: 6 of 17 right (rule starts where the experiment had none: 0; the reverse: 11); largest factor above 0.14 L among those that started: 84.03
+  B0, planar: 3 of 3 right (rule starts where the experiment had none: 0; the reverse: 0)
+  B1: 0 of 48 pairs break a direction
+  B2, 0.08 per um^2: power of the size above no limit and below no limit
+  B2, 0.8 per um^2: power of the size above no limit and below no limit
+  B2, 8 per um^2: power of the size above 1.930 and below no limit
+  B3, size to the first power: power of the TF content no power separates the outcomes
+  B3, power of the size left free: power of the TF content above 0.301 and below 0.699
+  B4, bead spots: the conditions that started need r0 below 0.0194; those that did not need r0 of 1.0916 or more: no r0 can do both
+  B4, bead spots and planar: the conditions that started need r0 below 0.0194; those that did not need r0 of 28.5183 or more: no r0 can do both
+Part B, fibrin alone: 17 bead-spot conditions, 3 planar
+  B0, bead spots: 6 of 17 right (rule starts where the experiment had none: 0; the reverse: 11); largest factor above 0.14 L among those that started: 84.03
+  B0, planar: 3 of 3 right (rule starts where the experiment had none: 0; the reverse: 0)
+  B1: 0 of 48 pairs break a direction
+  B2, 0.08 per um^2: power of the size above no limit and below no limit
+  B2, 0.8 per um^2: power of the size above no limit and below no limit
+  B2, 8 per um^2: power of the size above 1.930 and below no limit
+  B3, size to the first power: power of the TF content no power separates the outcomes
+  B3, power of the size left free: power of the TF content above 0.301 and below 0.699
+  B4, bead spots: the conditions that started need r0 below 0.0194; those that did not need r0 of 1.0916 or more: no r0 can do both
+  B4, bead spots and planar: the conditions that started need r0 below 0.0194; those that did not need r0 of 28.5183 or more: no r0 can do both
+Part B, thrombin alone: 15 bead-spot conditions, 0 planar
+  B0, bead spots: 5 of 15 right (rule starts where the experiment had none: 0; the reverse: 10); largest factor above 0.14 L among those that started: 84.03
+  B1: 0 of 45 pairs break a direction
+  B2, 0.08 per um^2: power of the size above no limit and below no limit
+  B2, 0.8 per um^2: power of the size above no limit and below no limit
+  B2, 8 per um^2: power of the size above no limit and below no limit
+  B3, size to the first power: power of the TF content above 0.301 and below 0.699
+  B3, power of the size left free: power of the TF content above 0.301 and below 0.699
+  B4, bead spots: the conditions that started need r0 below 0.0194; those that did not need r0 of 0.0662 or more: no r0 can do both
+
+PART 2. Not asked by the note: readings made after the look
+a. The three markers near 400 um at 40 1/s each by its own size (362 clot, 390 none, 412 clot) in place of one mixed condition:
+   A1, not built in: 13 of 14 right (rule starts where the experiment had none: 1; the reverse: 0); power of the length: no power separates the outcomes
+b. Without the patches made with 1.6 nM of TF (Fig. 4): A1, not built in: 9 of 9 right (rule starts where the experiment had none: 0; the reverse: 0); different pairs of length and shear rate among all not built in: 9
+c. Platelet-rich plasma on the 200 um patch: started up to 70 1/s, not at 80 1/s: 2.50 to 2.86 times the rule's 28 1/s; against the authors' 25 1/s for plasma: 2.8 to 3.2 times
+   the rule's TF length for those shear rates: 500 to 571 um; the patch was 200 um
+d. Whole blood, with the clot at 120 1/s read as the blood's own (the authors: 8 to 10 minutes without a patch): 4 of 4 right (rule starts where the experiment had none: 0; the reverse: 0)
+e. The authors' own ratio of patch length to shear rate at the threshold: 8.0 and 10.0 um s; the rule's: 7.14 um s
+   the rule's TF length at 25 and at 40 1/s: 179 and 286 um; the experiment's: 200 and about 400 um
+f. Fig. 4, patches made with four times the TF in the vesicle solution (1.6 against 0.4 nM), if the TF on the wall followed it:
+   the 3/2 power would put their threshold at 8 times that of the others: 160 to 240 1/s; they did not start at 70 or at 114 1/s
+   the power of the TF content would then be below 0.90 (below 0.74 with the authors' 25 1/s)
+g. Thrombin alone, with the two bars whose error bar reaches the 600 s line (8 per um^2 at 1000 1/s, 0.8 at 250 1/s) left out as mixed:
+   power of the TF content above 0.151 and below 0.699
+h. The threshold on the 85 um bead spots, from the clear outcomes (thrombin and fibrin give the same):
+   8 per um^2: started up to 1000 1/s, the highest that was run; 0.14 L = 11.9 1/s
+   0.8 per um^2: started up to 250 1/s, not at 500 1/s; 0.14 L = 11.9 1/s
+   0.08 per um^2: started up to 100 1/s, not at 250 1/s; 0.14 L = 11.9 1/s
+   a tenfold step in TF moved the threshold by less than 5 times (0.08 to 0.8) and by more than 2 times (0.8 to 8); the 3/2 power says 31.6 times
+i. TF on the patches of the same laboratory's earlier papers, in molecules per um^2: 0.08 fmol/cm^2 = 0.48; 0.3, 0.5 and 8 pmol/m^2 = 0.18, 0.30 and 4.8
+   with r0 = 0.48, the model's form 0.14 L (r / r0)^(3/2) gives for the 85 um bead spots: 805 1/s at 8, 25.5 1/s at 0.8, 0.805 1/s at 0.08
+   and for the planar spot of 86 um with 14.7 per um^2: 2029 1/s; no fibrin was seen there at 20 1/s
+j. The Table of Shen et al.: wall shear rate 8 U / d from its velocity and capillary size, against the shear rate it prints:
+   I.D. 200 um, 2.85 mm/s: 114.0 against 114
+   I.D. 450 um, 0.843 mm/s: 15.0 against 15
+   I.D. 150 um, 1.31 mm/s: 69.9 against 70
+   I.D. 700 um, 1.31 mm/s: 15.0 against 15
+   I.D. 450 um, 1.12 mm/s: 19.9 against 20
+   I.D. 450 um, 4.5 mm/s: 80.0 against 80
+k. Second paper, B0 in words: 0.14 L for the spots of 18, 44 and 85 um: 2.5, 6.2 and 11.9 1/s; for the planar spot of 86 um: 12.0 1/s
+l. The model's own thresholds (14.6, 28.0, 41.4 and 54.5 1/s at 100 to 400 um; a power of 0.95 outside that) in place of 0.14 L: calls that differ, over all 67 rows of the list: 0
+m. The model's form with r0 = 0.48, the value that the 2006 paper of the same laboratory calculates for its patches:
+   bead spots: 10 of 17 right (the form starts where the experiment had none: 1; the reverse: 6)
+   planar: 0 of 3 right (the form starts where the experiment had none: 3; the reverse: 0)
+   the 18 um spot with 8 per um^2: threshold 171 1/s by the form; no fibrin at 50 1/s
+   r0 = 0.48 is 25 times above the largest r0 that the conditions that started allow (0.0194), and 2.3 times below the smallest that the others allow (1.09); 59 times with the planar conditions (28.5)
+   the planar spots carried 14.7 and 40 per um^2: 31 and 83 times r0
+   if the TF on the wall followed the vesicle solution, the patches of Fig. 4 (1.6 nM) had 1.9 and those of the control without citrate (0.8 nM) 0.96 per um^2
+n. A threshold in proportion to the size, from the 85 um spot that started at 1000 1/s: more than 212 1/s for the 18 um spot, which had no fibrin at 50 1/s; the power that the two allow: above 1.93
+o. If platelets moved every threshold as they moved that of the 200 um patch (2.50 to 2.86 times up): the abstract's 350 um of TF would read 122 to 140 um
+p. B2 at 8 per um^2 without the 85 um spot at 1000 1/s, where little formed (a fibrin lag of 551 s; the thrombin bar's error bar reaches the line): power of the size above 1.48 and below no limit

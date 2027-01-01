@@ -1,0 +1,68 @@
+id,part,fluid,surface,L_um,shear_per_s,tf,sign,started_of_runs,outcome,time_s,where
+A01,A,npp,patch,200,5,0.4 nM,initiation,2 of 2,started,about 90 and 120,Fig. 2B and 2C; text
+A02,A,npp,patch,200,7.5,0.4 nM,initiation,1 of 1,started,about 150,Fig. 2C
+A03,A,npp,patch,200,10,0.4 nM,initiation,2 of 2,started,about 90 and 180,Fig. 2C
+A04,A,npp,patch,200,15,0.4 nM,initiation,2 of 2,started,about 90 and 180,Fig. 2C
+A05,A,npp,patch,200,20,0.4 nM,initiation,1 of 1,started,about 150,Fig. 2C
+A06,A,npp,patch,200,30,0.4 nM,initiation,0 of 2,did not start,,Fig. 2C
+A07,A,npp,patch,200,40,0.4 nM,initiation,0 of 3,did not start,,Fig. 2A and 2C (2 markers) and 2D (1 marker at about 200 um); text
+A08,A,npp,patch,50,40,0.4 nM,initiation,0 of 1,did not start,,Fig. 2D
+A09,A,npp,patch,250,40,0.4 nM,initiation,0 of 1,did not start,,Fig. 2D
+A10,A,npp,patch,400,40,0.4 nM,initiation,2 of 3,mixed,about 180 and 90,Fig. 2D: markers at about 360 (clot) 390 (none) and 410 um (clot); text: threshold patch size approximately 400 um
+A11,A,npp,patch,800,40,0.4 nM,initiation,2 of 2,started,about 150 and 90,Fig. 2D: markers at about 800 and 820 um
+A12,A,npp,patch,1600,40,0.4 nM,initiation,1 of 1,started,about 120,Fig. 2D
+A13,A,npp,patch,200,114,1.6 nM,initiation,none; runs not stated,did not start,,Fig. 4A and 4C; Table; text
+A14,A,npp,patch,200,15,1.6 nM,initiation,all; runs not stated,started,about 110,Fig. 4B and 4C; Table; text
+A15,A,npp,patch,200,70,1.6 nM,initiation,none; runs not stated,did not start,,Fig. 4D; Fig. S3; Table; text
+A16,A,npp,patch,200,15,1.6 nM,initiation,all; runs not stated,started,about 115,Fig. 4D; Fig. S3; Table; text
+A17,A,npp,patch,200,5,0.4 nM,initiation,1 of 1,started,approximately 210,supplement: control after rinsing at 2000 1/s
+A18,A,npp,patch,200,40,0.4 nM,initiation,0 of 1,did not start,,supplement: second control; held for 300 s only
+A19,A,npp,patch,200,5,0.4 nM,initiation,1 of 1,started,100,supplement: second control; after the 300 s at 40 1/s
+P01,A,prp,patch,200,5,0.4 nM,initiation,1 of 1,started,about 95,Fig. 5D
+P02,A,prp,patch,200,20,0.4 nM,initiation,2 of 2,started,about 125 and 150,Fig. 5B and 5D; Table; text
+P03,A,prp,patch,200,40,0.4 nM,initiation,1 of 1,started,about 150,Fig. 5D; supplement
+P04,A,prp,patch,200,50,0.4 nM,initiation,1 of 1,started,about 60,Fig. 5D
+P05,A,prp,patch,200,60,0.4 nM,initiation,2 of 2,started,about 150 and 210,Fig. 5D
+P06,A,prp,patch,200,70,0.4 nM,initiation,2 of 2,started,about 120 and 265,Fig. 5D
+P07,A,prp,patch,200,80,0.4 nM,initiation,0 of 2,did not start,,Fig. 5A and 5D; Fig. S1; Table; text
+P08,A,prp,patch,200,100,0.4 nM,initiation,0 of 2,did not start,,Fig. 5D
+P09,A,prp,patch,200,120,0.4 nM,initiation,0 of 1,did not start,,Fig. 5D
+W01,A,whole blood,patch,200,20,0.4 nM,initiation,clot time given; n = 4,started,about 155,Fig. 5E; text
+W02,A,whole blood,patch,200,120,0.4 nM,initiation,clot time given; n = 4,started,about 565,Fig. 5E; text: spontaneous clot times of 8 to 10 minutes
+X01,A,whole blood without citrate,patch,200,20,0.8 nM,initiation,clot time given; n = 2,started,about 150,Fig. S2
+X02,A,whole blood without citrate,patch,200,120,0.8 nM,initiation,clot time given; n = 2,started,about 570,Fig. S2
+B01,B,npp,bead spot,85,50,8,thrombin,3 replicates,started,lag about 30,Fig. 3 and 4; text
+B02,B,npp,bead spot,85,100,8,thrombin,3 replicates,started,lag about 120,Fig. 3 and 4; text
+B03,B,npp,bead spot,85,250,8,thrombin,3 replicates,started,lag about 62,Fig. 3 and 4
+B04,B,npp,bead spot,85,500,8,thrombin,3 replicates,started,lag about 470,Fig. 3 and 4
+B05,B,npp,bead spot,85,1000,8,thrombin,3 replicates,started,lag about 528; its error bar reaches the 600 s line,Fig. 3 and 4
+B06,B,npp,bead spot,85,50,0.8,thrombin,3 replicates,started,lag about 232,Fig. 3 and 4; text
+B07,B,npp,bead spot,85,100,0.8,thrombin,3 replicates,started,lag about 327,Fig. 3 and 4; text
+B08,B,npp,bead spot,85,250,0.8,thrombin,3 replicates,started,lag about 540; its error bar reaches the 600 s line,Fig. 3 and 4
+B09,B,npp,bead spot,85,500,0.8,thrombin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4
+B10,B,npp,bead spot,85,1000,0.8,thrombin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4
+B11,B,npp,bead spot,85,50,0.08,thrombin,3 replicates,started,lag about 388,Fig. 3 and 4
+B12,B,npp,bead spot,85,100,0.08,thrombin,3 replicates,started,lag about 435,Fig. 3 and 4
+B13,B,npp,bead spot,85,250,0.08,thrombin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4
+B14,B,npp,bead spot,85,500,0.08,thrombin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4
+B15,B,npp,bead spot,85,1000,0.08,thrombin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4
+B16,B,npp,bead spot,85,50,8,fibrin,3 replicates,started,lag about 55,Fig. 1C 2D 3 and 4; text
+B17,B,npp,bead spot,85,100,8,fibrin,3 replicates,started,lag about 57,Fig. 3 and 4; text: fibrin at all wall shear rates
+B18,B,npp,bead spot,85,250,8,fibrin,3 replicates,started,lag about 85,Fig. 3 and 4; text
+B19,B,npp,bead spot,85,500,8,fibrin,3 replicates,started,lag about 410,Fig. 3 and 4; text
+B20,B,npp,bead spot,85,1000,8,fibrin,3 replicates,started,lag about 548,Fig. 3 and 4; text
+B21,B,npp,bead spot,85,50,0.8,fibrin,3 replicates,started,lag about 140,Fig. 3 and 4; text: fibrin at 250 1/s or less
+B22,B,npp,bead spot,85,100,0.8,fibrin,3 replicates,started,lag about 212,Fig. 3 and 4; text
+B23,B,npp,bead spot,85,250,0.8,fibrin,3 replicates,started,lag about 478,Fig. 3 and 4; text
+B24,B,npp,bead spot,85,500,0.8,fibrin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4; text
+B25,B,npp,bead spot,85,1000,0.8,fibrin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4; text
+B26,B,npp,bead spot,85,50,0.08,fibrin,3 replicates,started,lag about 192,Fig. 3 and 4; text: fibrin at 100 1/s or less
+B27,B,npp,bead spot,85,100,0.08,fibrin,3 replicates,started,lag about 545,Fig. 3 and 4; text
+B28,B,npp,bead spot,85,250,0.08,fibrin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4; text
+B29,B,npp,bead spot,85,500,0.08,fibrin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4; text
+B30,B,npp,bead spot,85,1000,0.08,fibrin,3 replicates,did not start,bar at the 600 s line,Fig. 3 and 4; text
+B31,B,npp,bead spot,18,50,8,fibrin,not stated,did not start,,Fig. 2C and 2F; text
+B32,B,npp,bead spot,44,50,8,fibrin,not stated,started,,Fig. 2B and 2E; text
+B33,B,npp,planar,86,20,14.7,fibrin,not stated,did not start,,Results: no fibrin fibers at shear rates as low as 20 1/s
+B34,B,npp,planar,86,50,14.7,fibrin,not stated,did not start,,Discussion: little to no fibrin formation at shear rates as low as 50 1/s
+B35,B,npp,planar,86,20,40,fibrin,not stated,did not start,,Results: none on planar surfaces up to 40 molecules per um^2; the shear rate is taken from the sentence before it

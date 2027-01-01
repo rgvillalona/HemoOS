@@ -1,0 +1,101 @@
+Part A, npp: 19 conditions, 18 with a clear outcome, 1 mixed, 0 not readable
+     200 um        5 1/s  experiment: started        2 of 2   rule (0.14 L =   28.0): starts          right  built in, seen before  [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2B and 2C; text]
+     200 um      7.5 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): starts          right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2C; read from the figure]
+     200 um       10 1/s  experiment: started        2 of 2   rule (0.14 L =   28.0): starts          right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2C; read from the figure]
+     200 um       15 1/s  experiment: started        2 of 2   rule (0.14 L =   28.0): starts          right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2C; read from the figure]
+     200 um       20 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): starts          right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2C; read from the figure]
+     200 um       30 1/s  experiment: did not start  0 of 2   rule (0.14 L =   28.0): does not start  right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2C; read from the figure]
+     200 um       40 1/s  experiment: did not start  0 of 3   rule (0.14 L =   28.0): does not start  right  built in, seen before  [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2A 2C and 2D; text]
+      50 um       40 1/s  experiment: did not start  0 of 1   rule (0.14 L =    7.0): does not start  right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2D; marker read at 55 um]
+     250 um       40 1/s  experiment: did not start  0 of 1   rule (0.14 L =   35.0): does not start  right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2D; marker read at 247 um]
+     400 um       40 1/s  experiment: mixed          2 of 3   rule (0.14 L =   56.0): starts                 seen before  [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2D; markers read at 362 (clot) 390 (none) 412 um (clot); text: threshold patch size approximately 400 um]
+     800 um       40 1/s  experiment: started        2 of 2   rule (0.14 L =  112.0): starts          right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2D; markers read at 797 and 824 um]
+    1600 um       40 1/s  experiment: started        1 of 1   rule (0.14 L =  224.0): starts          right    [round capillary; size not stated for Fig. 2; TF 0.4 nM; Fig. 2D; marker read at 1605 um]
+     200 um      114 1/s  experiment: did not start  runs not stated rule (0.14 L =   28.0): does not start  right  built in  [I.D. 200 um; 5.36 uL/min; 2.85 mm/s; TF 1.6 nM; Fig. 4A and 4C; Table; text]
+     200 um       15 1/s  experiment: started        runs not stated rule (0.14 L =   28.0): starts          right    [I.D. 450 um; 8.04 uL/min; 0.843 mm/s; TF 1.6 nM; Fig. 4B and 4C; Table; text]
+     200 um       70 1/s  experiment: did not start  runs not stated rule (0.14 L =   28.0): does not start  right  built in  [I.D. 150 um; 1.39 uL/min; 1.31 mm/s; TF 1.6 nM; Fig. 4D and S3; Table; text]
+     200 um       15 1/s  experiment: started        runs not stated rule (0.14 L =   28.0): starts          right    [I.D. 700 um; 30.3 uL/min; 1.31 mm/s; TF 1.6 nM; Fig. 4D and S3; Table; text]
+     200 um        5 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): starts          right  built in, seen before  [capillary rinsed at 2000 1/s first; TF 0.4 nM; supplement; control experiments for shear force]
+     200 um       40 1/s  experiment: did not start  0 of 1   rule (0.14 L =   28.0): does not start  right  built in, seen before  [held for 300 s only; TF 0.4 nM; supplement; second control]
+     200 um        5 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): starts          right  built in, seen before  [after the 300 s at 40 1/s; TF 0.4 nM; supplement; second control]
+A1, not built in: 11 of 11 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A1, not built in and not seen before: 11 of 11 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A1, patch lengths other than 200 um: 4 of 4 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A1, built in: 7 of 7 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A2, threshold point 200 um, 25 1/s (stated by the authors): the rule's threshold is 1.12 times the point's: on the line; the fitted point, not counted
+A2, threshold point 400 um, 40 1/s (stated by the authors and mixed): the rule's threshold is 1.40 times the point's: near the line
+    the power through the threshold points of the shortest and of the longest patch (200 and 400 um): 0.68
+A3, the powers that the clear outcomes allow: 0.21 to 3.10; 1 (the rule) is inside, 0.95 (the model) is inside: A3 holds
+MARK for part A, npp: agrees in part
+Part A, prp: 9 conditions, 9 with a clear outcome, 0 mixed, 0 not readable
+     200 um        5 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): starts          right    [I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM; Fig. 5D; read from the figure]
+     200 um       20 1/s  experiment: started        2 of 2   rule (0.14 L =   28.0): starts          right  seen before  [I.D. 450 um; 10.72 uL/min; 1.12 mm/s; TF 0.4 nM; Fig. 5B and 5D; Table; text]
+     200 um       40 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): does not start  WRONG    [I.D. 450 um; 2.25 mm/s; TF 0.4 nM; Fig. 5D; supplement]
+     200 um       50 1/s  experiment: started        1 of 1   rule (0.14 L =   28.0): does not start  WRONG    [I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM; Fig. 5D; read from the figure]
+     200 um       60 1/s  experiment: started        2 of 2   rule (0.14 L =   28.0): does not start  WRONG    [I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM; Fig. 5D; read from the figure]
+     200 um       70 1/s  experiment: started        2 of 2   rule (0.14 L =   28.0): does not start  WRONG    [I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM; Fig. 5D; read from the figure]
+     200 um       80 1/s  experiment: did not start  0 of 2   rule (0.14 L =   28.0): does not start  right  seen before  [I.D. 450 um; 42.88 uL/min; 4.50 mm/s; TF 0.4 nM; Fig. 5A 5D and S1; Table; text]
+     200 um      100 1/s  experiment: did not start  0 of 2   rule (0.14 L =   28.0): does not start  right    [I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM; Fig. 5D; read from the figure]
+     200 um      120 1/s  experiment: did not start  0 of 1   rule (0.14 L =   28.0): does not start  right    [I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM; Fig. 5D; read from the figure]
+A1, not built in: 5 of 9 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 4
+A1, not built in and not seen before: 3 of 7 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 4
+A1, patch lengths other than 200 um: 0 of 0 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A1, built in: 0 of 0 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A3, the powers that the clear outcomes allow: not bounded below to not bounded above; 1 (the rule) is inside, 0.95 (the model) is inside: A3 not measured
+MARK for part A, prp: does not agree   (outside the marks: the rule was fitted on plasma without platelets)
+Part A, whole blood: 2 conditions, 2 with a clear outcome, 0 mixed, 0 not readable
+     200 um       20 1/s  experiment: started        n = 4    rule (0.14 L =   28.0): starts          right    [capillary not stated; citrate and CTI; TF 0.4 nM; Fig. 5E; clot time about 155 s]
+     200 um      120 1/s  experiment: started        n = 4    rule (0.14 L =   28.0): does not start  WRONG    [capillary not stated; citrate and CTI; TF 0.4 nM; Fig. 5E; clot time about 570 s; by the letter of the classes; see the results note]
+A1, not built in: 1 of 2 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 1
+A1, not built in and not seen before: 1 of 2 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 1
+A1, patch lengths other than 200 um: 0 of 0 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A1, built in: 0 of 0 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A3, the powers that the clear outcomes allow: not bounded below to not bounded above; 1 (the rule) is inside, 0.95 (the model) is inside: A3 not measured
+MARK for part A, whole blood: too few conditions to mark   (outside the marks: the rule was fitted on plasma without platelets)
+Part A, whole blood without citrate: 2 conditions, 2 with a clear outcome, 0 mixed, 0 not readable
+     200 um       20 1/s  experiment: started        n = 2    rule (0.14 L =   28.0): starts          right    [capillary not stated; CTI only; TF 0.8 nM; Fig. S2; clot time about 150 s]
+     200 um      120 1/s  experiment: started        n = 2    rule (0.14 L =   28.0): does not start  WRONG    [capillary not stated; CTI only; TF 0.8 nM; Fig. S2; clot time about 570 s; by the letter of the classes; see the results note]
+A1, not built in: 1 of 2 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 1
+A1, not built in and not seen before: 1 of 2 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 1
+A1, patch lengths other than 200 um: 0 of 0 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A1, built in: 0 of 0 clear calls right; the rule starts clotting where the experiment had none: 0; the reverse: 0
+A3, the powers that the clear outcomes allow: not bounded below to not bounded above; 1 (the rule) is inside, 0.95 (the model) is inside: A3 not measured
+MARK for part A, whole blood without citrate: too few conditions to mark   (outside the marks: the rule was fitted on plasma without platelets)
+Part B, the sign is thrombin where given, fibrin otherwise: 20 conditions, 20 with a clear outcome, 17 of them on bead spots
+B0, bead spot, the rule with its own constant: 6 of 17 clear calls right; 11 started above 0.14 L, by a factor of up to 84.0
+B0, planar, the rule with its own constant: 3 of 3 clear calls right
+B1, the directions: 0 of 48 pairs break a statement: B1 holds
+B2, 0.08 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2, 0.8 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2, 8 per um^2: the powers of the size that the clear outcomes allow: 1.93 to not bounded above; 1 is outside
+B2 fails
+B3, the powers of the TF content, with the size to the first power: no power on the grid separates the outcomes; 3/2 is outside, 3 is outside: B3 fails
+    with the power of the size left free: 0.31 to 0.69
+MARK for part B: does not agree
+B4, bead spots: no TF content r0 satisfies every clear condition: the model's form cannot hold the experiment
+B4, bead spots and planar TF: no TF content r0 satisfies every clear condition: the model's form cannot hold the experiment
+Part B, the sign is fibrin alone: 20 conditions, 20 with a clear outcome, 17 of them on bead spots
+B0, bead spot, the rule with its own constant: 6 of 17 clear calls right; 11 started above 0.14 L, by a factor of up to 84.0
+B0, planar, the rule with its own constant: 3 of 3 clear calls right
+B1, the directions: 0 of 48 pairs break a statement: B1 holds
+B2, 0.08 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2, 0.8 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2, 8 per um^2: the powers of the size that the clear outcomes allow: 1.93 to not bounded above; 1 is outside
+B2 fails
+B3, the powers of the TF content, with the size to the first power: no power on the grid separates the outcomes; 3/2 is outside, 3 is outside: B3 fails
+    with the power of the size left free: 0.31 to 0.69
+MARK for part B: does not agree
+B4, bead spots: no TF content r0 satisfies every clear condition: the model's form cannot hold the experiment
+B4, bead spots and planar TF: no TF content r0 satisfies every clear condition: the model's form cannot hold the experiment
+Part B, the sign is thrombin alone: 15 conditions, 15 with a clear outcome, 15 of them on bead spots
+B0, bead spot, the rule with its own constant: 5 of 15 clear calls right; 10 started above 0.14 L, by a factor of up to 84.0
+B0, planar, the rule with its own constant: 0 of 0 clear calls right
+B1, the directions: 0 of 45 pairs break a statement: B1 holds
+B2, 0.08 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2, 0.8 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2, 8 per um^2: the powers of the size that the clear outcomes allow: not bounded below to not bounded above; 1 is inside
+B2 not measured
+B3, the powers of the TF content, with the size to the first power: 0.31 to 0.69; 3/2 is outside, 3 is outside: B3 fails
+    with the power of the size left free: 0.31 to 0.69
+MARK for part B: does not agree
+B4, bead spots: no TF content r0 satisfies every clear condition: the model's form cannot hold the experiment

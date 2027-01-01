@@ -1,0 +1,64 @@
+TABLE A1. Normal pooled plasma (Shen et al. 2008)
+
+| | Patch, um | Shear rate, 1/s | Started, of runs | Clot time, s | Outcome | 0.14 L, 1/s | The rule | | Where | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A01 | 200 | 5 | 2 of 2 | 88 and 118 | started | 28 | starts | right | Fig. 2B and 2C; text | built in; seen before |
+| A02 | 200 | 7.5 | 1 of 1 | 150 | started | 28 | starts | right | Fig. 2C; read from the figure |  |
+| A03 | 200 | 10 | 2 of 2 | 89 and 179 | started | 28 | starts | right | Fig. 2C; read from the figure |  |
+| A04 | 200 | 15 | 2 of 2 | 89 and 179 | started | 28 | starts | right | Fig. 2C; read from the figure |  |
+| A05 | 200 | 20 | 1 of 1 | 150 | started | 28 | starts | right | Fig. 2C; read from the figure |  |
+| A06 | 200 | 30 | 0 of 2 | - | did not start | 28 | does not start | right | Fig. 2C; read from the figure |  |
+| A07 | 200 | 40 | 0 of 3 | - | did not start | 28 | does not start | right | Fig. 2A 2C and 2D; text | built in; seen before |
+| A08 | 50 | 40 | 0 of 1 | - | did not start | 7 | does not start | right | Fig. 2D; marker read at 55 um |  |
+| A09 | 250 | 40 | 0 of 1 | - | did not start | 35 | does not start | right | Fig. 2D; marker read at 247 um |  |
+| A10 | 400 | 40 | 2 of 3 | 179 and 89 | mixed | 56 | starts | threshold point | Fig. 2D; markers read at 362 (clot) 390 (none) 412 um (clot); text: threshold patch size approximately 400 um | seen before |
+| A11 | 800 | 40 | 2 of 2 | 150 and 89 | started | 112 | starts | right | Fig. 2D; markers read at 797 and 824 um |  |
+| A12 | 1600 | 40 | 1 of 1 | 119 | started | 224 | starts | right | Fig. 2D; marker read at 1605 um |  |
+| A13 | 200 | 114 | runs not stated | - | did not start | 28 | does not start | right | Fig. 4A and 4C; Table; text | built in; TF 1.6 nM; capillary 200 um |
+| A14 | 200 | 15 | runs not stated | 110 (by eye) | started | 28 | starts | right | Fig. 4B and 4C; Table; text | TF 1.6 nM; capillary 450 um |
+| A15 | 200 | 70 | runs not stated | - | did not start | 28 | does not start | right | Fig. 4D and S3; Table; text | built in; TF 1.6 nM; capillary 150 um |
+| A16 | 200 | 15 | runs not stated | 115 (by eye) | started | 28 | starts | right | Fig. 4D and S3; Table; text | TF 1.6 nM; capillary 700 um |
+| A17 | 200 | 5 | 1 of 1 | approximately 210 | started | 28 | starts | right | supplement; control experiments for shear force | built in; seen before; after rinsing at 2000 1/s |
+| A18 | 200 | 40 | 0 of 1 | - | did not start | 28 | does not start | right | supplement; second control | built in; seen before; watched for 300 s only |
+| A19 | 200 | 5 | 1 of 1 | 100 | started | 28 | starts | right | supplement; second control | built in; seen before; after 300 s at 40 1/s |
+
+TABLE A2. Platelet-rich plasma (Shen et al. 2008)
+
+| | Patch, um | Shear rate, 1/s | Started, of runs | Clot time, s | Outcome | 0.14 L, 1/s | The rule | | Where | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P01 | 200 | 5 | 1 of 1 | 91 | started | 28 | starts | right | Fig. 5D; read from the figure | capillary 450 um |
+| P02 | 200 | 20 | 2 of 2 | 122 and 151 | started | 28 | starts | right | Fig. 5B and 5D; Table; text | seen before; capillary 450 um |
+| P03 | 200 | 40 | 1 of 1 | 151 | started | 28 | does not start | **wrong** | Fig. 5D; supplement | capillary 450 um |
+| P04 | 200 | 50 | 1 of 1 | 55 | started | 28 | does not start | **wrong** | Fig. 5D; read from the figure | capillary 450 um |
+| P05 | 200 | 60 | 2 of 2 | 152 and 211 | started | 28 | does not start | **wrong** | Fig. 5D; read from the figure | capillary 450 um |
+| P06 | 200 | 70 | 2 of 2 | 115 and 265 | started | 28 | does not start | **wrong** | Fig. 5D; read from the figure | capillary 450 um |
+| P07 | 200 | 80 | 0 of 2 | - | did not start | 28 | does not start | right | Fig. 5A 5D and S1; Table; text | seen before; capillary 450 um |
+| P08 | 200 | 100 | 0 of 2 | - | did not start | 28 | does not start | right | Fig. 5D; read from the figure | capillary 450 um |
+| P09 | 200 | 120 | 0 of 1 | - | did not start | 28 | does not start | right | Fig. 5D; read from the figure | capillary 450 um |
+
+TABLE A3. Whole blood (Shen et al. 2008)
+
+| | Patch, um | Shear rate, 1/s | Started, of runs | Clot time, s | Outcome | 0.14 L, 1/s | The rule | | Where | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| W01 | 200 | 20 | n = 4 | 155 | started | 28 | starts | right | Fig. 5E |  |
+| W02 | 200 | 120 | n = 4 | 575 | started | 28 | does not start | **wrong** | Fig. 5E; by the letter of the classes |  |
+| X01 | 200 | 20 | n = 2 | 150 (by eye) | started | 28 | starts | right | Fig. S2 | TF 0.8 nM |
+| X02 | 200 | 120 | n = 2 | 570 (by eye) | started | 28 | does not start | **wrong** | Fig. S2; by the letter of the classes | TF 0.8 nM |
+
+TABLE B1. Normal pooled plasma on bead spots of 85 um (Onasoga-Jarvis et al. 2014): lag of thrombin / lag of fibrin, s
+
+| TF on the beads, per um^2 | 50 1/s | 100 1/s | 250 1/s | 500 1/s | 1000 1/s |
+|---|---|---|---|---|---|
+| 8 | 34 / 57 | 126 / 59 | 66 / 87 | 477 / 411 | 537 / 551 |
+| 0.8 | 236 / 140 | 333 / 214 | 549 / 479 | none / none | none / none |
+| 0.08 | 394 / 193 | 442 / 546 | none / none | none / none | none / none |
+
+TABLE B2. The other conditions in normal pooled plasma (Onasoga-Jarvis et al. 2014)
+
+| | Surface | Size, um | Shear rate, 1/s | TF, per um^2 | Sign | Outcome | 0.14 L, 1/s | The rule | | Where |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B31 | bead spot | 18 | 50 | 8 | fibrin | did not start | 2.5 | does not start | right | Fig. 2C and 2F; text |
+| B32 | bead spot | 44 | 50 | 8 | fibrin | started | 6.2 | does not start | **wrong** | Fig. 2B and 2E; text |
+| B33 | planar | 86 | 20 | 14.7 | fibrin | did not start | 12.0 | does not start | right | Results: no fibrin fibers at shear rates as low as 20 1/s |
+| B34 | planar | 86 | 50 | 14.7 | fibrin | did not start | 12.0 | does not start | right | Discussion: little to no fibrin formation at shear rates as low as 50 1/s |
+| B35 | planar | 86 | 20 | 40 | fibrin | did not start | 12.0 | does not start | right | Results: none on planar surfaces up to 40 per um^2; shear rate from the sentence before it |

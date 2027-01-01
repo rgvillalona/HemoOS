@@ -1,0 +1,71 @@
+conditions: 67 in reading 1, 67 in reading 2, 67 in the list that is counted
+in one list and not in another: none
+A01  npp          patch     initiation L    200 /    200 /    200   shear      5 /   5.02 /      5   started       / started        runs 2 of 2 / 2 of 2   times, s: 90, 120 / 88, 118
+A02  npp          patch     initiation L    200 /    200 /    200   shear    7.5 /   7.56 /    7.5   started       / started        runs 1 of 1 / 1 of 1   times, s: 150 / 150
+A03  npp          patch     initiation L    200 /    200 /    200   shear     10 /  10.03 /     10   started       / started        runs 2 of 2 / 2 of 2   times, s: 90, 180 / 89, 179
+A04  npp          patch     initiation L    200 /    200 /    200   shear     15 /  15.06 /     15   started       / started        runs 2 of 2 / 2 of 2   times, s: 90, 180 / 89, 179
+A05  npp          patch     initiation L    200 /    200 /    200   shear     20 /  19.98 /     20   started       / started        runs 1 of 1 / 1 of 1   times, s: 150 / 150
+A06  npp          patch     initiation L    200 /    200 /    200   shear     30 /  30.04 /     30   did not start / did not start  runs 0 of 2 / 0 of 2   times, s: - / -
+A07  npp          patch     initiation L    200 /    195 /    200   shear     40 /  40.02 /     40   did not start / did not start  runs 0 of 3 / 0 of 3   times, s: - / -
+A08  npp          patch     initiation L     50 /     55 /     50   shear     40 /     40 /     40   did not start / did not start  runs 0 of 1 / 0 of 1   times, s: - / -
+A09  npp          patch     initiation L    250 /    247 /    250   shear     40 /     40 /     40   did not start / did not start  runs 0 of 1 / 0 of 1   times, s: - / -
+A10  npp          patch     initiation L    400 /    388 /    400   shear     40 /     40 /     40   mixed         / mixed          runs 2 of 3 / 2 of 3   times, s: 180, 90 / 179, 89
+A11  npp          patch     initiation L    800 /    810 /    800   shear     40 /     40 /     40   started       / started        runs 2 of 2 / 2 of 2   times, s: 150, 90 / 150, 89
+A12  npp          patch     initiation L   1600 /   1605 /   1600   shear     40 /     40 /     40   started       / started        runs 1 of 1 / 1 of 1   times, s: 120 / 119
+A13  npp          patch     initiation L    200 /    200 /    200   shear    114 /    114 /    114   did not start / did not start  runs none; runs not stated / none; runs not stated   times, s: - / -
+A14  npp          patch     initiation L    200 /    200 /    200   shear     15 /     15 /     15   started       / started        runs all; runs not stated / all; runs not stated   times, s: 110 / -
+A15  npp          patch     initiation L    200 /    200 /    200   shear     70 /     70 /     70   did not start / did not start  runs none; runs not stated / none; runs not stated   times, s: - / -
+A16  npp          patch     initiation L    200 /    200 /    200   shear     15 /     15 /     15   started       / started        runs all; runs not stated / all; runs not stated   times, s: 115 / -
+A17  npp          patch     initiation L    200 /    200 /    200   shear      5 /      5 /      5   started       / started        runs 1 of 1 / 1 of 1   times, s: 210 / 210
+A18  npp          patch     initiation L    200 /    200 /    200   shear     40 /     40 /     40   did not start / did not start  runs 0 of 1 / 0 of 1   times, s: - / -
+A19  npp          patch     initiation L    200 /    200 /    200   shear      5 /      5 /      5   started       / started        runs 1 of 1 / 1 of 1   times, s: 100 / 100
+B01  npp          bead spot thrombin   L     85 /     85 /     85   shear     50 /     50 /     50   started       / started        runs 3 replicates / 3 replicates   times, s: 30 / 34
+B02  npp          bead spot thrombin   L     85 /     85 /     85   shear    100 /    100 /    100   started       / started        runs 3 replicates / 3 replicates   times, s: 120 / 126
+B03  npp          bead spot thrombin   L     85 /     85 /     85   shear    250 /    250 /    250   started       / started        runs 3 replicates / 3 replicates   times, s: 62 / 66
+B04  npp          bead spot thrombin   L     85 /     85 /     85   shear    500 /    500 /    500   started       / started        runs 3 replicates / 3 replicates   times, s: 470 / 477
+B05  npp          bead spot thrombin   L     85 /     85 /     85   shear   1000 /   1000 /   1000   started       / started        runs 3 replicates / 3 replicates   times, s: 528, 600 / 537
+B06  npp          bead spot thrombin   L     85 /     85 /     85   shear     50 /     50 /     50   started       / started        runs 3 replicates / 3 replicates   times, s: 232 / 236
+B07  npp          bead spot thrombin   L     85 /     85 /     85   shear    100 /    100 /    100   started       / started        runs 3 replicates / 3 replicates   times, s: 327 / 333
+B08  npp          bead spot thrombin   L     85 /     85 /     85   shear    250 /    250 /    250   started       / started        runs 3 replicates / 3 replicates   times, s: 540, 600 / 549
+B09  npp          bead spot thrombin   L     85 /     85 /     85   shear    500 /    500 /    500   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B10  npp          bead spot thrombin   L     85 /     85 /     85   shear   1000 /   1000 /   1000   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B11  npp          bead spot thrombin   L     85 /     85 /     85   shear     50 /     50 /     50   started       / started        runs 3 replicates / 3 replicates   times, s: 388 / 394
+B12  npp          bead spot thrombin   L     85 /     85 /     85   shear    100 /    100 /    100   started       / started        runs 3 replicates / 3 replicates   times, s: 435 / 442
+B13  npp          bead spot thrombin   L     85 /     85 /     85   shear    250 /    250 /    250   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B14  npp          bead spot thrombin   L     85 /     85 /     85   shear    500 /    500 /    500   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B15  npp          bead spot thrombin   L     85 /     85 /     85   shear   1000 /   1000 /   1000   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B16  npp          bead spot fibrin     L     85 /     85 /     85   shear     50 /     50 /     50   started       / started        runs 3 replicates / 3 replicates   times, s: 55 / 57
+B17  npp          bead spot fibrin     L     85 /     85 /     85   shear    100 /    100 /    100   started       / started        runs 3 replicates / 3 replicates   times, s: 57 / 59
+B18  npp          bead spot fibrin     L     85 /     85 /     85   shear    250 /    250 /    250   started       / started        runs 3 replicates / 3 replicates   times, s: 85 / 87
+B19  npp          bead spot fibrin     L     85 /     85 /     85   shear    500 /    500 /    500   started       / started        runs 3 replicates / 3 replicates   times, s: 410 / 411
+B20  npp          bead spot fibrin     L     85 /     85 /     85   shear   1000 /   1000 /   1000   started       / started        runs 3 replicates / 3 replicates   times, s: 548 / 551
+B21  npp          bead spot fibrin     L     85 /     85 /     85   shear     50 /     50 /     50   started       / started        runs 3 replicates / 3 replicates   times, s: 140 / 140
+B22  npp          bead spot fibrin     L     85 /     85 /     85   shear    100 /    100 /    100   started       / started        runs 3 replicates / 3 replicates   times, s: 212 / 214
+B23  npp          bead spot fibrin     L     85 /     85 /     85   shear    250 /    250 /    250   started       / started        runs 3 replicates / 3 replicates   times, s: 478 / 479
+B24  npp          bead spot fibrin     L     85 /     85 /     85   shear    500 /    500 /    500   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B25  npp          bead spot fibrin     L     85 /     85 /     85   shear   1000 /   1000 /   1000   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B26  npp          bead spot fibrin     L     85 /     85 /     85   shear     50 /     50 /     50   started       / started        runs 3 replicates / 3 replicates   times, s: 192 / 193
+B27  npp          bead spot fibrin     L     85 /     85 /     85   shear    100 /    100 /    100   started       / started        runs 3 replicates / 3 replicates   times, s: 545 / 546
+B28  npp          bead spot fibrin     L     85 /     85 /     85   shear    250 /    250 /    250   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B29  npp          bead spot fibrin     L     85 /     85 /     85   shear    500 /    500 /    500   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B30  npp          bead spot fibrin     L     85 /     85 /     85   shear   1000 /   1000 /   1000   did not start / did not start  runs 3 replicates / 3 replicates   times, s: 600 / 600
+B31  npp          bead spot fibrin     L     18 /     18 /     18   shear     50 /     50 /     50   did not start / did not start  runs not stated / not stated   times, s: - / -
+B32  npp          bead spot fibrin     L     44 /     44 /     44   shear     50 /     50 /     50   started       / started        runs not stated / not stated   times, s: - / -
+B33  npp          planar    fibrin     L     86 /     86 /     86   shear     20 /     20 /     20   did not start / did not start  runs not stated / not stated   times, s: - / -
+B34  npp          planar    fibrin     L     86 /     86 /     86   shear     50 /     50 /     50   did not start / did not start  runs not stated / not stated   times, s: - / -
+B35  npp          planar    fibrin     L     86 /     86 /     86   shear     20 /     20 /     20   did not start / did not start  runs not stated / not stated   times, s: - / -
+P01  prp          patch     initiation L    200 /    200 /    200   shear      5 /    4.9 /      5   started       / started        runs 1 of 1 / 1 of 1   times, s: 95 / 91
+P02  prp          patch     initiation L    200 /    200 /    200   shear     20 /     20 /     20   started       / started        runs 2 of 2 / 2 of 2   times, s: 125, 150 / 122, 151
+P03  prp          patch     initiation L    200 /    200 /    200   shear     40 /   40.1 /     40   started       / started        runs 1 of 1 / 1 of 1   times, s: 150 / 151
+P04  prp          patch     initiation L    200 /    200 /    200   shear     50 /     50 /     50   started       / started        runs 1 of 1 / 1 of 1   times, s: 60 / 55
+P05  prp          patch     initiation L    200 /    200 /    200   shear     60 /     60 /     60   started       / started        runs 2 of 2 / 2 of 2   times, s: 150, 210 / 152, 211
+P06  prp          patch     initiation L    200 /    200 /    200   shear     70 /   69.9 /     70   started       / started        runs 2 of 2 / 2 of 2   times, s: 120, 265 / 115, 265
+P07  prp          patch     initiation L    200 /    200 /    200   shear     80 /     80 /     80   did not start / did not start  runs 0 of 2 / 0 of 2   times, s: - / -
+P08  prp          patch     initiation L    200 /    200 /    200   shear    100 /   99.9 /    100   did not start / did not start  runs 0 of 2 / 0 of 2   times, s: - / -
+P09  prp          patch     initiation L    200 /    200 /    200   shear    120 /  120.4 /    120   did not start / did not start  runs 0 of 1 / 0 of 1   times, s: - / -
+W01  whole blood  patch     initiation L    200 /    200 /    200   shear     20 /     20 /     20   started       / started        runs clot time given; n = 4 / clot time given; n = 4   times, s: 155 / 155
+W02  whole blood  patch     initiation L    200 /    200 /    200   shear    120 /    120 /    120   started       / started        runs clot time given; n = 4 / clot time given; n = 4   times, s: 565 / 575
+X01  whole blood  patch     initiation L    200 /    200 /    200   shear     20 /     20 /     20   started       / started        runs clot time given; n = 2 / clot time given; n = 2   times, s: 150 / -
+X02  whole blood  patch     initiation L    200 /    200 /    200   shear    120 /    120 /    120   started       / started        runs clot time given; n = 2 / clot time given; n = 2   times, s: 570 / -
+classes that differ between the lists: 0; run counts that differ between the two readings: 0
+largest difference in a size: 10% ; in a shear rate: 2.0%

@@ -427,3 +427,36 @@ runs tested is the oxygen solver against a second code. They did not test the cl
 nothing was compared with necrosis or clots seen in a tumour: the layouts were made to have the
 three distances, and a vessel in which coagulation starts is still treated as blocked. This may not
 be used as a prediction for a tumour or a patient. No number of the abstract changes.
+
+### The clotting rule against two published flow experiments (1 January 2027)
+
+The rule of step 2 ties a TF length to a shear rate in every later result, and it had been set
+beside one flow experiment only, through excerpts of the paper. On 1 January 2027 that paper and a
+second one were read in full and the rule was scored against both. How each condition would be
+scored, and what would count as agreement, was committed and pushed before either paper was opened
+(`refs/rule_experiments_prediction.md`, commit d0b6d6b). `refs/rule_experiments_results.md` gives
+the first scoring. No simulation was run for it. In the plasma experiment that the rule was fitted
+to (Shen et al. 2008) the mark is "agrees in part". The rule calls all 11 clear conditions that
+the fit does not build in, 4 of them at patch lengths that the fit does not touch. It is a factor
+of 1.40 from the one threshold that the paper gives for another patch length, about 400 um at 40
+1/s where the rule has 286 um: the miss that the abstract states. In the same paper platelet-rich
+plasma clots on the 200 um patch up to 70 1/s and not at 80 1/s, which is 2.5 to 2.9 times the
+rule's 28 1/s, and the rule is right at 5 of 9 conditions there. That is the methods' limit
+"platelets are absent", now with its size. Whole blood was run at two shear rates, too few to
+mark. In the second experiment (Onasoga-Jarvis et al. 2014), from another laboratory and with the
+TF content given, the mark is "does not agree". On spots of TF-coated beads clotting started at
+shear rates up to 84 times higher than 0.14 L, and the rule is right at 6 of 17 conditions. The
+directions hold (0 of 48 pairs broken). The threshold rises faster than in proportion to the size
+of the spot (a power above 1.93), and much less steeply with the TF content than the model's 3/2
+power (between 0.31 and 0.69). On that paper's smooth TF spots the rule's call is right at 3 of 3,
+with fibrin as the only sign.
+
+What this changes is what the rule may be called. Its constant 0.14 belongs to the smooth patches
+of one laboratory, in plasma without platelets. A TF length quoted with a result is the rule's
+length for that case; with platelets the one patch that was run would make it 2.5 to 2.9 times
+shorter, and in plasma the experiment needs 1.1 to 1.4 times the rule's length where it was
+measured. The model's conversion of a TF content into a TF length is not supported by either
+experiment and should not be used. What it does not change: the clotted vessels and the necrosis
+of every run belong to a threshold in 1/s and do not depend on the rule's constant or on its
+power. A fit of the rule to these experiments would be a calibration with its own note, and none
+was made. This is not a test in a vessel or in a tumour. No number of the abstract changes.

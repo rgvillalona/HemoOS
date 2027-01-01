@@ -1,0 +1,3 @@
+fluid,L_um,shear_per_s,where
+npp,200,25,text: The threshold shear rate in these experiments was approximately 25 s-1 (Figure 2C)
+npp,400,40,text: The threshold patch size in this experiment was approximately 400 um (Figure 2D; at 40 s-1)

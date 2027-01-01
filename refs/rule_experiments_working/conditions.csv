@@ -1,0 +1,68 @@
+part,fluid,surface,L_um,shear_per_s,tf_per_um2,sign,outcome,runs,channel,seen_before,where,id
+A,npp,patch,200,5,,initiation,started,2 of 2,round capillary; size not stated for Fig. 2; TF 0.4 nM,yes,Fig. 2B and 2C; text,A01
+A,npp,patch,200,7.5,,initiation,started,1 of 1,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2C; read from the figure,A02
+A,npp,patch,200,10,,initiation,started,2 of 2,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2C; read from the figure,A03
+A,npp,patch,200,15,,initiation,started,2 of 2,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2C; read from the figure,A04
+A,npp,patch,200,20,,initiation,started,1 of 1,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2C; read from the figure,A05
+A,npp,patch,200,30,,initiation,did not start,0 of 2,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2C; read from the figure,A06
+A,npp,patch,200,40,,initiation,did not start,0 of 3,round capillary; size not stated for Fig. 2; TF 0.4 nM,yes,Fig. 2A 2C and 2D; text,A07
+A,npp,patch,50,40,,initiation,did not start,0 of 1,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2D; marker read at 55 um,A08
+A,npp,patch,250,40,,initiation,did not start,0 of 1,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2D; marker read at 247 um,A09
+A,npp,patch,400,40,,initiation,mixed,2 of 3,round capillary; size not stated for Fig. 2; TF 0.4 nM,yes,Fig. 2D; markers read at 362 (clot) 390 (none) 412 um (clot); text: threshold patch size approximately 400 um,A10
+A,npp,patch,800,40,,initiation,started,2 of 2,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2D; markers read at 797 and 824 um,A11
+A,npp,patch,1600,40,,initiation,started,1 of 1,round capillary; size not stated for Fig. 2; TF 0.4 nM,,Fig. 2D; marker read at 1605 um,A12
+A,npp,patch,200,114,,initiation,did not start,runs not stated,I.D. 200 um; 5.36 uL/min; 2.85 mm/s; TF 1.6 nM,,Fig. 4A and 4C; Table; text,A13
+A,npp,patch,200,15,,initiation,started,runs not stated,I.D. 450 um; 8.04 uL/min; 0.843 mm/s; TF 1.6 nM,,Fig. 4B and 4C; Table; text,A14
+A,npp,patch,200,70,,initiation,did not start,runs not stated,I.D. 150 um; 1.39 uL/min; 1.31 mm/s; TF 1.6 nM,,Fig. 4D and S3; Table; text,A15
+A,npp,patch,200,15,,initiation,started,runs not stated,I.D. 700 um; 30.3 uL/min; 1.31 mm/s; TF 1.6 nM,,Fig. 4D and S3; Table; text,A16
+A,npp,patch,200,5,,initiation,started,1 of 1,capillary rinsed at 2000 1/s first; TF 0.4 nM,yes,supplement; control experiments for shear force,A17
+A,npp,patch,200,40,,initiation,did not start,0 of 1,held for 300 s only; TF 0.4 nM,yes,supplement; second control,A18
+A,npp,patch,200,5,,initiation,started,1 of 1,after the 300 s at 40 1/s; TF 0.4 nM,yes,supplement; second control,A19
+A,prp,patch,200,5,,initiation,started,1 of 1,I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM,,Fig. 5D; read from the figure,P01
+A,prp,patch,200,20,,initiation,started,2 of 2,I.D. 450 um; 10.72 uL/min; 1.12 mm/s; TF 0.4 nM,yes,Fig. 5B and 5D; Table; text,P02
+A,prp,patch,200,40,,initiation,started,1 of 1,I.D. 450 um; 2.25 mm/s; TF 0.4 nM,,Fig. 5D; supplement,P03
+A,prp,patch,200,50,,initiation,started,1 of 1,I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM,,Fig. 5D; read from the figure,P04
+A,prp,patch,200,60,,initiation,started,2 of 2,I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM,,Fig. 5D; read from the figure,P05
+A,prp,patch,200,70,,initiation,started,2 of 2,I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM,,Fig. 5D; read from the figure,P06
+A,prp,patch,200,80,,initiation,did not start,0 of 2,I.D. 450 um; 42.88 uL/min; 4.50 mm/s; TF 0.4 nM,yes,Fig. 5A 5D and S1; Table; text,P07
+A,prp,patch,200,100,,initiation,did not start,0 of 2,I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM,,Fig. 5D; read from the figure,P08
+A,prp,patch,200,120,,initiation,did not start,0 of 1,I.D. 450 um by the Table for Fig. 5A and 5B; TF 0.4 nM,,Fig. 5D; read from the figure,P09
+A,whole blood,patch,200,20,,initiation,started,n = 4,capillary not stated; citrate and CTI; TF 0.4 nM,,Fig. 5E; clot time about 155 s,W01
+A,whole blood,patch,200,120,,initiation,started,n = 4,capillary not stated; citrate and CTI; TF 0.4 nM,,Fig. 5E; clot time about 570 s; by the letter of the classes; see the results note,W02
+A,whole blood without citrate,patch,200,20,,initiation,started,n = 2,capillary not stated; CTI only; TF 0.8 nM,,Fig. S2; clot time about 150 s,X01
+A,whole blood without citrate,patch,200,120,,initiation,started,n = 2,capillary not stated; CTI only; TF 0.8 nM,,Fig. S2; clot time about 570 s; by the letter of the classes; see the results note,X02
+B,npp,bead spot,85,50,8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B01
+B,npp,bead spot,85,100,8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B02
+B,npp,bead spot,85,250,8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B03
+B,npp,bead spot,85,500,8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B04
+B,npp,bead spot,85,1000,8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; the error bar reaches the 600 s line,B05
+B,npp,bead spot,85,50,0.8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B06
+B,npp,bead spot,85,100,0.8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B07
+B,npp,bead spot,85,250,0.8,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; the error bar reaches the 600 s line,B08
+B,npp,bead spot,85,500,0.8,thrombin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B09
+B,npp,bead spot,85,1000,0.8,thrombin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B10
+B,npp,bead spot,85,50,0.08,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B11
+B,npp,bead spot,85,100,0.08,thrombin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B12
+B,npp,bead spot,85,250,0.08,thrombin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B13
+B,npp,bead spot,85,500,0.08,thrombin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B14
+B,npp,bead spot,85,1000,0.08,thrombin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4,B15
+B,npp,bead spot,85,50,8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 1C 2D 3 and 4; text,B16
+B,npp,bead spot,85,100,8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B17
+B,npp,bead spot,85,250,8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B18
+B,npp,bead spot,85,500,8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B19
+B,npp,bead spot,85,1000,8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B20
+B,npp,bead spot,85,50,0.8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B21
+B,npp,bead spot,85,100,0.8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B22
+B,npp,bead spot,85,250,0.8,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B23
+B,npp,bead spot,85,500,0.8,fibrin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B24
+B,npp,bead spot,85,1000,0.8,fibrin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B25
+B,npp,bead spot,85,50,0.08,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B26
+B,npp,bead spot,85,100,0.08,fibrin,started,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B27
+B,npp,bead spot,85,250,0.08,fibrin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B28
+B,npp,bead spot,85,500,0.08,fibrin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B29
+B,npp,bead spot,85,1000,0.08,fibrin,did not start,3 replicates,1000 x 100 um channel; fifth spot of a row,,Fig. 3 and 4; text,B30
+B,npp,bead spot,18,50,8,fibrin,did not start,not stated,1000 x 100 um channel; which spot of the row is not stated,,Fig. 2C and 2F; text,B31
+B,npp,bead spot,44,50,8,fibrin,started,not stated,1000 x 100 um channel; which spot of the row is not stated,,Fig. 2B and 2E; text,B32
+B,npp,planar,86,20,14.7,fibrin,did not start,not stated,1000 x 100 um channel,,Results: no fibrin fibers at shear rates as low as 20 1/s,B33
+B,npp,planar,86,50,14.7,fibrin,did not start,not stated,1000 x 100 um channel,,Discussion: little to no fibrin formation at shear rates as low as 50 1/s,B34
+B,npp,planar,86,20,40,fibrin,did not start,not stated,1000 x 100 um channel,,Results: none on planar surfaces up to 40 per um^2; shear rate from the sentence before it,B35
