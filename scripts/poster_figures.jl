@@ -21,6 +21,11 @@
 # no run of scripts/rule_in_layout.jl: the layouts are fixed by that script's seed, and the tables
 # read here were made before any run. It is not written with "forecast".
 #
+# A third figure, figures/poster_lookup.svg, sets the same saved runs out as a table that a digital
+# twin could look up for one pixel of a perfusion scan: blood volume across, the share of vessels
+# clotted down, and in each cell the share of the tissue that is necrotic. Blood volume is worked
+# out from how far apart the vessels are; nothing else is new. It is not written with "forecast".
+#
 # The drawing follows a few fixed choices: one hue from light to dark as the vessels get farther
 # apart (the spacings are an ordered scale), a second hue for the layouts, every line named at its
 # end, names and numbers in text ink and never in the colour of a line, a hairline grid. The colours
@@ -641,3 +646,258 @@ function distances_figure(path)
 end
 
 forecast || distances_figure(joinpath(FIG, "poster_distances.svg"))
+
+# ================================================================ the third figure: a lookup table
+# What a digital twin would look up for one pixel of a perfusion scan: the blood volume of the
+# tissue before any clot picks the column, the share of its vessels the rule clots picks the row,
+# and the cell is the share of the tissue that is necrotic in the saved runs. Nothing is computed.
+# (A scan shows only the vessels that carry blood, so it shows less where vessels have clotted;
+# the figure says so in its notes.) The columns are the five regular arrays of the first figure
+# and the layouts with vessel-free gaps, the rows are the TF lengths the arrays were run at, and
+# every cell is a mean those runs printed. The blood volume of a column is plain geometry: the
+# area of the vessels as a share of the slice, for vessels that run straight through it. Read from:
+#   expected/step3_array_*.txt                              the cells of the regular arrays, and the rows
+#   refs/layout_working/runs/step3_layout_cases*.csv         the cells of the layouts
+#   refs/layout_working/layouts_julia.txt                    how many vessels per mm2 the layouts have
+#   refs/tissue_side_by_side_working/array_geometry.txt      a second way to the blood volume of an array
+# Writes figures/poster_lookup.svg. One hue from light to dark for the necrotic share, and the
+# number is written in every cell, so no value has to be read from a colour. No patient scan has
+# been put through the table, and the figure says so. Not written with "forecast".
+const RAMP = ("#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e")
+channels(hex) = [parse(Int, hex[k:k+1]; base = 16) for k in (2, 4, 6)]
+
+"The colour for a necrotic share of 0 to 100%: along the ramp, from its lightest step to its darkest."
+function shade(v)
+    t = clamp(v, 0.0, 100.0) / 100 * (length(RAMP) - 1)
+    k = min(floor(Int, t), length(RAMP) - 2)
+    a, b = channels(RAMP[k + 1]), channels(RAMP[k + 2])
+    string("#", join(string(round(Int, a[i] + (b[i] - a[i]) * (t - k)); base = 16, pad = 2) for i in 1:3))
+end
+
+"How light a colour is for the measure of contrast below (APCA 0.0.98G)."
+function lightness(hex)
+    c = [(x / 255)^2.4 for x in channels(hex)]
+    y = 0.2126729 * c[1] + 0.7151522 * c[2] + 0.072175 * c[3]
+    y >= 0.022 ? y : y + (0.022 - y)^1.414
+end
+
+"The contrast of a text on a background by APCA 0.0.98G (Lc); negative for light text on a dark background."
+function text_contrast(text, background)
+    t, b = lightness(text), lightness(background)
+    abs(b - t) < 0.0005 && return 0.0
+    c = 1.14 * (b > t ? b^0.56 - t^0.57 : b^0.65 - t^0.62)
+    abs(c) < 0.1 ? 0.0 : (c - sign(c) * 0.027) * 100
+end
+"Dark or white numbers, whichever stands out more against the colour of the cell."
+number_on(cell) = abs(text_contrast(INK, cell)) >= abs(text_contrast("#ffffff", cell)) ? INK : "#ffffff"
+
+struct Column
+    head::String               # the blood volume, as written over the column
+    sub::String                # under it
+    volume::Float64            # blood volume, % of the slice
+    necrotic::Vector{Float64}  # by row: tissue necrotic, % (means, to the decimal the cell shows)
+    clotted::Vector{Float64}   # by row: vessels clotted in the runs, % (means)
+    spacing::Float64           # how far apart the vessels of a regular array are, um; 0 for the layouts
+    source::String
+end
+
+"From a saved report of scripts/rule_in_array.jl: the radius of the vessels, how far apart they are, the TF lengths and the share of vessels expected below the threshold of each."
+function array_frame(file)
+    L = readlines(joinpath(EXPECTED, file))
+    m = match(r"vessels of radius ([\d.]+) um, ([\d.]+) um apart", L[2])
+    m === nothing && error(file, ": the second line does not give the radius and the spacing")
+    first_row = findfirst(l -> startswith(l, "for each TF length"), L) + 3
+    last_row = findfirst(l -> startswith(l, "distinct sets"), L) - 1
+    tf = Int[0]; share = Float64[0.0]                       # the first row: no clotting
+    for l in L[first_row:last_row]
+        r = match(r"^\s+(\d+)\s+[\d.]+\s+([\d.]+)\s+[\d.]+ \(", l)
+        r === nothing && error(file, ": a row of the table could not be read: ", l)
+        push!(tf, parse(Int, r[1])); push!(share, parse(Float64, r[2]))
+    end
+    (radius = parse(Float64, m[1]), spacing = parse(Float64, m[2]), tf = tf, share = share)
+end
+
+"Blood volume of a regular array, % of the slice: the area of one vessel over the area that one vessel has to itself."
+blood_volume(radius, spacing) = 100 * pi * radius^2 / (sqrt(3) / 2 * spacing^2)
+volume_words(v) = string(v < 1 ? round(v, digits = 2) : round(v, digits = 1), "%")
+
+"The columns of one table, by blood volume from low to high with the layouts last, and its rows."
+function lookup_table(s, files)
+    frames = [array_frame(f) for f in files]
+    all(f -> f.tf == frames[1].tf && f.share == frames[1].share, frames) || error("the reports do not all have the same TF lengths and expected shares")
+    all(f -> f.radius == frames[1].radius, frames) || error("the reports do not all have vessels of the same radius")
+    cols = Column[]
+    for (k, (c, f)) in enumerate(zip(s.curves, frames))
+        c.tf == f.tf || error(files[k], ": the TF lengths were read in two ways and do not agree")
+        v = blood_volume(f.radius, f.spacing)
+        # a second way to the same number: the distance between vessels in the table of the arrays, which
+        # is the diameter of the circle with the area of the tissue one vessel has to itself
+        icd = array_part[k].value[1]
+        abs(v - 100 * (2 * f.radius)^2 / (icd^2 + (2 * f.radius)^2)) < 0.01 || error(files[k], ": the blood volume does not agree with array_geometry.txt")
+        push!(cols, Column(volume_words(v), string(round(Int, f.spacing), " µm"), v, round.(c.y, digits = 1), c.x, f.spacing, c.source))
+    end
+    sort!(cols; by = c -> c.volume)
+    if s.layouts !== nothing
+        l = s.layouts
+        text = read(joinpath(LAYOUT, "layouts_julia.txt"), String)
+        m = match(r"vessels of radius ([\d.]+) um", text)
+        m === nothing && error("layouts_julia.txt does not give the radius of the vessels")
+        parse(Float64, m[1]) == frames[1].radius || error("the vessels of the layouts do not have the radius of the vessels of the arrays")
+        v = random_part.density[2] * pi * parse(Float64, m[1])^2 / 1e4        # vessels per mm2 times the area of one, in %
+        pick = [findfirst(==(t), l.tf) for t in frames[1].tf]
+        any(isnothing, pick) && error("the layouts were not run at every TF length of the arrays")
+        push!(cols, Column(volume_words(v), string("mean of ", l.draws), v, round.(l.y[pick], digits = 1), l.x[pick], 0.0, l.source))
+    end
+    (cols = cols, tf = frames[1].tf, share = frames[1].share, radius = frames[1].radius)
+end
+
+const LOOKUP_EXAMPLE = (tf = 200, spacing = 180.0)          # the cell that the sentence under the title reads out
+
+function lookup_figure(path)
+    tables = [lookup_table(s, f) for (s, f) in zip(sets, (default_files, rat_files))]
+    tf, share = tables[1].tf, tables[1].share
+    all(t -> t.tf == tf && t.share == share, tables) || error("the two sets of runs do not have the same rows")
+    all(t -> t.radius == tables[1].radius, tables) || error("the two sets of runs do not have vessels of the same radius")
+    wide = round(Int, 2 * tables[1].radius)                  # how wide a vessel is, um
+    nrow = length(tf)
+    arrays(t) = [c for c in t.cols if c.spacing > 0]
+    gaps(t) = [c for c in t.cols if c.spacing == 0]
+    # the title is held to the numbers: in the regular arrays necrosis never rises with blood volume, and
+    # with half the vessels clotted the array with the least blood has far more of it than the one with the most
+    half = findfirst(==(350), tf)
+    for t in tables
+        for r in 1:nrow
+            issorted([c.necrotic[r] for c in arrays(t)]; rev = true) || error("necrosis rises with blood volume at a TF length of ", tf[r], " um: the title no longer holds")
+        end
+        arrays(t)[1].necrotic[half] - arrays(t)[end].necrotic[half] >= 30 || error("with half the vessels clotted the arrays differ by less than 30 points: the title no longer holds")
+    end
+    # how far the shares drawn in the runs lie from the share each row is named by
+    apart = maximum(abs(c.clotted[r] - share[r]) for t in tables for c in t.cols for r in 1:nrow)
+    ex_row = findfirst(==(LOOKUP_EXAMPLE.tf), tf)
+    ex(t) = arrays(t)[findfirst(c -> c.spacing == LOOKUP_EXAMPLE.spacing, arrays(t))]
+    counted = findall(s -> CLOT_LOW <= s <= CLOT_HIGH, share)  # the rows inside the range counted in glioblastoma
+    counted == collect(first(counted):last(counted)) || error("the rows inside the counted range are not next to each other")
+
+    println()
+    println("the lookup table: tissue necrotic (%) by blood volume and by the share of vessels clotted")
+    println("  rows, vessels clotted (%): ", join((string(round(Int, s), " (TF ", t, " um)") for (s, t) in zip(share, tf)), ", "))
+    println("  the shares drawn in the runs lie within ", p1(apart), " points of these; rows ", first(counted), " to ", last(counted), " are inside the range counted in glioblastoma")
+    for (s, t) in zip(sets, tables)
+        println("  ", s.title)
+        for c in t.cols
+            println("    ", rpad(string(c.head, " blood volume, ", c.spacing > 0 ? string(round(Int, c.spacing), " um apart") : "layouts with gaps"), 42), join(c.necrotic, ", "))
+            println("    ", " "^42, "(", c.source, ")")
+        end
+    end
+
+    W = 1752.0
+    cw, ch, sp = 96.0, 38.0, 2.0                            # a cell, and the gap between cells
+    lw, between = 110.0, 26.0                               # the column of the layouts, and its distance from the arrays
+    xb = 168.0                                              # the bracket for the counted range
+    origins = (322.0, 1054.0)                               # the left edge of the cells of each table
+    labels = (214.0, 1042.0)                                # the right edge of the share that names a row
+    heads = (182.0, 1000.0)                                 # where the heading of each table starts
+    e1, e2 = ex(tables[1]), ex(tables[2])
+    under = wrap(string("For one pixel of a perfusion scan: its blood volume before any clot picks the column, the share of its vessels the rule clots picks the row, and the cell is the ",
+                        "share of its tissue the model predicts to be necrotic. Example (outlined): ", e1.head, " blood volume with ", round(Int, share[ex_row]), "% of vessels clotted gives ", e1.necrotic[ex_row],
+                        "% necrotic with the default oxygen values and ", e2.necrotic[ex_row], "% with the rat-tumour values. Every number is from a saved run; no patient scan has been put through the table."),
+                 16, W - 48)
+    top = 46.0 + 22 * length(under) + 132
+    y(r) = top + (r - 1) * (ch + sp)
+    bottom = y(nrow) + ch
+
+    d = unique(draws_words(s.curves) for s in sets)
+    notes = String[string("Each cell: the share of the scored tissue below 0.7 mmHg of oxygen, a mean over random draws of wall shear rate (log-normal, mean 77 1/s, coefficient of variation 0.7)",
+                          length(d) == 1 ? string(": ", d[1], ".") : string(". ", join((string(uppercasefirst(s.short), ": ", draws_words(s.curves), ".") for s in sets), " "))),
+                   string("Blood volume: the area of the vessels as a share of the slice, for vessels ", wide, " µm wide that run straight through it. With wider vessels the same blood volume means fewer vessels, farther apart."),
+                   "Perfusion MRI maps blood volume pixel by pixel, often relative to normal brain; the table needs it as an absolute share. A scan shows only the vessels that carry blood, so where vessels have clotted it shows less than the blood volume of the column.",
+                   string("Rows: the share of vessels whose wall shear rate lies below the threshold of the rule for the TF-exposing length named; the shares drawn in the runs lie within ", p1(apart), " points of it."),
+                   "Bracket: vessels with a thrombus, counted outside necrotic areas in the 66 of 96 resected glioblastomas that had any (Prayson et al. 2009)."]
+    any(t -> !isempty(gaps(t)), tables) &&
+        push!(notes, string("Glioblastoma-like layouts: means over ", sets[1].layouts.draws, " random layouts with the vessel distances measured in glioblastoma sections (Mayer et al. 2012), ",
+                            p1(random_part.density[2]), " vessels per mm²."))
+    push!(notes, "Not in the table: what a clot does to the flow in other vessels, platelets, and vessels of other widths.")
+    push!(notes, "Rat-tumour oxygen values: Dewhirst et al. 1992, 1994.")
+    foot = wrap(join(notes, " "), 13, W - 48)
+    H = bottom + 84 + 18 * length(foot) + 10
+
+    io = IOBuffer()
+    println(io, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+    println(io, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"", p1(W), "\" height=\"", p1(H), "\" viewBox=\"0 0 ", p1(W), " ", p1(H),
+            "\" font-family=\"Arial, Helvetica, sans-serif\">")
+    println(io, "<rect width=\"", p1(W), "\" height=\"", p1(H), "\" fill=\"#ffffff\"/>")
+    text!(io, 24, 40, "A lookup table for a digital twin: the same clots kill far more tissue where blood volume is low"; size = 25, fill = INK, weight = "bold")
+    for (k, line) in enumerate(under)
+        text!(io, 24, 46 + 22 * k, line; size = 16)
+    end
+
+    # at the far left: which rows lie inside the range of clotted vessels counted in glioblastoma
+    ya, yb = y(first(counted)) + 2, y(last(counted)) + ch - 2
+    println(io, "<line x1=\"", p1(xb), "\" y1=\"", p1(ya), "\" x2=\"", p1(xb), "\" y2=\"", p1(yb), "\" stroke=\"", INK2, "\" stroke-width=\"1.5\"/>")
+    for yy in (ya, yb)
+        println(io, "<line x1=\"", p1(xb), "\" y1=\"", p1(yy), "\" x2=\"", p1(xb + 6), "\" y2=\"", p1(yy), "\" stroke=\"", INK2, "\" stroke-width=\"1.5\"/>")
+    end
+    said = ["Clotted vessels", "counted in", "glioblastoma:", string(CLOT_LOW, " to ", CLOT_HIGH, "%,"), string("mean ", CLOT_MEAN, "%")]
+    for (k, words) in enumerate(said)
+        text!(io, xb - 10, (ya + yb) / 2 + 4.5 + 17 * (k - (length(said) + 1) / 2), words; size = 13, anchor = "end", fill = k > 3 ? INK : INK2)
+    end
+
+    for (k, (s, t)) in enumerate(zip(sets, tables))
+        x0 = origins[k]
+        text!(io, heads[k], top - 92, s.title; size = 17, fill = INK, weight = "bold")
+        text!(io, x0, top - 58, "Blood volume of the tissue before any clot"; size = 15, fill = INK, weight = "bold")
+        text!(io, x0, top - 41, "regular arrays of vessels; under each, how far apart they are"; size = 13)
+        if k == 1
+            text!(io, heads[k], top - 21, "Vessels clotted"; size = 15, fill = INK, weight = "bold")
+            text!(io, heads[k], top - 6, "by the rule"; size = 13)
+        else
+            text!(io, labels[k], top - 21, "vessels"; size = 13, anchor = "end")
+            text!(io, labels[k], top - 6, "clotted"; size = 13, anchor = "end")
+        end
+        for r in 1:nrow
+            text!(io, labels[k], y(r) + ch / 2 + 5.5, string(round(Int, share[r]), "%"); fill = INK, weight = "bold", anchor = "end")
+            k == 1 && text!(io, labels[k] + 10, y(r) + ch / 2 + 4.5, tf[r] == 0 ? "no clotting" : string("TF ", tf[r], " µm"); size = 13)
+        end
+        for (j, c) in enumerate(t.cols)
+            layout = c.spacing == 0
+            x = layout ? x0 + length(arrays(t)) * (cw + sp) + between : x0 + (j - 1) * (cw + sp)
+            w = layout ? lw : cw
+            if layout
+                text!(io, x + w / 2, top - 58, "Glioblastoma-like"; size = 15, fill = INK, weight = "bold", anchor = "middle")
+                text!(io, x + w / 2, top - 41, "layouts with gaps"; size = 13, anchor = "middle")
+            end
+            text!(io, x + w / 2, top - 21, c.head; fill = INK, weight = "bold", anchor = "middle")
+            text!(io, x + w / 2, top - 6, c.sub; size = 13, anchor = "middle")
+            for r in 1:nrow
+                colour = shade(c.necrotic[r])
+                println(io, "<rect x=\"", p1(x), "\" y=\"", p1(y(r)), "\" width=\"", p1(w), "\" height=\"", p1(ch), "\" rx=\"3\" fill=\"", colour, "\"/>")
+                text!(io, x + w / 2, y(r) + ch / 2 + 5.5, string(c.necrotic[r]); fill = number_on(colour), anchor = "middle")
+                if r == ex_row && c.spacing == LOOKUP_EXAMPLE.spacing
+                    println(io, "<rect x=\"", p1(x + 1), "\" y=\"", p1(y(r) + 1), "\" width=\"", p1(w - 2), "\" height=\"", p1(ch - 2), "\" rx=\"3\" fill=\"none\" stroke=\"", INK,
+                            "\" stroke-width=\"2\"/>")
+                end
+            end
+        end
+    end
+
+    # under the first table: what the colour of a cell stands for, and what the outline marks
+    lx, ly, ll = origins[1] + 170, bottom + 24, 300.0
+    text!(io, origins[1], ly + 12, "Tissue necrotic (%)"; size = 15, fill = INK, weight = "bold")
+    for i in 0:59
+        println(io, "<rect x=\"", p2(lx + ll * i / 60), "\" y=\"", p1(ly), "\" width=\"", p2(ll / 60 + (i < 59 ? 0.5 : 0.0)), "\" height=\"14\" fill=\"", shade(100 * (i + 0.5) / 60), "\"/>")
+    end
+    for v in 0:25:100
+        text!(io, lx + ll * v / 100, ly + 31, string(v); size = 13, anchor = "middle")
+    end
+    println(io, "<rect x=\"", p1(lx + ll + 46), "\" y=\"", p1(ly - 1), "\" width=\"16\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"", INK, "\" stroke-width=\"2\"/>")
+    text!(io, lx + ll + 70, ly + 12, "the example in the text above"; size = 13)
+
+    for (k, line) in enumerate(foot)
+        text!(io, 24, bottom + 84 + 18 * k, line; size = 13)
+    end
+    println(io, "</svg>")
+    write(path, take!(io))
+    println("wrote ", relpath(path, ROOT))
+end
+
+forecast || lookup_figure(joinpath(FIG, "poster_lookup.svg"))

@@ -18,9 +18,17 @@ tables of the random layouts. The tables of the layouts are also set beside each
 as the script builds them, as the second program builds them, as counts of cells, and, once a run
 is saved, as the run printed them.
 
+The lookup table (not with `forecast` either): every cell of the two tables, its number, its colour
+and the colour of its number; the blood volume over every column, worked out here in two ways (from
+how far apart the vessels are, and from the vessels per mm2 in Table 1 of refs/tissue_side_by_side.md;
+for the layouts from the counts of the saved runs); the share that names every row; the outlined
+example and the sentence that reads it out; the bracket for the counted range; the scale under the
+table; and what the title and the notes say in numbers.
+
 Standard library only.
 """
 import csv
+import math
 import os
 import re
 import sys
@@ -434,6 +442,242 @@ def check_distances(root):
          "%s: the spread that is not matched is given as %.1f and %.1f um" % (name, boxes["ICD-SD (um)"][2], gaps_sd))
 
 
+RAMP = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96",
+        "#0e3d7e"]                                                    # the necrotic share, 0 to 100%
+EXAMPLE = (200, 180)                                                  # TF length and spacing (um) of the cell the sentence reads out
+
+
+def rgb(colour):
+    return [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def shade(v):
+    """the colour of a necrotic share of 0 to 100%, as three numbers: along the ramp from its lightest step to its darkest"""
+    t = min(max(v, 0.0), 100.0) / 100.0 * (len(RAMP) - 1)
+    k = min(int(t), len(RAMP) - 2)
+    a, b = rgb(RAMP[k]), rgb(RAMP[k + 1])
+    return [a[i] + (b[i] - a[i]) * (t - k) for i in range(3)]
+
+
+def luminance(colour):
+    parts = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in (x / 255.0 for x in rgb(colour))]
+    return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+
+
+def text_contrast(text, background):
+    """the contrast of a text on a background by APCA 0.0.98G (Lc); negative for light text on a dark background"""
+    def light(colour):
+        r, g, b = [(x / 255.0) ** 2.4 for x in rgb(colour)]
+        y = 0.2126729 * r + 0.7151522 * g + 0.072175 * b
+        return y if y >= 0.022 else y + (0.022 - y) ** 1.414
+    t, b = light(text), light(background)
+    if abs(b - t) < 0.0005:
+        return 0.0
+    c = 1.14 * (b ** 0.56 - t ** 0.57 if b > t else b ** 0.65 - t ** 0.62)
+    return 0.0 if abs(c) < 0.1 else (c - math.copysign(0.027, c)) * 100.0
+
+
+def report_frame(path):
+    """(radius of a vessel, [(tf, share expected below its threshold)], draws) from a report of rule_in_array.jl"""
+    text = open(path, encoding="utf-8").read().split("\n")
+    radius = float(re.search(r"vessels of radius ([\d.]+) um", text[1]).group(1))
+    draws = int(re.search(r"; (\d+) independent draws", text[2]).group(1))
+    start = [i for i, l in enumerate(text) if l.startswith("for each TF length")][0]
+    rows = []
+    for l in text[start + 3:]:
+        if not l.startswith("  "):
+            break
+        cells = re.split(r"\s{2,}", l.strip())
+        rows.append((int(cells[0]), float(cells[2])))
+    return radius, rows, draws
+
+
+def densities(root):
+    """{spacing: vessels per mm2} of the five arrays, from Table 1 of refs/tissue_side_by_side.md"""
+    out = {}
+    for line in open(os.path.join(root, "refs", "tissue_side_by_side.md"), encoding="utf-8"):
+        c = bars(line)
+        if len(c) == 5 and c[4].startswith("`expected/") and re.fullmatch(r"\d+", c[0]):
+            out[int(c[0])] = float(c[2])
+    return out
+
+
+def layout_geometry(root, tag):
+    """(scored vessels per mm2, the mean over the layouts; radius of a vessel; number of layouts) of a saved run"""
+    work = os.path.join(root, LAYOUTS, "runs")
+    text = open(os.path.join(work, "step3_layout%s.txt" % tag), encoding="utf-8").read()
+    cell = float(re.search(r"on cells of ([\d.]+) um", text).group(1))
+    radius = float(re.search(r"vessels of radius ([\d.]+) um", text).group(1))
+    per = []
+    for row in csv.DictReader(open(os.path.join(work, "step3_layout_cases%s.csv" % tag), encoding="utf-8")):
+        if int(float(row["tf_length_um"])) == 0:
+            per.append(float(row["scored_vessels"]) / (float(row["scored_cells"]) * cell * cell / 1e6))
+    return sum(per) / len(per), radius, len(per)
+
+
+def draws_words(frames):
+    by = {}
+    for (_, _, draws), spacing in zip(frames, SPACINGS):
+        by.setdefault(draws, []).append(str(spacing))
+    listed = lambda v: v[0] if len(v) == 1 else ", ".join(v[:-1]) + " and " + v[-1]
+    return ", ".join("%d at %s \u00b5m apart" % (n, listed(by[n])) for n in sorted(by, reverse=True))
+
+
+def check_lookup(root, tables, layouts):
+    name = "poster_lookup.svg"
+    svg = open(os.path.join(root, "figures", name), encoding="utf-8").read()
+    els = elements(svg)
+    num = lambda a, k: float(a[k])
+    texts = [(num(a, "x"), num(a, "y"), w, a) for t, a, w in els if t == "text"]
+    words = " ".join(w for _, _, w, _ in texts if w)
+    frames = [[report_frame(os.path.join(root, "expected", f)) for f in files] for files in (DEFAULT, RAT)]
+    shares = frames[0][0][1]
+    item(all(f[1] == shares for group in frames for f in group), "lookup: every report has the same TF lengths and the same expected shares")
+    radii = set(f[0] for group in frames for f in group)              # of the vessels, in every report and in the layouts
+    rows_tf = [0] + [tf for tf, _ in shares]
+    row_share = [0.0] + [s for _, s in shares]
+    per_mm2 = densities(root)
+    item(sorted(per_mm2) == SPACINGS, "lookup: Table 1 of refs/tissue_side_by_side.md gives the vessels per mm2 of the five arrays")
+
+    cells = [(num(a, "x"), num(a, "y"), num(a, "width"), num(a, "height"), a["fill"]) for t, a, _ in els
+             if t == "rect" and a.get("rx") == "3" and a.get("fill", "none") != "none"]
+    outlines = [(num(a, "x"), num(a, "y"), num(a, "width"), num(a, "height")) for t, a, _ in els
+                if t == "rect" and a.get("fill") == "none" and a.get("stroke") == "#191919" and num(a, "width") > 40]
+    xs_all = sorted(set(c[0] for c in cells))
+    gaps = [b - a for a, b in zip(xs_all, xs_all[1:])]
+    item(len(xs_all) >= 10, "%s: at least ten columns of cells (%d found)" % (name, len(xs_all)))
+    cut = xs_all[gaps.index(max(gaps)) + 1] if gaps else 0.0          # the second table starts after the widest gap
+    item(len(outlines) == 2, "%s: two cells are outlined, one in each table (%d found)" % (name, len(outlines)))
+    drawn_all, apart, densest = [], 0.0, None
+    for k, (table, kind, tag) in enumerate(zip(tables, ("default", "rat"), ("", "_measured"))):
+        here = [c for c in cells if (c[0] >= cut) == (k == 1)]
+        label = "%s, %s values" % (name, kind)
+        want = []                                                     # (blood volume, words under it, necrotic by row, clotted by row, spacing)
+        for (spacing, rows, base), (radius, _, _) in zip(table, frames[k]):
+            volume = 100.0 * math.pi * radius ** 2 / (math.sqrt(3.0) / 2.0 * spacing ** 2)
+            second = per_mm2.get(int(spacing), float("nan")) * math.pi * radius ** 2 / 1e4
+            item(abs(volume - second) < 0.005, "%s, %d um apart: blood volume %.4f%% from the spacing, %.4f%% from the vessels per mm2" % (label, spacing, volume, second))
+            item([tf for tf, _, _ in rows] == rows_tf[1:], "%s, %d um apart: the rows of the report are the rows of the table" % (label, spacing))
+            want.append((volume, "%d \u00b5m" % spacing, [base] + [n for _, _, n in rows], [0.0] + [b for _, b, _ in rows], spacing))
+        want.sort()
+        if layouts[k] is not None:
+            density, radius, count = layout_geometry(root, tag)
+            densest = density
+            radii.add(radius)
+            by_tf = dict((tf, (b, n)) for tf, b, n in layouts[k])
+            printed = dict((tf, n) for tf, _, n in layout_report(os.path.join(root, LAYOUTS, "runs", "step3_layout%s.txt" % tag)))
+            item(all(tf in by_tf and tf in printed for tf in rows_tf), "%s: the layouts were run at every TF length of the arrays" % label)
+            for tf in rows_tf:
+                item(abs(by_tf[tf][1] - printed[tf]) < 0.051, "%s, layouts, TF %d: %.3f%% necrotic from the cases, the report prints %.1f" % (label, tf, by_tf[tf][1], printed[tf]))
+            want.append((density * math.pi * radius ** 2 / 1e4, "mean of %d" % count, [printed[tf] for tf in rows_tf], [by_tf[tf][0] for tf in rows_tf], 0))
+            item("means over %d random layouts" % count in words, "%s: the notes say the layouts are means over %d" % (name, count))
+        xs = sorted(set(c[0] for c in here))
+        ys = sorted(set(c[1] for c in here))
+        item(len(xs) == len(want) and len(ys) == len(rows_tf), "%s: %d columns and %d rows of cells (%d and %d expected)" % (label, len(xs), len(ys), len(want), len(rows_tf)))
+        if len(xs) != len(want) or len(ys) != len(rows_tf):
+            continue
+        item(len(here) == len(xs) * len(ys), "%s: a cell in every column of every row" % label)
+        item(all(abs((b - a) - (ys[1] - ys[0])) < PX for a, b in zip(ys, ys[1:])), "%s: the rows are evenly spaced" % label)
+        for j, (volume, sub, necrotic, clotted, spacing) in enumerate(want):
+            col = "%s, %s" % (label, ("%d um apart" % spacing) if spacing else "layouts")
+            mine = sorted(c for c in here if c[0] == xs[j])
+            item(len(mine) == len(ys), col + ": one cell in every row")
+            if len(mine) != len(ys):
+                continue
+            mid = xs[j] + mine[0][2] / 2
+            over = sorted(((y, w, a) for x, y, w, a in texts if abs(x - mid) < 0.06 and y < ys[0] and a.get("text-anchor") == "middle"), key=lambda t: -t[0])
+            item(len(over) == (4 if spacing == 0 else 2), col + ": its blood volume and a line under it stand over the column")
+            if len(over) >= 2:
+                head = over[1][1]
+                shown = float(head[:-1]) if re.fullmatch(r"[\d.]+%", head) else float("nan")
+                item(abs(shown - volume) < (0.005 if volume < 1 else 0.05) + 1e-9 and over[1][2].get("font-weight") == "bold",
+                     "%s: the blood volume over it is %s, worked out here as %.4f%%" % (col, head, volume))
+                item(over[0][1] == sub, "%s: under its blood volume stands \"%s\"" % (col, sub))
+            if spacing == 0 and len(over) == 4:
+                item([o[1] for o in over[2:]] == ["layouts with gaps", "Glioblastoma-like"], col + ": the column is headed as the glioblastoma-like layouts with gaps")
+            for r, (x, y, w, h, fill) in enumerate(mine):
+                cell = "%s, TF %d" % (col, rows_tf[r])
+                said = [(tw, a) for tx, ty, tw, a in texts if abs(tx - mid) < 0.06 and abs(ty - (y + h / 2 + 5.5)) < 0.06]
+                item(len(said) == 1 and re.fullmatch(r"\d+\.\d", said[0][0] or "") is not None, cell + ": one number, with one decimal, in the cell")
+                if len(said) != 1:
+                    continue
+                value = float(said[0][0])
+                item(abs(value - necrotic[r]) < 1e-9, "%s: the cell says %.1f, the saved run %.1f" % (cell, value, necrotic[r]))
+                item(max(abs(a - b) for a, b in zip(rgb(fill), shade(necrotic[r]))) <= 1.0, "%s: the colour of the cell is the colour of %.1f%% on the scale" % (cell, necrotic[r]))
+                ink = "#191919" if abs(text_contrast("#191919", fill)) >= abs(text_contrast("#ffffff", fill)) else "#ffffff"
+                item(said[0][1].get("fill") == ink and abs(text_contrast(ink, fill)) >= 45.0,
+                     "%s: the number is %s on %s, a contrast of %.0f (APCA)" % (cell, ink, fill, abs(text_contrast(ink, fill))))
+                drawn_all.append((necrotic[r], luminance(fill)))
+                apart = max(apart, abs(clotted[r] - row_share[r]))
+                if rows_tf[r] == EXAMPLE[0] and spacing == EXAMPLE[1]:
+                    item((x + 1, y + 1, w - 2, h - 2) in outlines, cell + ": this is the outlined cell")
+                else:
+                    item(not any(abs(o[0] - x) < 3 and abs(o[1] - y) < 3 for o in outlines), cell + ": not outlined")
+        # the names of the rows, at the left of the cells
+        for r, y in enumerate(ys):
+            h = here[0][3]
+            named = [(x, w) for x, ty, w, a in texts if abs(ty - (y + h / 2 + 5.5)) < 0.06 and a.get("text-anchor") == "end" and a.get("font-weight") == "bold"
+                     and x < xs[0] and (k == 0 or x >= cut - 60)]
+            item(len(named) == 1 and named[0][1] == "%d%%" % round(row_share[r]), "%s, row %d: named %d%%" % (label, r + 1, round(row_share[r])))
+            if k == 0:
+                length = "no clotting" if rows_tf[r] == 0 else "TF %d \u00b5m" % rows_tf[r]
+                item(any(w == length and abs(ty - (y + h / 2 + 4.5)) < 0.06 and tx < xs[0] for tx, ty, w, _ in texts), "%s, row %d: \"%s\" stands beside the share" % (label, r + 1, length.replace("\u00b5", "u")))
+        # what the title says, in numbers
+        arrays = [w for w in want if w[4]]
+        for r, tf in enumerate(rows_tf):
+            across = [w[2][r] for w in arrays]
+            item(all(a >= b for a, b in zip(across, across[1:])), "%s, TF %d: in the regular arrays necrosis never rises with blood volume" % (label, tf))
+        half = rows_tf.index(350)
+        item(arrays[0][2][half] - arrays[-1][2][half] >= 30, "%s: with half the vessels clotted the array with the least blood has %.1f%% necrotic, the one with the most %.1f%%"
+             % (label, arrays[0][2][half], arrays[-1][2][half]))
+
+    # one scale for every cell: the more necrosis, the darker
+    drawn_all.sort()
+    item(all(a[1] >= b[1] - 1e-9 for a, b in zip(drawn_all, drawn_all[1:])), "%s: a cell with more necrosis is never lighter than one with less" % name)
+    strip = sorted((num(a, "x"), num(a, "width"), a["fill"]) for t, a, _ in els if t == "rect" and a.get("height") == "14" and "rx" not in a)
+    marks = sorted((x, float(w)) for x, y, w, a in texts if a.get("text-anchor") == "middle" and a.get("font-size") == "13" and re.fullmatch(r"\d+", w or "") and cells and y > max(c[1] + c[3] for c in cells))
+    item([v for _, v in marks] == [0.0, 25.0, 50.0, 75.0, 100.0], "%s: the scale under the table is marked 0, 25, 50, 75 and 100" % name)
+    if len(marks) == 5 and strip:
+        unit = (marks[-1][0] - marks[0][0]) / 100.0
+        item(all(abs(x - (marks[0][0] + v * unit)) < 0.06 for x, v in marks), "%s: the marks of the scale are evenly spaced" % name)
+        item(abs(strip[0][0] - marks[0][0]) < 0.06 and abs(strip[-1][0] + strip[-1][1] - marks[-1][0]) < 0.06, "%s: the strip of the scale runs from the mark 0 to the mark 100" % name)
+        item(all(max(abs(a - b) for a, b in zip(rgb(fill), shade((x + min(w, (marks[-1][0] - marks[0][0]) / len(strip)) / 2 - marks[0][0]) / unit))) <= 2.0 for x, w, fill in strip),
+             "%s: every piece of the strip has the colour of the value it stands at" % name)
+    else:
+        item(False, "%s: the strip of the scale was not found" % name)
+
+    # the sentence that reads the outlined cell out
+    s = re.search(r"Example \(outlined\): ([\d.]+)% blood volume with (\d+)% of vessels clotted gives ([\d.]+)% necrotic with the default oxygen values and ([\d.]+)% with the rat-tumour values", words)
+    r = rows_tf.index(EXAMPLE[0])
+    e_default = [n for (spacing, rows, base) in tables[0] if spacing == EXAMPLE[1] for tf, _, n in rows if tf == EXAMPLE[0]][0]
+    e_rat = [n for (spacing, rows, base) in tables[1] if spacing == EXAMPLE[1] for tf, _, n in rows if tf == EXAMPLE[0]][0]
+    e_volume = 100.0 * math.pi * frames[0][SPACINGS.index(EXAMPLE[1])][0] ** 2 / (math.sqrt(3.0) / 2.0 * EXAMPLE[1] ** 2)
+    item(s is not None and abs(float(s.group(1)) - e_volume) < 0.05 and int(s.group(2)) == round(row_share[r]) and float(s.group(3)) == e_default and float(s.group(4)) == e_rat,
+         "%s: the example reads %.1f%% blood volume, %d%% clotted, %.1f%% and %.1f%% necrotic" % (name, e_volume, round(row_share[r]), e_default, e_rat))
+    item("no patient scan has been put through the table" in words, "%s: it says that no patient scan has been put through the table" % name)
+
+    # the bracket: the rows whose share lies inside the range counted in glioblastoma
+    inside = [i for i, sh in enumerate(row_share) if CLOTS[0] <= sh <= CLOTS[2]]
+    first_x = min(c[0] for c in cells) if cells else 0.0
+    ys = sorted(set(c[1] for c in cells if c[0] < cut))
+    stems = [(num(a, "y1"), num(a, "y2")) for t, a, _ in els if t == "line" and a.get("stroke") == "#666666" and a["x1"] == a["x2"] and num(a, "x1") < first_x]
+    item(len(stems) == 1, "%s: one bracket at the left of the rows" % name)
+    if len(stems) == 1 and len(ys) == len(row_share) and cells:
+        h = cells[0][3]
+        item(ys[inside[0]] <= stems[0][0] <= ys[inside[0]] + h / 2 and ys[inside[-1]] + h / 2 <= stems[0][1] <= ys[inside[-1]] + h,
+             "%s: the bracket runs from the row of %d%% to the row of %d%%" % (name, round(row_share[inside[0]]), round(row_share[inside[-1]])))
+    item("%.1f to %.1f%%," % (CLOTS[0], CLOTS[2]) in words and "mean %.1f%%" % CLOTS[1] in words, "%s: the bracket is named %.1f to %.1f%%, mean %.1f%%" % (name, CLOTS[0], CLOTS[2], CLOTS[1]))
+
+    # the notes
+    item(len(radii) == 1 and "for vessels %d \u00b5m wide" % round(2 * min(radii)) in words,
+         "%s: the notes say the vessels are %d um wide, twice the one radius of the reports and the layouts" % (name, round(2 * min(radii))))
+    item("lie within %.1f points of it" % apart in words, "%s: the shares drawn in the runs are said to lie within %.1f points of the share that names the row" % (name, apart))
+    if densest is not None:
+        item("%.1f vessels per mm\u00b2" % densest in words, "%s: the layouts are said to have %.1f vessels per mm2" % (name, densest))
+    item("Default values: %s." % draws_words(frames[0]) in words, "%s: the draws of the default values are %s" % (name, draws_words(frames[0]).replace("\u00b5", "u")))
+    item("Rat values: %s." % draws_words(frames[1]) in words, "%s: the draws of the rat values are %s" % (name, draws_words(frames[1]).replace("\u00b5", "u")))
+
+
 def main():
     root = sys.argv[1]
     forecast = len(sys.argv) > 2 and sys.argv[2] == "forecast"
@@ -472,6 +716,7 @@ def main():
     check_file(os.path.join(fig, "poster_necrosis_both%s.svg" % suffix), [default, rat], layouts, True)
     if not forecast:
         check_distances(root)
+        check_lookup(root, [default, rat], layouts)
     print("%d of %d items as drawn" % (sum(results), len(results)))
     sys.exit(0 if all(results) else 1)
 
